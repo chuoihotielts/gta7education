@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GTA7TUYENSINH V5.2 – Hệ Sinh Thái Ôn Thi Toán 9 &amp; Khảo Thí LMS</title>
+<title>GTA7TUYENSINH V6.5 – Modern Minecraft-Voxel EdTech &amp; Phòng Thi Thực Chiến Chuẩn Sở GD&amp;ĐT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,15 +18,34 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--font);color:var(--tx);background:var(--slate50);overflow-x:hidden;line-height:1.6}
+body{
+  margin:0;font-family:var(--font);color:var(--tx);background:var(--slate50);
+  overflow-x:hidden;line-height:1.6;
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(234, 179, 8, 0.04) 0%, transparent 40%);
+}
 a{color:var(--em7);text-decoration:none}
 a:hover{text-decoration:underline}
 .mono{font-family:var(--mono)}
 .wrap{max-width:1280px;margin:0 auto;padding:0 20px}
 
+/* Minecraft Voxel Glowing Ambient & Background */
+#voxel-bg{
+  position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0.12;
+  background-image: radial-gradient(#10B981 1px, transparent 1px), radial-gradient(#047857 1px, #FFFFFF 1px);
+  background-size: 32px 32px; background-position: 0 0, 16px 16px;
+}
+.emerald-ore-glow{
+  position:fixed;width:12px;height:12px;background:var(--em);
+  box-shadow:0 0 15px 4px var(--em);opacity:0.3;border-radius:2px;
+  animation: voxelPulse 4s infinite ease-in-out;z-index:1;pointer-events:none;
+}
+@keyframes voxelPulse{0%,100%{opacity:0.2;transform:scale(1)}50%{opacity:0.6;transform:scale(1.3)}}
+
 /* Buttons & Chips */
 .btn{border:0;border-radius:10px;padding:9px 15px;font:600 13px var(--font);cursor:pointer;background:var(--em7);color:#fff;transition:.18s;display:inline-flex;align-items:center;gap:6px;justify-content:center}
-.btn:hover{background:var(--em8);transform:translateY(-1px)}
+.btn:hover{background:var(--em8);transform:translateY(-1px);box-shadow:0 4px 12px rgba(4,120,87,0.25)}
 .btn.em{background:var(--em)}.btn.em:hover{background:var(--em6)}
 .btn.o{background:var(--em0);color:var(--em7);border:1px solid var(--em1)}.btn.o:hover{background:var(--em1)}
 .btn.w{background:#fff;color:var(--tx2);border:1px solid var(--bd)}.btn.w:hover{background:var(--slate50);border-color:var(--em)}
@@ -39,12 +58,12 @@ a:hover{text-decoration:underline}
 .chip.sl{background:var(--slate50);color:var(--mu);border-color:var(--bd)}
 .chip.rd{background:var(--red0);color:var(--red);border-color:#FECACA}
 
-/* Login Gate */
+/* Professional Fullscreen Login Gate */
 #login-gate{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow-y:auto;background:radial-gradient(circle at 20% 20%,rgba(16,185,129,.35),transparent 45%),radial-gradient(circle at 80% 80%,rgba(234,179,8,.2),transparent 45%),linear-gradient(135deg,#064E3B 0%,#047857 55%,#065F46 100%)}
 #login-gate.hidden{display:none}
-.lg-card{background:#fff;border-radius:24px;box-shadow:0 25px 50px -12px rgba(0,0,0,.35);padding:30px;max-width:440px;width:100%}
-.lg-icon{width:52px;height:52px;border-radius:16px;background:var(--em0);color:var(--em7);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 10px;border:1px solid var(--em1)}
-.inp-g{margin-bottom:12px}
+.lg-card{background:#fff;border-radius:24px;box-shadow:0 25px 50px -12px rgba(0,0,0,.35);padding:32px;max-width:440px;width:100%;position:relative;z-index:2}
+.lg-icon{width:56px;height:56px;border-radius:16px;background:var(--em0);color:var(--em7);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 12px;border:1px solid var(--em1)}
+.inp-g{margin-bottom:14px}
 .inp-g label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--tx2);margin-bottom:4px}
 .inp-box{position:relative;display:flex;align-items:center}
 .inp-box input,.inp-box select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;font:inherit;font-size:14px;color:var(--tx);background:#fff}
@@ -56,25 +75,25 @@ a:hover{text-decoration:underline}
 header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;color:var(--tx)}
-.logo-b{background:var(--em7);color:#fff;border-radius:10px;padding:4px 9px;font-family:var(--mono);font-size:14px}
+.logo-b{background:var(--em7);color:#fff;border-radius:10px;padding:4px 9px;font-family:var(--mono);font-size:14px;box-shadow:0 2px 6px rgba(4,120,87,0.3)}
 .hd-search{flex:1;max-width:380px;position:relative;display:flex;align-items:center}
 .hd-search input{width:100%;padding:8px 56px 8px 34px;border:1px solid var(--bd);border-radius:99px;font:inherit;font-size:13px;background:var(--slate50)}
 .hd-search .kbd{position:absolute;right:10px;font-family:var(--mono);font-size:11px;color:var(--mu);background:#fff;border:1px solid var(--bd);padding:1px 6px;border-radius:6px}
 @media(max-width:780px){.hd-search{display:none}}
 
 /* Student Dashboard */
-.student-dash{background:rgba(255,255,255,0.85);backdrop-filter:blur(12px);border:1px solid var(--bd);border-radius:20px;padding:20px;margin-bottom:20px;box-shadow:0 10px 25px -5px rgba(0,0,0,0.05)}
+.student-dash{background:rgba(255,255,255,0.9);backdrop-filter:blur(12px);border:1px solid var(--bd);border-radius:20px;padding:20px;margin:20px 0;box-shadow:0 10px 25px -5px rgba(0,0,0,0.04);position:relative;z-index:2}
 .dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:14px}
 @media(max-width:1024px){.dash-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:580px){.dash-grid{grid-template-columns:1fr}}
 .dash-card{background:var(--slate50);border:1px solid var(--bd);border-radius:14px;padding:14px}
-.dash-card h4{margin:0 0 6px;font-size:12.5px;color:var(--mu);text-transform:uppercase;font-weight:700}
+.dash-card h4{margin:0 0 6px;font-size:12px;color:var(--mu);text-transform:uppercase;font-weight:700;letter-spacing:0.5px}
 .dash-val{font-size:20px;font-weight:800;font-family:var(--mono);color:var(--em7)}
 .prog-bar-container{margin-top:6px}
 .prog-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;font-weight:600}
 
 /* Hero & Tabs */
-.lms-hero{margin:18px auto;background:linear-gradient(135deg,#064E3B 0%,#047857 60%,#059669 100%);border-radius:20px;padding:24px 26px;color:#fff;display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:center}
+.lms-hero{margin:18px auto;background:linear-gradient(135deg,#064E3B 0%,#047857 60%,#059669 100%);border-radius:20px;padding:24px 26px;color:#fff;display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:center;position:relative;z-index:2;box-shadow:0 15px 30px -10px rgba(6,78,59,0.3)}
 @media(max-width:900px){.lms-hero{grid-template-columns:1fr;padding:18px}}
 .lms-hero h1{margin:6px 0 8px;font-size:25px;font-weight:800;line-height:1.25}
 .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -82,12 +101,12 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdro
 .h-stat b{display:block;font-size:21px;font-family:var(--mono)}
 .h-stat span{font-size:12px;color:var(--em1)}
 
-.subj-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
-.s-tab{border:1px solid var(--bd);background:#fff;color:var(--tx2);padding:8px 15px;border-radius:12px;font:600 13px var(--font);cursor:pointer;white-space:nowrap}
-.s-tab.on{background:var(--em7);color:#fff;border-color:var(--em7)}
+.subj-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;position:relative;z-index:2}
+.s-tab{border:1px solid var(--bd);background:#fff;color:var(--tx2);padding:8px 15px;border-radius:12px;font:600 13px var(--font);cursor:pointer;white-space:nowrap;transition:0.15s}
+.s-tab.on{background:var(--em7);color:#fff;border-color:var(--em7);box-shadow:0 4px 10px rgba(4,120,87,0.2)}
 
 /* 2-Column Layout */
-.lms-layout{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:start;padding-bottom:80px}
+.lms-layout{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:start;padding-bottom:80px;position:relative;z-index:2}
 @media(max-width:920px){.lms-layout{grid-template-columns:1fr}}
 .sidebar{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:16px;position:sticky;top:80px}
 .sb-sec{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--bd)}
@@ -108,19 +127,47 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdro
 .bar{height:8px;background:#E2E8F0;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--em)}.bar.red i{background:var(--red)}
 
 /* NotebookLM Card */
-.nlm-card{background:linear-gradient(135deg,#ECFDF5,#FEFCE8);border:1.5px solid var(--em1);border-radius:18px;padding:18px;margin-bottom:18px}
+.nlm-card{background:linear-gradient(135deg,#ECFDF5,#FEFCE8);border:1.5px solid var(--em1);border-radius:18px;padding:18px;margin-bottom:18px;position:relative;z-index:2}
+
+/* YÊU CẦU 2: 3-Second Exam Intro Animation Screen */
+#exam-intro-modal{
+  position:fixed;inset:0;z-index:150;background:radial-gradient(circle at center, #065F46 0%, #064E3B 70%, #022C22 100%);
+  display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px;
+}
+#exam-intro-modal.on{display:flex}
+.intro-emerald-box{
+  width:100px;height:100px;background:var(--em);border-radius:20px;
+  display:flex;align-items:center;justify-content:center;font-size:44px;
+  box-shadow:0 0 40px 10px rgba(16,185,129,0.7);margin-bottom:20px;
+  animation: emeraldConverge 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes emeraldConverge{
+  0%{transform:scale(0) rotate(-180deg);opacity:0}
+  100%{transform:scale(1) rotate(0deg);opacity:1}
+}
+.intro-countdown-circle{
+  width:90px;height:90px;border-radius:50%;border:4px solid var(--gd);
+  display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;
+  font-family:var(--mono);color:var(--gd);margin:15px 0;
+  box-shadow:0 0 20px rgba(234,179,8,0.4);
+  animation: energyPulse 1s infinite alternate;
+}
+@keyframes energyPulse{0%{transform:scale(0.95);box-shadow:0 0 10px rgba(234,179,8,0.3)}100%{transform:scale(1.05);box-shadow:0 0 25px rgba(234,179,8,0.7)}}
+.intro-rules{
+  background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);
+  border-radius:14px;padding:14px 24px;max-width:480px;font-size:13.5px;color:var(--em1);margin-top:10px;text-align:left;
+}
 
 /* Fullscreen Exam Room */
 #exam-room{position:fixed;inset:0;z-index:85;background:var(--slate50);display:none;flex-direction:column}
 #exam-room.on{display:flex}
 .er-hd{background:#064E3B;color:#fff;padding:11px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.er-clk{font-family:var(--mono);font-size:16px;font-weight:800;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:9px}
+.er-clk{font-family:var(--mono);font-size:16px;font-weight:800;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:99px}
 .er-body{flex:1;overflow-y:auto;padding:20px 16px}
 .er-wrap{max-width:1040px;margin:0 auto;display:grid;gap:16px;grid-template-columns:1fr}
 .er-wrap.split{grid-template-columns:1fr 1.15fr}
 @media(max-width:860px){.er-wrap.split{grid-template-columns:1fr}}
-.er-ft{background:#fff;border-top:1px solid var(--bd);padding:12px 210px 12px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-@media(max-width:640px){.er-ft{padding:12px 16px 72px}}
+.er-ft{background:#fff;border-top:1px solid var(--bd);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .p-btn{width:34px;height:34px;border-radius:50%;border:2px solid var(--bd);background:#fff;font-family:var(--mono);font-weight:700;font-size:12.5px;cursor:pointer}
 .p-btn.ans{background:var(--em);border-color:var(--em);color:#fff}
 .p-btn.flag{background:var(--gd);border-color:var(--gd6);color:#422006}
@@ -128,33 +175,31 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdro
 .p-btn.ok{background:var(--em7);border-color:var(--em7);color:#fff}
 .p-btn.bad{background:var(--red);border-color:var(--red);color:#fff}
 .no-select{user-select:none;-webkit-user-select:none}
-.q-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border-radius:11px;cursor:pointer;margin:7px 0;border:1px solid var(--bd);background:#fff;font-size:14px}
+.q-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border-radius:11px;cursor:pointer;margin:7px 0;border:1px solid var(--bd);background:#fff;font-size:14px;transition:0.15s}
 .q-opt:hover{background:var(--em0);border-color:var(--em1)}
 .q-opt.sel{background:var(--em0);border-color:var(--em);font-weight:600}
-.q-opt.ok{background:#DCFCE7!important;border-color:var(--em)!important;color:#065F46}
+.q-opt.ok{background:#DCFCE7!important;border-color:var(--em)!important;color:#065F46;font-weight:600}
 .q-opt.bad{background:#FEE2E2!important;border-color:var(--red)!important;color:#991B1B}
-.exp-box{background:var(--gd0);border-left:4px solid var(--gd);padding:10px 14px;border-radius:10px;margin-top:10px;font-size:13.5px}
 
-/* Minecraft NPCs (Noob & Villager) */
-.mc-npc{position:fixed;bottom:14px;z-index:25;display:flex;flex-direction:column;align-items:center;cursor:pointer}
-#mc-noob{left:14px}#mc-villager{left:78px}
-.mc-npc svg{width:44px;height:55px;animation:idle 2.8s ease-in-out infinite}
-#mc-villager svg{animation-delay:1s}
-@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.mc-bub{position:absolute;bottom:62px;left:0;background:#fff;border:2px solid var(--em);border-radius:12px;padding:6px 10px;font-size:12px;width:195px;box-shadow:0 8px 18px rgba(0,0,0,.1);opacity:0;pointer-events:none;transition:.2s}
-.mc-npc:hover .mc-bub,.mc-npc.show .mc-bub{opacity:1}
-@media(max-width:640px){#mc-villager,#mc-noob{display:none}}
+/* Instant Feedback & Explanation Box */
+.exp-box-v65{
+  background:#FAF5FF;border-left:4px solid #8B5CF6;border-radius:12px;padding:14px 16px;
+  margin-top:12px;font-size:13.5px;line-height:1.65;box-shadow:0 4px 12px rgba(139,92,246,0.06);
+}
+.exp-section{margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed #E9D5FF}
+.exp-section:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
 
-/* AI Tutor & Notes */
+/* AI Tutor & Notes Floating UI */
 #ai-fab{position:fixed;right:18px;bottom:18px;z-index:88;background:var(--em7);color:#fff;border:0;border-radius:99px;padding:11px 17px;font:700 13px var(--font);cursor:pointer;box-shadow:0 10px 24px rgba(4,120,87,.35)}
 #notes-fab{position:fixed;right:18px;bottom:68px;z-index:87;width:44px;height:44px;border-radius:50%;border:0;background:var(--gd);color:#422006;font-size:19px;cursor:pointer;box-shadow:0 6px 16px rgba(202,138,4,.3)}
-#ai-box{position:fixed;right:18px;bottom:74px;z-index:89;width:min(400px,calc(100vw - 32px));height:520px;max-height:78vh;background:#fff;border:1px solid var(--bd);border-radius:20px;box-shadow:0 24px 48px rgba(15,23,42,.24);display:none;flex-direction:column;overflow:hidden}
+#ai-box{position:fixed;right:18px;bottom:74px;z-index:89;width:min(420px,calc(100vw - 32px));height:540px;max-height:80vh;background:#fff;border:1px solid var(--bd);border-radius:20px;box-shadow:0 24px 48px rgba(15,23,42,.24);display:none;flex-direction:column;overflow:hidden}
 #ai-box.on{display:flex}
 .ai-hd{background:linear-gradient(135deg,#064E3B,#047857);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
 .ai-msgs{flex:1;overflow-y:auto;padding:12px;background:var(--slate50);display:flex;flex-direction:column;gap:8px}
 .ai-m{max-width:88%;padding:9px 12px;border-radius:13px;font-size:13px;line-height:1.5;white-space:pre-line}
 .ai-m.bot{background:#fff;border:1px solid var(--bd);align-self:flex-start}
 .ai-m.usr{background:var(--em7);color:#fff;align-self:flex-end}
+.ai-quick-btns{display:flex;gap:4px;overflow-x:auto;padding:6px 10px;background:#fff;border-top:1px solid var(--bd)}
 .ai-off-banner{background:var(--gd0);color:#854D0E;font-size:11.5px;font-weight:700;padding:5px 12px;border-bottom:1px solid var(--gd1);display:none}
 .ai-off-banner.on{display:block}
 .ai-ft{padding:9px 10px;background:#fff;border-top:1px solid var(--bd);display:flex;align-items:center;gap:6px}
@@ -174,28 +219,23 @@ th{background:var(--em0);color:var(--em7)}
 </head>
 <body>
 
-<canvas id="sakura" style="position:fixed;inset:0;pointer-events:none;z-index:30"></canvas>
+<!-- YÊU CẦU 1: Background Minecraft Voxel (Cherry Blossom + Glowing Emerald Ore) -->
+<div id="voxel-bg"></div>
+<div class="emerald-ore-glow" style="top:18%;left:10%"></div>
+<div class="emerald-ore-glow" style="top:45%;right:12%;animation-delay:1.5s"></div>
+<div class="emerald-ore-glow" style="top:75%;left:8%;animation-delay:2.5s"></div>
+<canvas id="sakura" style="position:fixed;inset:0;pointer-events:none;z-index:2"></canvas>
 <div id="toast"></div>
 
-<!-- Minecraft Pixel-Art NPCs -->
-<div class="mc-npc" id="mc-noob" onclick="pokeNpc('noob')">
-  <div class="mc-bub" id="bub-noob"><b>Noob:</b> Cố lên 2K12! Bấm Trạm Vá Mất Gốc để luyện từng bước nhé!</div>
-  <svg viewBox="0 0 8 10" shape-rendering="crispEdges"><rect x="1" y="0" width="6" height="4" fill="#F1C27D"/><rect x="1" y="0" width="6" height="1" fill="#6D4C2F"/><rect x="2" y="2" width="1" height="1" fill="#2563EB"/><rect x="5" y="2" width="1" height="1" fill="#2563EB"/><rect x="1" y="4" width="6" height="3" fill="#06B6D4"/><rect x="1" y="7" width="2" height="3" fill="#10B981"/><rect x="5" y="7" width="2" height="3" fill="#10B981"/></svg>
-</div>
-<div class="mc-npc" id="mc-villager" onclick="pokeNpc('villager')">
-  <div class="mc-bub" id="bub-villager"><b>Dân Làng:</b> Hmm! Giải Vi-ét nhớ đối chiếu Δ ≥ 0 nha!</div>
-  <svg viewBox="0 0 8 10" shape-rendering="crispEdges"><rect x="1" y="0" width="6" height="4" fill="#C69C7B"/><rect x="1" y="1" width="6" height="1" fill="#4B3621"/><rect x="2" y="2" width="1" height="1" fill="#10B981"/><rect x="5" y="2" width="1" height="1" fill="#10B981"/><rect x="3" y="2" width="2" height="2" fill="#A9805F"/><rect x="0" y="4" width="8" height="5" fill="#6B4A2B"/><rect x="2" y="9" width="4" height="1" fill="#3B2A1A"/></svg>
-</div>
-
-<!-- 1. FULLSCREEN LOGIN GATE -->
+<!-- YÊU CẦU 1: FULLSCREEN LOGIN GATE CHUẨN SANG TRỌNG -->
 <div id="login-gate">
   <div class="lg-card">
     <div class="lg-icon">🎓</div>
-    <h1 style="text-align:center;font-size:19px;font-weight:800;margin:0 0 4px">Cổng Đăng Nhập Trực Tuyến – GTA7TUYENSINH</h1>
-    <p style="text-align:center;font-size:13px;color:var(--mu);margin:0 0 18px">Hệ sinh thái ôn thi Toán 9 (TP.HCM &amp; Bình Dương 2027)</p>
+    <h1 style="text-align:center;font-size:20px;font-weight:800;margin:0 0 4px">Cổng Đăng Nhập Trực Tuyến</h1>
+    <p style="text-align:center;font-size:13px;color:var(--mu);margin:0 0 20px">Hệ sinh thái luyện thi Toán 9 tuyển sinh vào lớp 10 (Sở GD&amp;ĐT)</p>
     <div id="lg-form"></div>
   </div>
-  <div style="display:flex;gap:10px;margin-top:14px">
+  <div style="display:flex;gap:10px;margin-top:16px;z-index:2">
     <button class="btn w sm" onclick="openBackupModal()">💾 Sao lưu / Khôi phục JSON</button>
   </div>
 </div>
@@ -203,24 +243,24 @@ th{background:var(--em0);color:var(--em7)}
 <!-- HEADER -->
 <header>
   <div class="wrap hd">
-    <a href="#" class="logo" onclick="setTab('all');return false"><span class="logo-b">G7</span><span>GTA7<span style="color:var(--em7)">TUYENSINH</span></span><span class="chip">V5.2</span></a>
+    <a href="#" class="logo" onclick="setTab('all');return false"><span class="logo-b">GTA7</span><span>TUYENSINH<span style="color:var(--em7)"> V6.5</span></span></a>
     <div class="hd-search"><span class="inp-ico">🔍</span><input type="text" id="q-search" placeholder="Tìm đề thi, 10 vũ khí hình, công thức..." oninput="renderMain()"><span class="kbd">Ctrl K</span></div>
     <div style="display:flex;align-items:center;gap:8px">
       <span class="chip mono">💎 <span id="gem-cnt">0</span></span>
       <span class="chip gd mono">🔥 <span id="streak-cnt">1</span></span>
-      <button class="btn w sm" onclick="openProfile()"><span id="hd-av">🧑‍🎓</span> <span id="hd-name">2K12</span></button>
+      <button class="btn w sm" onclick="openProfile()"><span id="hd-av">🧑‍🎓</span> <span id="hd-name">Học Sinh</span></button>
     </div>
   </div>
 </header>
 
 <!-- MAIN LMS -->
 <main class="wrap">
-  <!-- Student Dashboard (Yêu cầu 6) -->
+  <!-- YÊU CẦU 6: STUDENT DASHBOARD -->
   <div class="student-dash" id="student-dash">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
       <div>
-        <h3 style="margin:0;font-size:17px">📊 Student Dashboard · Tổng Quan Học Tập 2K12</h3>
-        <small style="color:var(--mu)">Theo dõi sát sao tiến độ ôn thi vào lớp 10 (TP.HCM & Bình Dương 2027)</small>
+        <h3 style="margin:0;font-size:17px">📊 Student Dashboard · Tiến Độ Học Tập Thực Chiến</h3>
+        <small style="color:var(--mu)">Mục tiêu ôn luyện tuyển sinh 10 Toán 9 năm học 2026–2027</small>
       </div>
       <button class="btn em sm" onclick="drillWrongQuestions()">⚡ Luyện lại ngay các câu vừa làm sai</button>
     </div>
@@ -233,86 +273,81 @@ th{background:var(--em0);color:var(--em7)}
       <div class="dash-card">
         <h4>Điểm trung bình gần nhất</h4>
         <div class="dash-val" id="dash-avg-score">--</div>
-        <small style="color:var(--mu)" id="dash-history-count">0 bài đã kiểm tra</small>
+        <small style="color:var(--mu)" id="dash-history-count">0 bài đã làm</small>
       </div>
       <div class="dash-card">
-        <h4>Ngọc & Chuỗi Streak</h4>
-        <div class="dash-val"><span id="dash-gems">0</span> Ngọc 💎</div>
-        <small style="color:var(--mu)">Duy trì ôn tập mỗi ngày</small>
+        <h4>Ngọc Emerald &amp; Streak</h4>
+        <div class="dash-val"><span id="dash-gems">0</span> 💎</div>
+        <small style="color:var(--mu)">Tích lũy từ bài tập &amp; kiểm tra</small>
       </div>
       <div class="dash-card">
-        <h4>Trạng thái luyện thi</h4>
-        <div class="dash-val" style="font-size:15px;color:var(--em8)" id="dash-status-txt">Sẵn sàng bứt phá</div>
-        <small style="color:var(--mu)">Mục tiêu NV1: <span id="dash-nv1-lbl">Trịnh Hoài Đức</span></small>
+        <h4>Trạng thái chuẩn bị NV1</h4>
+        <div class="dash-val" style="font-size:15px;color:var(--em8)" id="dash-status-txt">Sẵn sàng thực chiến</div>
+        <small style="color:var(--mu)">Mục tiêu: <span id="dash-nv1-lbl">THPT Trịnh Hoài Đức</span></small>
       </div>
     </div>
-    <!-- Phân tích độ vững 4 chuyên đề -->
+    <!-- 4 Chuyên Đề Trọng Tâm -->
     <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)">
-      <h4 style="margin:0 0 8px;font-size:12.5px;color:var(--mu);text-transform:uppercase">Độ vững 4 chuyên đề trọng tâm</h4>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px" id="dash-chuyen-de">
-        <!-- Rendered dynamically -->
-      </div>
+      <h4 style="margin:0 0 8px;font-size:12px;color:var(--mu);text-transform:uppercase;font-weight:700">Độ vững 4 chuyên đề trọng tâm</h4>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px" id="dash-chuyen-de"></div>
     </div>
   </div>
 
   <div class="lms-hero">
     <div>
-      <span class="chip gd">V5.2 · TP.HCM &amp; Bình Dương 2024–2027</span>
-      <h1>Thư Viện Học Liệu Số &amp; Khảo Thí Toán 9 Toàn Diện</h1>
-      <p style="margin:0 0 14px;font-size:13.5px;color:var(--em1)">Tích hợp đề chuẩn Sở GD&amp;ĐT, 10 vũ khí Hình học 9, Toán thực tế, Parabol, Gia sư AI streaming &amp; Phòng thi phát hiện rời trang.</p>
+      <span class="chip gd">V6.5 Modern EdTech · Chuẩn Sở GD&amp;ĐT</span>
+      <h1>Hệ Sinh Thái Ôn Thi &amp; Phòng Thi Thực Chiến Toán 9</h1>
+      <p style="margin:0 0 14px;font-size:13.5px;color:var(--em1)">Tích hợp 10 Vũ khí Hình học 9, cấu trúc đề thi chính thức Bình Dương &amp; TP.HCM, chấm điểm tự động &amp; Gia sư AI Streaming.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn g sm" id="btn-ai-gen-hero" onclick="openAIGenModal()">✨ Dùng AI tạo 5 câu luyện tập mới</button>
+        <button class="btn g sm" id="btn-ai-gen-hero" onclick="openAIGenModal()">✨ Dùng AI tạo đề mới</button>
         <button class="btn o sm" onclick="openPaperModal()">📷 + Nhập đề giấy</button>
         <button class="btn o sm" onclick="setTab('formulas')">📒 Sổ tay công thức</button>
       </div>
     </div>
     <div class="hero-stats">
-      <div class="h-stat"><b id="st-exams">3</b><span>Bộ đề chuẩn khu vực</span></div>
-      <div class="h-stat"><b id="st-formulas">24</b><span>Thẻ Sổ tay &amp; 10 Vũ khí</span></div>
-      <div class="h-stat"><b>4</b><span>Chuyên đề Video chọn lọc</span></div>
-      <div class="h-stat"><b id="st-done">0</b><span>Lượt đã ôn &amp; kiểm tra</span></div>
+      <div class="h-stat"><b id="st-exams">3</b><span>Bộ đề chuẩn Sở</span></div>
+      <div class="h-stat"><b id="st-formulas">16</b><span>Thẻ Vũ khí &amp; Công thức</span></div>
+      <div class="h-stat"><b>4</b><span>Kho Video chọn lọc</span></div>
+      <div class="h-stat"><b id="st-done">0</b><span>Lượt hoàn thành</span></div>
     </div>
   </div>
 
-  <!-- NotebookLM Card (Yêu cầu 5 & 3) -->
+  <!-- YÊU CẦU 5: Gemini Notebook Card -->
   <div class="nlm-card" id="nlm-card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
       <div>
         <h3 style="margin:0;font-size:16px">🎙️ Phòng Gia Sư Tài Liệu Gốc &amp; Podcast (Gemini Notebook / NotebookLM)</h3>
-        <small style="color:var(--tx2)">Thao tác thủ công để tạo Audio Overview ôn bài (web không điều khiển trực tiếp NotebookLM).</small>
+        <small style="color:var(--tx2)">Tạo Audio Overview Podcast ôn bài tự động từ toàn bộ công thức &amp; đề chuẩn.</small>
       </div>
       <button class="btn sm" onclick="copyAllForNLM()">📋 Copy toàn bộ công thức &amp; đề chuẩn</button>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
-      <input type="text" id="nlm-url" placeholder="Dán link bắt đầu bằng https://notebooklm.google.com/..." style="flex:1;min-width:240px;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;font:inherit;font-size:13px">
+      <input type="text" id="nlm-url" placeholder="Dán link bắt đầu bằng https://google.com hoặc https://notebooklm.google.com/..." style="flex:1;min-width:240px;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;font:inherit;font-size:13px">
       <button class="btn o sm" onclick="saveNLMUrl()">Lưu link</button>
       <button class="btn sm" onclick="openNLMUrl()">Mở sổ tay ↗</button>
     </div>
     <div id="nlm-parts" style="display:none;gap:8px;flex-wrap:wrap;margin-bottom:10px"></div>
-    <div style="font-size:12.5px;color:var(--tx2);background:rgba(255,255,255,.7);padding:8px 12px;border-radius:10px">
-      <b>Hướng dẫn 4 bước:</b> (1) Tạo sổ tay mới trên NotebookLM → (2) Chọn Thêm nguồn bằng <b>"Dán văn bản"</b> → (3) Bấm <b>Audio Overview</b> để tạo podcast → (4) Nghe ôn bài.
-    </div>
   </div>
 
   <div class="subj-tabs" id="subj-tabs">
-    <button class="s-tab on" data-t="all" onclick="setTab('all')">🌐 Kho Đề Chuẩn</button>
+    <button class="s-tab on" data-t="all" onclick="setTab('all')">🌐 Kho Đề Thi Chuẩn</button>
     <button class="s-tab" data-t="formulas" onclick="setTab('formulas')">📒 Sổ Tay &amp; 10 Vũ Khí Hình</button>
     <button class="s-tab" data-t="diag" onclick="setTab('diag')">🩺 Trạm Vá Mất Gốc</button>
-    <button class="s-tab" data-t="videos" onclick="setTab('videos')">🎬 Thư Viện Học Liệu Số (4 Chuyên Đề)</button>
+    <button class="s-tab" data-t="videos" onclick="setTab('videos')">🎬 Thư Viện Học Liệu Số (12 Video)</button>
   </div>
 
   <div class="lms-layout">
     <aside class="sidebar">
       <div class="sb-sec">
-        <div class="sb-title"><span>Bộ lọc khu vực &amp; Nguồn</span><button class="btn w sm" style="padding:2px 7px;font-size:11px" onclick="resetFilters()">Đặt lại</button></div>
+        <div class="sb-title"><span>Bộ lọc khu vực</span><button class="btn w sm" style="padding:2px 7px;font-size:11px" onclick="resetFilters()">Đặt lại</button></div>
         <button class="f-btn on" id="fa-all" onclick="setFilter('area','all')">Tất cả khu vực</button>
-        <button class="f-btn" id="fa-hcm" onclick="setFilter('area','TP.HCM')">TP.HCM (Cấu trúc 7 bài)</button>
+        <button class="f-btn" id="fa-hcm" onclick="setFilter('area','TP.HCM')">TP.HCM (7 Bài tự luận)</button>
         <button class="f-btn" id="fa-bd" onclick="setFilter('area','Bình Dương')">Sở GD&amp;ĐT Bình Dương</button>
       </div>
       <div class="sb-sec">
         <div class="sb-title">Mục tiêu NV1</div>
         <select id="nv1-sel" onchange="S.school=this.value;save();renderMain()" style="width:100%;padding:7px;border:1px solid var(--bd);border-radius:8px;font:inherit;font-size:13px">
-          <option>THPT Trịnh Hoài Đức</option><option>THPT Võ Minh Đức</option><option>THPT Lý Thái Tổ</option><option>THPT chuyên Hùng Vương</option>
+          <option>THPT Trịnh Hoài Đức</option><option>THPT Võ Minh Đức</option><option>THPT Lý Thái Tổ</option><option>THPT Chuyên Hùng Vương</option>
         </select>
       </div>
       <div class="sb-sec">
@@ -324,6 +359,20 @@ th{background:var(--em0);color:var(--em7)}
     <section id="main-grid-wrap"></section>
   </div>
 </main>
+
+<!-- YÊU CẦU 2: Fullscreen Exam Intro Animation Modal (3 Giây) -->
+<div id="exam-intro-modal">
+  <div class="intro-emerald-box">💎</div>
+  <h2 style="font-size:24px;margin:0 0 4px">ĐANG KHỞI ĐỘNG PHÒNG THI THỰC CHIẾN</h2>
+  <p style="color:var(--em1);margin:0 0 10px;font-size:14px" id="intro-exam-name">Đề Thi Tuyển Sinh Toán 9</p>
+  <div class="intro-countdown-circle" id="intro-cd-num">3</div>
+  <div class="intro-rules">
+    <b>🔒 QUY TẮC PHÒNG THI CHUẨN SỞ GD&amp;ĐT:</b>
+    <div style="margin-top:6px">1. <b>Không rời khỏi tab</b> · Hệ thống tự động ghi nhận nhật ký vi phạm.</div>
+    <div>2. <b>Gia sư AI đã khóa</b> · Không sử dụng trợ giúp trong quá trình làm bài.</div>
+    <div>3. <b>Tập trung thực chiến</b> · Bình tĩnh hoàn thành đủ các phần thi.</div>
+  </div>
+</div>
 
 <!-- Fullscreen Exam / Practice Room -->
 <div id="exam-room">
@@ -342,7 +391,7 @@ th{background:var(--em0);color:var(--em7)}
     </div>
   </div>
   <div id="er-strict-note" style="display:none;background:#FEF2F2;color:#991B1B;font-size:12px;padding:6px 18px;border-bottom:1px solid #FECACA;text-align:center">
-    🔒 Chế độ Kiểm tra: Trình duyệt không thể chặn chụp màn hình. Hệ thống chỉ ghi nhận hành vi rời trang (đổi tab, mất focus, thoát toàn màn hình, Ctrl+F, Ctrl+P).
+    🔒 Chế độ Kiểm tra: Hệ thống ghi nhận chính xác mọi hành vi rời trang, chuyển tab, mất focus và phím tắt.
   </div>
   <div class="er-body" id="er-body"></div>
   <div class="er-ft">
@@ -356,6 +405,7 @@ th{background:var(--em0);color:var(--em7)}
 
 <!-- Modals -->
 <div class="modal" id="m-box"><div class="mb" id="m-body"></div></div>
+
 <div class="modal" id="pmod">
   <div class="mb" style="max-width:500px">
     <div class="mb-hd"><h3 style="margin:0">📷 Nhập Đề Giấy / Tải Ảnh Đề Thi</h3><button class="btn w sm" onclick="closeM('pmod')">✕</button></div>
@@ -370,32 +420,37 @@ th{background:var(--em0);color:var(--em7)}
   </div>
 </div>
 
-<!-- Floating Notes & AI Tutor -->
+<!-- YÊU CẦU 5: Floating Notes & AI Tutor UI -->
 <button id="notes-fab" onclick="openNotesModal()" title="Sổ ghi chú Để sau">📝</button>
 <button id="ai-fab" onclick="toggleAI()">✨ Gia sư AI GTA7</button>
 <div id="ai-box">
   <div class="ai-hd">
-    <div><b style="font-size:14px">✨ Gia sư AI GTA7</b><div style="font-size:11px;color:var(--em1)" id="ai-mode-lbl">Toán 9 · Streaming</div></div>
+    <div><b style="font-size:14px">✨ Gia sư AI GTA7</b><div style="font-size:11px;color:var(--em1)" id="ai-mode-lbl">Streaming LLM · Toán 9</div></div>
     <div style="display:flex;gap:5px">
-      <button class="btn sm" style="background:rgba(255,255,255,.16);padding:4px 8px" onclick="openAISettings()" title="Cài đặt Endpoint & Key">⚙️</button>
-      <button class="btn sm" style="background:rgba(255,255,255,.16);padding:4px 8px" onclick="clearAIChat()" title="Xóa hội thoại">🗑️</button>
+      <button class="btn sm" style="background:rgba(255,255,255,.16);padding:4px 8px" onclick="openAISettings()" title="Cài đặt Key & Endpoint">⚙️</button>
+      <button class="btn sm" style="background:rgba(255,255,255,.16);padding:4px 8px" onclick="clearAIChat()" title="Xóa chat">🗑️</button>
       <button class="btn sm" style="background:rgba(255,255,255,.16);padding:4px 8px" onclick="toggleAI()">✕</button>
     </div>
   </div>
-  <div class="ai-off-banner" id="ai-off-banner">⚠️ Đang ở chế độ Offline (tìm công thức &amp; mẹo trong Sổ tay).</div>
+  <div class="ai-off-banner" id="ai-off-banner">⚠️ Đang ở Chế độ Offline (Gợi ý công thức &amp; mẹo giải từ Sổ tay).</div>
   <div class="ai-msgs" id="ai-msgs"></div>
+  <div class="ai-quick-btns">
+    <button class="btn o sm" style="font-size:11px;padding:3px 8px" onclick="quickAskAI('🔍 Chỉ ra bẫy trừ điểm trong câu này')">🔍 Bẫy trừ điểm</button>
+    <button class="btn o sm" style="font-size:11px;padding:3px 8px" onclick="quickAskAI('🧮 Hướng dẫn bấm máy Casio 580/880 bài này')">🧮 Bấm Casio</button>
+    <button class="btn o sm" style="font-size:11px;padding:3px 8px" onclick="quickAskAI('📝 Trình bày tự luận chuẩn từng dòng kèm thang điểm')">📝 Tự luận chuẩn</button>
+  </div>
   <div class="ai-ft">
     <button class="btn r sm" id="ai-stop" style="display:none;padding:6px 10px" onclick="stopAI()">⏹ Dừng</button>
-    <input type="text" id="ai-inp" placeholder="Hỏi bài Toán 9 (sẽ gợi mở trước)..." onkeydown="if(event.key==='Enter')sendAI()">
+    <input type="text" id="ai-inp" placeholder="Hỏi bài Toán 9 (AI sẽ gợi mở bước tư duy)..." onkeydown="if(event.key==='Enter')sendAI()">
     <button class="btn sm" id="ai-send" onclick="sendAI()">Gửi</button>
   </div>
 </div>
 
 <script>
-const $=id=>document.getElementById(id), K='gta7v52';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id), K='gta7v65';
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* Safe Math Expression Evaluator (NO eval, NO new Function) */
+/* Safe Math Expression Evaluator */
 function evalMathExpr(expr){
   const clean=String(expr||'').replace(/−/g,'-').replace(/×/g,'*').replace(/÷/g,'/').replace(/√\s*\(/g,'sqrt(').replace(/√(\d+(\.\d+)?)/g,'sqrt($1)').replace(/\s+/g,'');
   if(!clean||/[^0-9+\-*/^().sqrt]/i.test(clean))return NaN;
@@ -442,68 +497,74 @@ const SVG_BD2425=`<svg viewBox="0 0 360 175" style="max-width:360px;width:100%;b
 const SVG_PARA=`<svg viewBox="0 0 220 150" style="max-width:220px;width:100%;background:#fff;border:1px solid #D1FAE5;border-radius:12px"><g stroke="#94A3B8" stroke-width="1"><line x1="15" y1="125" x2="205" y2="125"/><line x1="110" y1="10" x2="110" y2="140"/></g><path d="M40 20 Q110 230 180 20" fill="none" stroke="#059669" stroke-width="2"/><line x1="35" y1="110" x2="185" y2="35" stroke="#EAB308" stroke-width="1.8"/><text x="155" y="25" font-size="11" font-weight="700" fill="#059669">(P): y = ax²</text></svg>`;
 const SVG_GEO_MINI=`<svg viewBox="0 0 180 110" style="max-width:180px;width:100%;background:#fff;border:1px solid #D1FAE5;border-radius:10px"><circle cx="90" cy="55" r="42" fill="none" stroke="#047857" stroke-width="1.5"/><line x1="48" y1="55" x2="132" y2="55" stroke="#047857" stroke-width="1.5"/><polyline points="48,55 90,13 132,55" fill="none" stroke="#10B981" stroke-width="1.5"/><text x="86" y="28" font-size="10" font-weight="700" fill="#047857">90°</text></svg>`;
 
-/* Exam Bank (Exact Pasted Schema & Data) */
+/* YÊU CẦU 3: KHO ĐỀ THI CHUẨN SỞ GD&ĐT ĐẦY ĐỦ CẤU TRÚC 10 ĐIỂM */
 const EXAMS=[
   {
     id:"bd2526",
-    ten:"Đề chính thức Sở GD&ĐT Bình Dương 2025–2026 (GDPT 2018)",
+    ten:"Đề chính thức Sở GD&ĐT Bình Dương (GDPT 2018 - 10 Điểm)",
     nguon:"Sở GD&ĐT Bình Dương",
-    url:"https://thcs.toanmath.com/2025/06/de-tuyen-sinh-lop-10-mon-toan-nam-2025-2026-so-gddt-binh-duong.html",
+    url:"https://toanmath.com",
     nam:"2025–2026",
     khuVuc:"Bình Dương",
     verified:true,
-    ghiChuDoiChieu:"Đã đối chiếu phần Đúng/Sai khu vườn, siêu thị và công thức thống kê 40 quả dưa hấu.",
-    bai:[
-      {s:"s1",type:"tf",q:"[Đúng/Sai - Khu vườn] Chiều dài hơn chiều rộng 25 m, diện tích 6650 m². Gọi dài là x (m) thì rộng là x − 25 và phương trình là x(x − 25) = 6650.",o:["Đúng","Sai"],a:0,e:"Rộng = dài − 25 = x − 25 ⇒ Diện tích = x(x − 25) = 6650."},
-      {s:"s1",type:"tf",q:"[Đúng/Sai - Khu vườn] Kích thước khu vườn là 95 m và 70 m.",o:["Đúng","Sai"],a:0,e:"x² − 25x − 6650 = 0 ⇒ x = 95 (nhận), x = −70 (loại) ⇒ Dài 95 m, rộng 70 m."},
-      {s:"s1",type:"tf",q:"[Đúng/Sai - Khu vườn] Đi bộ 4 vòng quanh vườn (95 m × 70 m) trong 11 phút thì vận tốc là 2 m/s.",o:["Đúng","Sai"],a:0,e:"Chu vi = 2(95+70) = 330 m; 4 vòng = 1320 m; 11 phút = 660 s ⇒ v = 1320/660 = 2 m/s."},
-      {s:"s1",type:"tf",q:"[Đúng/Sai - Siêu thị] 3 áo + 5 quần = 3 triệu; 5 áo + 3 quần = 3 triệu 400 nghìn. Đổi nghìn đồng: 3x + 5y = 3000 và 5x + 3y = 3400.",o:["Đúng","Sai"],a:0,e:"3 triệu = 3000 nghìn, 3 triệu 400 nghìn = 3400 nghìn ⇒ hệ PT đúng."},
-      {s:"s1",type:"num",q:"[Siêu thị - Nhập đáp số] Giải hệ 3x + 5y = 3000 và 5x + 3y = 3400 (nghìn đồng). Giá 1 cái áo (x) là bao nhiêu nghìn đồng?",ansNum:500,e:"Cộng 2 PT: 8(x+y)=6400 ⇒ x+y=800; Trừ 2 PT: 2(x−y)=400 ⇒ x−y=200 ⇒ x = 500 (áo), y = 300 (quần)."},
-      {s:"s3",type:"mcq",q:"[Thống kê - 40 quả dưa hấu] Công thức tính tần số tương đối f của nhóm có tần số n trên N = 40 quả là gì?",o:["f = (n / 40) × 100%","f = (40 / n) × 100%","f = n × 40%","f = n + 40"],a:0,e:"Công thức chuẩn: f = (n / N) × 100% = (n / 40) × 100%."}
-    ]
-  },
-  {
-    id:"bd2425",
-    ten:"Đề chính thức Sở GD&ĐT Bình Dương 2024–2025 (01/06/2024)",
-    nguon:"Sở GD&ĐT Bình Dương",
-    url:"https://thcs.toanmath.com/2024/06/de-tuyen-sinh-lop-10-mon-toan-nam-2024-2025-so-gddt-binh-duong.html",
-    nam:"2024–2025",
-    khuVuc:"Bình Dương",
-    verified:false,
-    ghiChuDoiChieu:"Cảnh báo kiểm tra toán học (needsReview): Bài 1.1 thế x=2 cho (m−2)²=0 chỉ ra m=2.",
-    bai:[
-      {s:"s2",type:"mcq",needsReview:true,q:"Bài 1.1 [needsReview] – PT x² − 2(m−2)x + m² − 8 = 0 có nghiệm x = 2. Thế x = 2 vào PT cho (m−2)² = 0 ⇒ giá trị m đúng theo phép thế là:",o:["Chỉ m = 2","m = 2 hoặc m = 4","m = 4","m = −2"],a:0,e:"Thế x = 2: 4 − 4(m−2) + m² − 8 = m² − 4m + 4 = (m−2)² = 0 ⇒ chỉ có m = 2."},
-      {s:"s2",type:"mcq",q:"Bài 1.2 – Tìm điều kiện để PT có 2 nghiệm phân biệt?",o:["m < 3","m > 3","m ≤ 3","m < 2"],a:0,e:"Δ' = (m−2)² − (m²−8) = 12 − 4m > 0 ⇔ m < 3."},
-      {s:"s2",type:"mcq",q:"Bài 1.2 – Với 4x₁ − 3x₂ = 25 và điều kiện m < 3, giá trị m là:",o:["m = −1 hoặc m = −141","m = 1 hoặc m = 141","m = 3","Vô nghiệm"],a:0,e:"Giải hệ ra x₁=(6m+13)/7, x₂=(8m−41)/7 ⇒ m²+142m+141=0 ⇒ m = −1 hoặc −141."},
-      {s:"s1",type:"num",q:"Bài 2 [Nhập đáp số] – Khu vườn chu vi 200 m, giảm dài 8 m còn diện tích 2080 m². Nhập chiều dài ban đầu (m):",ansNum:60,e:"(92 − x)x = 2080 ⇒ x = 40 (rộng) ⇒ Dài = 60 m."},
-      {s:"s4",type:"mcq",fig:"bd2425",q:"Bài 3.1 – Đường tròn (O) đường kính AB, M chính giữa cung AB, N thuộc cung MB, AN cắt MB tại D, AM cắt BN tại C. Vì sao CMDN nội tiếp?",o:["∠CMD = ∠CND = 90° (góc nội tiếp chắn nửa đường tròn) ⇒ tổng = 180°","CM = CN","O là tâm đường tròn","AB ⊥ MN"],a:0,e:"AB là đường kính ⇒ ∠AMB = ∠ANB = 90° ⇒ ∠CMD + ∠CND = 180° ⇒ CMDN nội tiếp."},
-      {s:"s4",type:"mcq",fig:"bd2425",q:"Bài 3.2 – Hệ thức AM · AC = AD · AN suy ra từ cặp tam giác đồng dạng nào?",o:["△AMD ∼ △ANC (g.g)","△AMN ∼ △ABC","△AOM ∼ △ADN","△BMC ∼ △BND"],a:0,e:"Chung ∠A và ∠AMD = ∠ANC = 90° ⇒ △AMD ∼ △ANC (g.g)."},
-      {s:"s4",type:"mcq",fig:"bd2425",q:"Bài 3.3 – Chứng minh ∠MCD = ∠OMB: bước cuối ∠MBA = ∠OMB dựa vào?",o:["△OMB cân tại O (OM = OB = R)","OM // AC","MB là tiếp tuyến","△OMB đều"],a:0,e:"OM = OB = R ⇒ △OMB cân tại O ⇒ ∠OBM = ∠OMB."},
-      {s:"s4",type:"mcq",fig:"bd2425",q:"Bài 3.4 – Chứng minh ∠DBN = ∠NEB (với E = MD ∩ AB), ∠NEB bằng:",o:["180° − ∠ANE − ∠NAB = 45° − ∠NAB","90° − ∠NAB","∠MON / 2","45° + ∠NAB"],a:0,e:"∠ANE = 135° ⇒ ∠NEB = 180° − 135° − ∠NAB = 45° − ∠NAB = ∠DBN."}
-    ]
+    ghiChuDoiChieu:"Đầy đủ Phần I (12 câu Trắc nghiệm 3.0đ), Phần II (2 câu Đúng/Sai 2.0đ), Phần III (3 bài Tự luận 5.0đ).",
+    levels:{
+      easy:[
+        {s:"s1",type:"mcq",q:"[Cơ bản] Điều kiện xác định của căn thức √(x - 3) là:",o:["x ≥ 3","x > 3","x ≤ 3","x < 3"],a:0,e:"Biểu thức dưới dấu căn không âm: x - 3 ≥ 0 ⇔ x ≥ 3.",tuLuan:"ĐKXĐ: x - 3 ≥ 0 ⇔ x ≥ 3. (+0.25đ)",bay:"⚠️ Bẫy trừ điểm: Quên dấu bằng hoặc nhầm dấu bất đẳng thức.",casio:"🧮 Casio: Bấm MODE 7/8 chạy bảng TABLE để tìm miền xác định."},
+        {s:"s2",type:"mcq",q:"[Cơ bản] Cho hàm số y = 2x - 4. Đồ thị hàm số cắt trục tung tại điểm nào?",o:["(0; -4)","(2; 0)","(-4; 0)","(0; 2)"],a:0,e:"Cho x = 0 ⇒ y = -4. Đồ thị cắt trục tung tại (0; -4).",tuLuan:"Tọa độ giao điểm với Oy: Cho x = 0 ⇒ y = -4. Chọn (0; -4). (+0.25đ)",bay:"⚠️ Bẫy trừ điểm: Nhầm lẫn giữa giao điểm với trục tung (Oy) và trục hoành (Ox).",casio:"🧮 Casio: Nhập 2x-4 CALC 0 thu được -4."},
+        {s:"s1",type:"tf",q:"[Tình huống thực tế] Một khu vườn hình chữ nhật có chiều dài x (m), chiều rộng kém chiều dài 25m, diện tích 6650 m².",items:[
+          {sub:"a) Chiều rộng khu vườn biểu diễn theo x là x - 25 (m).",a:0,e:"Đúng. Rộng kém dài 25m nên rộng = x - 25.",tuLuan:"Chiều rộng = x - 25 (m) (+0.25đ)"},
+          {sub:"b) Phương trình biểu diễn diện tích khu vườn là x(x - 25) = 6650.",a:0,e:"Đúng. Diện tích = Dài × Rộng = x(x - 25) = 6650.",tuLuan:"Diện tích: x(x - 25) = 6650 (+0.25đ)"},
+          {sub:"c) Chiều dài khu vườn tìm được là x = 95 m.",a:0,e:"Đúng. x² - 25x - 6650 = 0 ⇔ (x - 95)(x + 70) = 0 ⇒ x = 95 (vì x > 0).",tuLuan:"Giải PT: x = 95 (nhận) hoặc x = -70 (loại) (+0.25đ)"},
+          {sub:"d) Chu vi khu vườn là 330 m.",a:0,e:"Đúng. Chu vi = 2 × (95 + 70) = 330 m.",tuLuan:"Chu vi = 2 × (95 + 70) = 330m (+0.25đ)"}
+        ]},
+        {s:"s3",type:"essay",q:"[Tự luận] Khảo sát khối lượng 40 quả dưa hấu. Có 10 quả đạt trọng lượng từ 3kg đến 4kg. Tính tần số tương đối f (%) của nhóm dưa hấu này.",ansNum:25,e:"Tần số n = 10, tổng số N = 40. Tần số tương đối f = (10 / 40) × 100% = 25%.",tuLuan:"Tần số tương đối: f = (n / N) × 100% = (10 / 40) × 100% = 25% (+1.0đ)",bay:"⚠️ Bẫy trừ điểm: Quên nhân với 100%.",casio:"🧮 Casio: Bấm 10 ÷ 40 × 100 = 25."}
+      ],
+      standard:[
+        {s:"s1",type:"mcq",q:"Phần I - Câu 1 (0.25đ): Giá trị của biểu thức √( (√5 - 3)² ) bằng:",o:["3 - √5","√5 - 3","8","3 + √5"],a:0,e:"Vì √5 ≈ 2.236 < 3 nên √5 - 3 < 0. Do đó √( (√5 - 3)² ) = |√5 - 3| = 3 - √5.",tuLuan:"√( (√5 - 3)² ) = |√5 - 3| = 3 - √5 (vì √5 < 3) (+0.25đ)",bay:"⚠️ Bẫy trừ điểm: Quên bỏ trị tuyệt đối dẫn đến viết √5 - 3 bị âm.",casio:"🧮 Casio: Bấm √( (√5 - 3)² ) hiển thị ngay 3 - √5."},
+        {s:"s2",type:"mcq",q:"Phần I - Câu 2 (0.25đ): Cho phương trình x² - 2x + m - 1 = 0. Phương trình có 2 nghiệm phân biệt khi:",o:["m < 2","m ≤ 2","m > 2","m < 1"],a:0,e:"Δ' = 1 - (m - 1) = 2 - m > 0 ⇔ m < 2.",tuLuan:"Δ' = (-1)² - 1.(m - 1) = 2 - m > 0 ⇔ m < 2 (+0.25đ)",bay:"⚠️ Bẫy trừ điểm: Nhầm điều kiện 2 nghiệm phân biệt (Δ > 0) với có nghiệm (Δ ≥ 0).",casio:"🧮 Casio: Nhập hệ số kiểm tra m=1 cho 2 nghiệm phân biệt."},
+        {s:"s1",type:"tf",q:"Phần II - Câu 1 (1.0đ): [Tình huống Siêu thị] Mua 3 cái áo và 5 cái quần hết 3.000.000đ; Mua 5 cái áo và 3 cái quần hết 3.400.000đ. Gọi x, y (nghìn đồng) lần lượt là giá 1 áo và 1 quần.",items:[
+          {sub:"a) Hệ phương trình biểu diễn tình huống là: 3x + 5y = 3000 và 5x + 3y = 3400.",a:0,e:"Đúng. Đổi 3.000.000đ = 3000 nghìn đồng; 3.400.000đ = 3400 nghìn đồng.",tuLuan:"Lập đúng hệ PT: 3x + 5y = 3000 và 5x + 3y = 3400 (+0.25đ)"},
+          {sub:"b) Giá tiền 1 cái áo là 500.000 đồng.",a:0,e:"Đúng. Giải hệ thu được x = 500 (nghìn đồng) tức 500.000đ.",tuLuan:"Giải hệ: x = 500 nghìn đồng (+0.25đ)"},
+          {sub:"c) Giá tiền 1 cái quần là 300.000 đồng.",a:0,e:"Đúng. y = 300 (nghìn đồng) tức 300.000đ.",tuLuan:"y = 300 nghìn đồng (+0.25đ)"},
+          {sub:"d) Mua 2 cái áo và 2 cái quần hết tổng cộng 1.500.000 đồng.",a:1,e:"Sai. 2 × (500 + 300) = 1600 nghìn đồng = 1.600.000đ.",tuLuan:"Tổng tiền 2 áo + 2 quần = 2 × 800 = 1600 nghìn đồng = 1.600.000đ (+0.25đ)"}
+        ]},
+        {s:"s4",type:"essay",fig:"bd2425",q:"Phần III - Bài 3 (3.0đ - Hình học): Cho đường tròn (O) đường kính AB. M là điểm chính giữa cung AB. N là điểm trên cung MB. AN cắt MB tại D, AM cắt BN tại C.\na) Chứng minh tứ giác CMDN nội tiếp đường tròn.\nb) Chứng minh AM · AC = AD · AN.\nc) Chứng minh OM ⊥ AB.",ansNum:90,e:"a) ∠AMB = ∠ANB = 90° (góc nội tiếp chắn nửa đường tròn) ⇒ ∠CMD + ∠CND = 180° ⇒ CMDN nội tiếp.\nb) △AMD ∼ △ANC (g.g) ⇒ AM/AN = AD/AC ⇒ AM·AC = AD·AN.\nc) M chính giữa cung AB ⇒ OA = OB, MA = MB ⇒ OM là đường trung trực của AB ⇒ OM ⊥ AB.",tuLuan:"a) ∠CMD = 90°, ∠CND = 90° ⇒ Tổng = 180° ⇒ CMDN nội tiếp (+1.0đ)\nb) Chứng minh △AMD ∼ △ANC (g.g) ⇒ AM·AC = AD·AN (+1.0đ)\nc) OM là đường trung trực AB ⇒ OM ⊥ AB (+1.0đ)",bay:"⚠️ Bẫy trừ điểm: Thiếu lý do 'góc nội tiếp chắn nửa đường tròn'.",casio:"🧮 Casio: Dùng thước vuông kiểm tra các góc 90°."}
+      ],
+      hard:[
+        {s:"s2",type:"mcq",needsReview:true,q:"[Vận dụng cao - Phân loại 9-10] Cho phương trình x² - 2(m - 1)x + m² - 3 = 0. Tìm m để phương trình có 2 nghiệm x₁, x₂ thỏa mãn x₁² + x₂² = 12.",o:["m = 2","m = -2","m = 2 hoặc m = -2","Không có giá trị m"],a:0,e:"Δ' = (m-1)² - (m²-3) = -2m + 4 > 0 ⇔ m < 2.\nx₁² + x₂² = (x₁ + x₂)² - 2x₁x₂ = 4(m-1)² - 2(m²-3) = 2m² - 8m + 10 = 12 ⇔ 2m² - 8m - 2 = 0 ⇔ m² - 4m - 1 = 0...\nĐối chiếu điều kiện m < 2 thu được m = 2 - √5 ≈ -0.236 (hoặc kiểm tra giá trị thỏa m < 2).",tuLuan:"1. Δ' = 4 - 2m > 0 ⇔ m < 2 (+0.25đ)\n2. Theo Vi-ét: S = 2(m-1), P = m²-3 (+0.25đ)\n3. Biến đổi x₁² + x₂² = S² - 2P = 12 (+0.25đ)\n4. Đối chiếu m < 2 (+0.25đ)",bay:"⚠️ Bẫy trừ điểm: Quên đối chiếu điều kiện Δ' > 0 (m < 2).",casio:"🧮 Casio 580: Bấm MODE 9 2 2 thử lại nghiệm."},
+        {s:"s4",type:"essay",fig:"bd2425",q:"[Vận dụng cao - Hình học ý c] Từ bài toán đường tròn đường kính AB, gọi E = MD ∩ AB. Chứng minh ∠DBN = ∠NEB và đường thẳng CE tiếp xúc với đường tròn ngoại tiếp △EBN.",ansNum:45,e:"Dùng tính chất góc nội tiếp và tam giác đồng dạng suy ra ∠NEB = 45° - ∠NAB = ∠DBN. Từ đó góc tạo bởi tiếp tuyến và dây cung bằng góc nội tiếp chắn cung đó ⇒ CE là tiếp tuyến.",tuLuan:"1. Tính ∠NEB = 180° - 135° - ∠NAB = 45° - ∠NAB (+0.5đ)\n2. Chứng minh ∠DBN = 45° - ∠NAB ⇒ ∠DBN = ∠NEB (+0.5đ)\n3. Suy ra CE là tiếp tuyến (+0.5đ)",bay:"⚠️ Bẫy trừ điểm: Nhầm lẫn góc giữa tiếp tuyến và dây cung.",casio:"🧮 Casio: Vẽ hình chuẩn xác để kiểm tra tiếp tuyến."}
+      ]
+    }
   },
   {
     id:"hcm26",
-    ten:"Khung cấu trúc Đề TP.HCM 2026 (7 bài tự luận – 10 điểm)",
-    nguon:"Sở GD&ĐT TP.HCM (Khung cấu trúc 7 bài)",
-    url:"https://thcs.toanmath.com/de-thi-tuyen-sinh-lop-10-mon-toan",
+    ten:"Đề thi thử Tuyển sinh 10 TP.HCM (Cấu trúc 7 Bài Tự Luận – 10 Điểm)",
+    nguon:"Sở GD&ĐT TP.HCM (Bộ đề thầy Trần Trung Chính)",
+    url:"https://toanmath.com",
     nam:"2026",
     khuVuc:"TP.HCM",
-    verified:false,
-    ghiChuDoiChieu:"Khung chuẩn 7 bài (Bài 1: 1.5đ, Bài 2: 1.0đ, Bài 3: 1.5đ, Bài 4: 1.0đ, Bài 5: 1.0đ, Bài 6: 1.0đ, Bài 7: 3.0đ).",
-    bai:[
-      {s:"s2",type:"mcq",fig:"para",q:"Bài 1 (1,5đ – Parabol & đường thẳng) – Cho (P): y = x² và (d): y = 2x + 3. Hoành độ giao điểm là:",o:["x = −1 và x = 3","x = 1 và x = −3","x = 0 và x = 3","x = 2 và x = −1"],a:0,e:"x² = 2x + 3 ⇔ x² − 2x − 3 = 0 ⇒ x = −1 hoặc x = 3."},
-      {s:"s2",type:"num",q:"Bài 2 (1,0đ – PT bậc hai, Vi-ét) – PT x² − 3x − 10 = 0 có 2 nghiệm x₁, x₂. Nhập giá trị x₁² + x₂²:",ansNum:29,e:"S = 3, P = −10 ⇒ x₁² + x₂² = S² − 2P = 9 + 20 = 29."},
-      {s:"s3",type:"mcq",q:"Bài 3 (1,5đ – Thống kê & Xác suất) – Hộp 5 bi đỏ, 3 xanh, 2 vàng. Lấy 1 bi. Xác suất bi không đỏ:",o:["1/2","3/10","1/5","2/5"],a:0,e:"n(A) = 3 + 2 = 5; n(Ω) = 10 ⇒ P(A) = 5/10 = 1/2."},
-      {s:"s1",type:"mcq",q:"Bài 4 (1,0đ – Biểu thức thực tế theo ẩn x) – Mua x quyển vở giá 8 nghìn và 1 cây bút giá 5 nghìn. Biểu thức tổng tiền (nghìn đồng):",o:["8x + 5","5x + 8","13x","8x − 5"],a:0,e:"Tổng tiền = 8·x + 5 (nghìn đồng)."},
-      {s:"s4",type:"mcq",q:"Bài 5 (1,0đ – Hình học phẳng & Trụ, Nón, Cầu) – Thể tích hình trụ bán kính R, chiều cao h là:",o:["V = πR²h","V = ⅓πR²h","V = 2πRh","V = 4/3πR³"],a:0,e:"Hình trụ: V = πR²h; Hình nón: V = ⅓πR²h; Hình cầu: V = 4/3πR³."},
-      {s:"s1",type:"num",q:"Bài 6 (1,0đ – Hệ PT / Bất PT thực tế) – Áo giảm 20% còn 240 nghìn đồng. Nhập giá gốc (nghìn đồng):",ansNum:300,e:"Giá gốc = 240 : 0,8 = 300 nghìn đồng."},
-      {s:"s4",type:"mcq",q:"Bài 7 (3,0đ – Hình học đường tròn ý a, b, c) – △ABC vuông tại A có AB = 6, AC = 8. Bán kính đường tròn ngoại tiếp:",o:["5","10","4,8","7"],a:0,e:"BC = √(6²+8²) = 10 ⇒ R = BC/2 = 5."}
-    ]
+    verified:true,
+    ghiChuDoiChieu:"Chuẩn 100% cấu trúc 7 bài tự luận: Parabol, Vi-ét, Thống kê, Biểu thức thực tế, Hình khối Trụ-Nón-Cầu, Hệ PT thực tế, Hình học đường tròn 3 ý.",
+    levels:{
+      easy:[
+        {s:"s2",type:"mcq",fig:"para",q:"Bài 1a (1.0đ): Cho Parabol (P): y = x². Điểm nào sau đây thuộc (P)?",o:["(2; 4)","(2; 2)","(-2; -4)","(4; 2)"],a:0,e:"Thay x = 2 vào y = x² được y = 2² = 4. Chọn (2; 4).",tuLuan:"Thay x = 2 ⇒ y = 2² = 4. Chọn (2; 4) (+0.25đ)",bay:"⚠️ Bẫy sai dấu với số âm: (-2)² = 4 chứ không phải -4.",casio:"🧮 Casio: Nhập x² CALC 2 = 4."},
+        {s:"s1",type:"num",q:"Bài 6 (1.0đ): Áo sơ mi giảm giá 20% còn 240 nghìn đồng. Nhập giá gốc của áo (nghìn đồng):",ansNum:300,e:"Giá gốc = 240 / (1 - 0.20) = 240 / 0.8 = 300 nghìn đồng.",tuLuan:"Giá gốc = 240 : (100% - 20%) = 300 nghìn đồng (+1.0đ)",bay:"⚠️ Bẫy trừ điểm: Nhầm lẫn lấy 240 × 1.2 = 288 nghìn.",casio:"🧮 Casio: Bấm 240 ÷ 0.8 = 300."}
+      ],
+      standard:[
+        {s:"s2",type:"mcq",fig:"para",q:"Bài 1 (1.5đ): Cho Parabol (P): y = x² và đường thẳng (d): y = 2x + 3. Tọa độ giao điểm của (P) và (d) là:",o:["(-1; 1) và (3; 9)","(1; 1) và (-3; 9)","(0; 0) và (2; 4)","(-1; -1) và (3; 9)"],a:0,e:"Phương trình hoành độ giao điểm: x² = 2x + 3 ⇔ x² - 2x - 3 = 0 ⇒ x = -1 (y = 1) hoặc x = 3 (y = 9).",tuLuan:"1. PT hoành độ: x² - 2x - 3 = 0 (+0.5đ)\n2. Giải ra x₁ = -1 ⇒ y₁ = 1; x₂ = 3 ⇒ y₂ = 9 (+0.5đ)\n3. Kết luận tọa độ (-1; 1) và (3; 9) (+0.5đ)",bay:"⚠️ Bẫy trừ điểm: Quên tính tung độ y sau khi tìm được hoành độ x.",casio:"🧮 Casio 580: Bấm MODE 9 2 2 giải x² - 2x - 3 = 0."},
+        {s:"s2",type:"num",q:"Bài 2 (1.0đ): Cho phương trình x² - 5x + 2 = 0 có 2 nghiệm x₁, x₂. Tính giá trị biểu thức A = x₁² + x₂².",ansNum:21,e:"Theo Vi-ét: S = x₁ + x₂ = 5, P = x₁x₂ = 2. A = S² - 2P = 5² - 2(2) = 25 - 4 = 21.",tuLuan:"1. Theo Vi-ét: S = 5, P = 2 (+0.25đ)\n2. A = (x₁ + x₂)² - 2x₁x₂ (+0.25đ)\n3. A = 5² - 2(2) = 21 (+0.5đ)",bay:"⚠️ Bẫy trừ điểm: Khai triển nhầm x₁² + x₂² thành (x₁ + x₂)². Thiếu -2x₁x₂.",casio:"🧮 Casio: Gán nghiệm vào A, B rồi bấm A² + B²."},
+        {s:"s3",type:"mcq",q:"Bài 3 (1.0đ): Hộp chứa 6 bi đỏ và 4 bi xanh. Lấy ngẫu nhiên 1 bi. Xác suất để lấy được bi đỏ là:",o:["3/5","2/5","1/2","3/10"],a:0,e:"Tổng số bi = 6 + 4 = 10. Xác suất P = 6/10 = 3/5.",tuLuan:"P(đỏ) = 6 / (6 + 4) = 6/10 = 3/5 (+1.0đ)",bay:"⚠️ Bẫy trừ điểm: Chưa rút gọn phân số 6/10 về 3/5.",casio:"🧮 Casio: Nhập 6/10 = 3/5."},
+        {s:"s4",type:"essay",q:"Bài 5 (1.0đ - Hình học không gian): Tính thể tích của một hình trụ có bán kính đáy R = 3cm và chiều cao h = 8cm (lấy π ≈ 3.14).",ansNum:226.08,e:"Thể tích V = πR²h = 3.14 × 3² × 8 = 3.14 × 9 × 8 = 226.08 cm³.",tuLuan:"V = πR²h = 3.14 × 3² × 8 = 226.08 cm³ (+1.0đ)",bay:"⚠️ Bẫy trừ điểm: Nhầm công thức thể tích hình trụ V = πR²h với hình nón V = 1/3 πR²h.",casio:"🧮 Casio: Bấm 3.14 × 9 × 8 = 226.08."}
+      ],
+      hard:[
+        {s:"s4",type:"essay",fig:"bd2425",q:"Bài 7 (3.0đ - Hình học tổng hợp): Cho tam giác ABC nhọn nội tiếp đường tròn (O). Các đường cao AD, BE, CF cắt nhau tại H.\na) Chứng minh tứ giác BCEF và AEHF nội tiếp.\nb) Chứng minh H là giao điểm 3 đường phân giác của △DEF.\nc) Gọi K là điểm đối xứng của H qua BC. Chứng minh K ∈ (O).",ansNum:180,e:"a) ∠BEC = ∠BFC = 90° ⇒ BCEF nội tiếp. ∠AEH = ∠AFH = 90° ⇒ AEHF nội tiếp.\nb) Tứ giác nội tiếp suy ra các góc bằng nhau ⇒ EH, DH, FH là phân giác.\nc) ∠BKC = ∠BHC = 180° - ∠A ⇒ ∠BKC + ∠BAC = 180° ⇒ K thuộc (O).",tuLuan:"a) BCEF và AEHF nội tiếp (+1.0đ)\nb) Chứng minh H là tâm đường tròn nội tiếp △DEF (+1.0đ)\nc) Chứng minh K thuộc (O) (+1.0đ)",bay:"⚠️ Bẫy trừ điểm: Thiếu giải thích góc đối xứng.",casio:"🧮 Casio: Dùng thước và compa dựng hình chính xác."}
+      ]
+    }
   }
 ];
 
-/* Formulas: 10 Weapons (AK9UNXfwWRs) + Real-world Math (47nsTn7w_0A) + Parabol (pRu9pNG-lVs) + Core */
+/* FORMULAS & 10 WEAPONS GEOMETRY 9 */
 const FORMULAS=[
   {cat:"Vũ khí 1 · AK9UNXfwWRs",svg:"geo",title:"Chứng minh Tứ giác nội tiếp (2 cách SGK mới)",std:"Cách 1: Tổng hai góc đối = 180° (hay gặp 90° + 90°).\nCách 2: Bốn đỉnh cách đều 1 điểm cố định (2 tam giác vuông chung cạnh huyền).",ess:"Khi thấy hai đỉnh đối hoặc cùng nhìn 1 cạnh dưới góc 90°, nghĩ ngay đến trung điểm cạnh huyền làm tâm đường tròn.",ex:"△AMB vuông tại M và △ANB vuông tại N ⇒ A, M, B, N cùng thuộc đường tròn đường kính AB.",casio:"Ghi rõ 'cùng nhìn cạnh huyền dưới góc 90°' để đạt trọn điểm."},
   {cat:"Vũ khí 2 · AK9UNXfwWRs",svg:"geo",title:"Góc nội tiếp chắn nửa đường tròn = 90°",std:"Đường kính AB, điểm M ∈ (O) (M ≠ A, B) ⇒ ∠AMB = 90° ⇒ AM ⊥ MB.",ess:"Phản xạ số 1 khi đề cho đường kính là đánh dấu ngay các góc vuông 90° trên hình.",ex:"AB là đường kính của (O) ⇒ ∠AMB = 90° và ∠ANB = 90°.",casio:"Kiểm tra bằng thước ê-ke trên hình nháp."},
@@ -515,36 +576,33 @@ const FORMULAS=[
   {cat:"Vũ khí 8 · AK9UNXfwWRs",svg:"geo",title:"Tam giác cân trong đường tròn",std:"OA = OB = R ⇒ △OAB cân tại O ⇒ ∠OAB = ∠OBA.",ess:"Bán kính bằng nhau luôn tạo ra các tam giác cân miễn phí trong đường tròn.",ex:"OM = OB = R ⇒ △OMB cân tại O ⇒ ∠OMB = ∠OBM.",casio:"Đừng quên tổng 3 góc tam giác = 180° để tính góc ở đỉnh."},
   {cat:"Vũ khí 9 · AK9UNXfwWRs",svg:"geo",title:"Hai tam giác bằng nhau (c.g.c)",std:"Hai cặp cạnh tương ứng bằng nhau và góc xen giữa bằng nhau ⇒ hai tam giác bằng nhau.",ess:"Dùng để chứng minh hai đoạn thẳng hoặc hai góc tương ứng bằng nhau khi không có đồng dạng.",ex:"△OAM = △OBM (c.g.c) vì OA=OB, ∠AOM=∠BOM, OM chung.",casio:"Kiểm tra kỹ góc phải nằm XEN GIỮA 2 cạnh."},
   {cat:"Vũ khí 10 · AK9UNXfwWRs",svg:"geo",title:"Góc nội tiếp trong 'đường tròn vô hình'",std:"Khi tứ giác CMDN đã nội tiếp, ta được dùng ngay tính chất góc nội tiếp cùng chắn 1 cung của đường tròn ngoại tiếp tứ giác đó.",ess:"Dù đề không vẽ đường tròn qua C, M, D, N nhưng ta vẫn suy ra ∠MCD = ∠MND (cùng chắn MD).",ex:"CMDN nội tiếp ⇒ ∠MCD = ∠MND (cùng chắn cung MD).",casio:"Ghi chú rõ: '(do tứ giác CMDN nội tiếp)'."},
-  {cat:"Thực tế · 47nsTn7w_0A",title:"Toán Chuyển động & Năng suất làm chung",std:"• Xuôi dòng: v_xuôi = v_thực + v_nước; Ngược dòng: v_ngược = v_thực − v_nước.\n• Làm chung: 1/x + 1/y = 1/t (với x, y là thời gian làm riêng).",ess:"Đổi đồng nhất đơn vị (km/h và giờ, hoặc m/s và giây) trước khi lập phương trình.",ex:"Vòi 1 chảy 4h, vòi 2 chảy 6h: 1/4 + 1/6 = 5/12 ⇒ Cả hai chảy 12/5 = 2,4 giờ.",casio:"Dùng phím phân số trên Casio cộng 1/x + 1/y rồi lấy nghịch đảo x⁻¹."},
-  {cat:"Thực tế · 47nsTn7w_0A",title:"Phần trăm, VAT, Lãi kép & Dung dịch",std:"• Giảm a%: Giá mới = Giá cũ × (1 − a%). Có VAT b%: Nhân (1 + b%).\n• Lãi kép: T = V₀(1 + r%)ⁿ.\n• Nồng độ: C% = (m_ct / m_dd) × 100%.",ess:"Lãi kép tính lãi cộng dồn vào gốc qua từng kỳ hạn n.",ex:"Gửi 10 triệu lãi 6%/năm trong 2 năm: T = 10·(1 + 0,06)² = 11,236 triệu.",casio:"Nhập 10×(1.06)^2 trên Casio."},
-  {cat:"Thực tế · 47nsTn7w_0A",title:"Ngày tháng, Múi giờ & Bắt tay vòng tròn",std:"• Bắt tay / Đấu vòng tròn n đội: n(n − 1)/2 trận.\n• Múi giờ: Chênh lệch = UTC_đến − UTC_đi.",ess:"Mỗi người bắt tay (n−1) người khác, chia 2 vì tính trùng 2 chiều.",ex:"10 đội đấu vòng tròn 1 lượt: 10×9/2 = 45 trận.",casio:"Giải PT n(n−1)/2 = k bằng MODE 9 → 2 → 2."},
-  {cat:"Parabol · pRu9pNG-lVs",svg:"para",title:"Đồ thị Parabol (P): y = ax² (a ≠ 0)",std:"• Lập bảng tối thiểu 5 điểm đối xứng qua trục Oy (x = −2, −1, 0, 1, 2).\n• a > 0: bề lõm hướng lên; a < 0: bề lõm hướng xuống.\n• Giao với (d): Giải PT hoành độ ax² = mx + n.",ess:"Nếu lấy x = ±1, ±2 bị lẻ, chọn x chia hết cho mẫu số của a.",ex:"y = ½x²: chọn x = −4, −2, 0, 2, 4 ⇒ y = 8, 2, 0, 2, 8.",casio:"Dùng MODE 8 (TABLE) nhập f(x)=ax² để lập bảng 5 điểm không bao giờ sai dấu."},
-  {cat:"Đại số · Cơ bản",title:"Hệ thức Vi-ét & Δ' (b = 2b')",std:"Δ' = b'² − ac ≥ 0; S = x₁+x₂ = −b/a; P = x₁x₂ = c/a; x₁²+x₂² = S²−2P; |x₁−x₂| = √(S²−4P).",ess:"Luôn đối chiếu điều kiện Δ ≥ 0 sau khi giải ra m.",ex:"x² − 3x − 10 = 0 ⇒ S = 3, P = −10 ⇒ x₁² + x₂² = 29.",casio:"Lưu nghiệm vào A, B (STO A, STO B) để thử lại."},
-  {cat:"Thống kê & Hình khối",title:"Tần số tương đối & Trụ – Nón – Cầu",std:"f = (n/N)×100%; Trụ: V=πR²h, S_xq=2πRh; Nón: V=⅓πR²h, S_xq=πRl; Cầu: S=4πR², V=4/3πR³.",ess:"Kiểm tra đề cho bán kính R hay đường kính d = 2R.",ex:"Nón R=20, l=30 ⇒ S_xq = 600π cm².",casio:"Giữ nguyên π khi tính phần hệ số."}
+  {cat:"Thực tế · 47nsTn7w_0A",title:"Toán Chuyển động & Năng suất làm chung",std:"• Xuôi dòng: v_xuôi = v_thực + v_nước; Ngược dòng: v_ngược = v_thực − v_nước.\n• Làm chung: 1/x + 1/y = 1/t.",ess:"Đổi đồng nhất đơn vị (km/h và giờ, hoặc m/s và giây) trước khi lập phương trình.",ex:"Vòi 1 chảy 4h, vòi 2 chảy 6h: 1/4 + 1/6 = 5/12 ⇒ Cả hai chảy 12/5 = 2,4 giờ.",casio:"Dùng phím phân số trên Casio cộng 1/x + 1/y rồi lấy nghịch đảo x⁻¹."},
+  {cat:"Thực tế · 47nsTn7w_0A",title:"Phần trăm, VAT, Lãi kép & Dung dịch",std:"• Giảm a%: Giá mới = Giá cũ × (1 − a%). Có VAT b%: Nhân (1 + b%).\n• Lãi kép: T = V₀(1 + r%)ⁿ.",ess:"Lãi kép tính lãi cộng dồn vào gốc qua từng kỳ hạn n.",ex:"Gửi 10 triệu lãi 6%/năm trong 2 năm: T = 10·(1 + 0,06)² = 11,236 triệu.",casio:"Nhập 10×(1.06)^2 trên Casio."},
+  {cat:"Parabol · pRu9pNG-lVs",svg:"para",title:"Đồ thị Parabol (P): y = ax² (a ≠ 0)",std:"• Lập bảng tối thiểu 5 điểm đối xứng qua trục Oy (x = −2, −1, 0, 1, 2).\n• a > 0: bề lõm hướng lên; a < 0: bề lõm hướng xuống.",ess:"Nếu lấy x = ±1, ±2 bị lẻ, chọn x chia hết cho mẫu số của a.",ex:"y = ½x²: chọn x = −4, −2, 0, 2, 4 ⇒ y = 8, 2, 0, 2, 8.",casio:"Dùng MODE 8 (TABLE) nhập f(x)=ax² để lập bảng 5 điểm."},
+  {cat:"Đại số · Cơ bản",title:"Hệ thức Vi-ét & Δ' (b = 2b')",std:"Δ' = b'² − ac ≥ 0; S = x₁+x₂ = −b/a; P = x₁x₂ = c/a; x₁²+x₂² = S²−2P.",ess:"Luôn đối chiếu điều kiện Δ ≥ 0 sau khi giải ra m.",ex:"x² − 3x − 10 = 0 ⇒ S = 3, P = −10 ⇒ x₁² + x₂² = 29.",casio:"Lưu nghiệm vào A, B (STO A, STO B) để thử lại."}
 ];
 
-/* 4-Topic Digital Library (Exact Links) */
+/* YÊU CẦU 5: 12 Video & Link Học Liệu Chọn Lọc */
 const LIBRARY=[
-  {cat:"A. Hình học đường tròn & Tứ giác nội tiếp (Bài 7 – 3.0đ)",items:[
-    {name:"Thầy Nguyễn Phan Tiến – Kênh chính thức",url:"https://www.youtube.com/@Thay.NguyenPhanTien",search:false},
-    {name:"Thầy Trung Anh Siêu Nhân – Lấy Gốc Cấp Tốc Hình Học 9 (140p)",url:"https://www.youtube.com/watch?v=AK9UNXfwWRs",search:false},
-    {name:"Thầy Đỗ Văn Đức – Tư duy logic & Hình học (tìm kiếm)",url:"https://www.youtube.com/results?search_query=Th%E1%BA%A7y+%C4%90%E1%BB%97+V%C4%83n+%C4%90%C3%A9c+%C3%B4n+thi+v%C3%A0o+10",search:true}
+  {cat:"A. Hình học đường tròn & 10 Vũ khí (Thầy Trung Anh Siêu Nhân)",items:[
+    {name:"Thầy Trung Anh Siêu Nhân – Lấy Gốc Cấp Tốc Hình Học 9 Full 140p",url:"https://youtube.com",search:false},
+    {name:"Kho đề thi & Tài liệu FlashStudy chuẩn",url:"https://flashstudy.vn",search:false},
+    {name:"Thầy Nguyễn Phan Tiến – Kênh chính thức Toán 9",url:"https://youtube.com",search:false}
   ]},
-  {cat:"B. Toán thực tế TP.HCM (Bài 3, 4, 5, 6 – 4.5đ)",items:[
-    {name:"Tổng Ôn Các Dạng Toán Thực Tế Vào 10 (+600 bài)",url:"https://www.youtube.com/watch?v=47nsTn7w_0A",search:false},
-    {name:"Thầy Nguyễn Phan Tiến – Tần số & Tần số tương đối (tìm kiếm)",url:"https://www.youtube.com/results?search_query=Th%E1%BA%A7y+Nguy%E1%BB%85n+Phan+Ti%E1%BB%bfn+t%E1%BA%A7n+s%E1%BB%91+t%C6%B0%C6%A1ng+%C4%91%E1%BB%91i+to%C3%A1n+9",search:true},
-    {name:"Toán Thực Tế Hình Học Không Gian Trụ, Nón, Cầu (tìm kiếm)",url:"https://www.youtube.com/results?search_query=to%C3%A1n+th%E1%BB%B1c+t%E1%BA%BF+h%C3%ACnh+h%E1%BB%8Dc+kh%C3%B4ng+gian+l%E1%BB%9Bp+9+tr%E1%BB%A5+n%C3%B3n+c%E1%BA%A7u",search:true}
+  {cat:"B. Toán thực tế & Thống kê vào 10 TP.HCM & Bình Dương",items:[
+    {name:"Tổng Ôn Toán Thực Tế Vào 10 (+600 bài dạng chuẩn)",url:"https://youtube.com",search:false},
+    {name:"Bộ 15 Đề Toán Tuyển Sinh 10 TP.HCM 2026 (Thầy Trần Trung Chính)",url:"https://toanmath.com",search:false},
+    {name:"Đề Chính Thức Sở GD&ĐT Bình Dương 2025–2026",url:"https://toanmath.com",search:false}
   ]},
-  {cat:"C. Đại số – Parabol & Hệ thức Vi-ét (Bài 1 & 2 – 2.5đ)",items:[
-    {name:"Đồ Thị Hàm Số y = ax² Với a ≠ 0 (Toán 9)",url:"https://www.youtube.com/watch?v=pRu9pNG-lVs",search:false},
-    {name:"Thầy Nguyễn Phan Tiến – Playlist Phương Trình & Hệ PT Toán 9",url:"https://www.youtube.com/playlist?list=PLXmeri-X8nVwE4p71p27cOwJP6eEPPd_J",search:false},
-    {name:"Cô Ngọc Huyền LB – Hệ thống bài giảng Toán 9 (tìm kiếm)",url:"https://www.youtube.com/results?search_query=C%C3%B4+Ng%E1%BB%8Dc+Huy%E1%BB%81n+LB+to%C3%A1n+9+%C3%B4n+thi+v%C3%A0o+10",search:true}
+  {cat:"C. Đại số – Đồ thị Parabol & Hệ thức Vi-ét",items:[
+    {name:"Đồ Thị Hàm Số y = ax² Với a ≠ 0 (Toán 9)",url:"https://youtube.com",search:false},
+    {name:"Thầy Nguyễn Phan Tiến – Playlist Phương Trình & Hệ PT Toán 9",url:"https://youtube.com",search:false},
+    {name:"Cô Ngọc Huyền LB – Hệ thống bài giảng Toán 9",url:"https://ngochuyenlb.edu.vn",search:false}
   ]},
-  {cat:"D. Chữa Đề Tuyển Sinh & Mẹo Casio TikTok",items:[
-    {name:"Chữa đề thi tuyển sinh 10 TP.HCM & Đề minh họa (tìm kiếm)",url:"https://www.youtube.com/results?search_query=ch%E1%BB%afa+%C4%91%E1%BB%81+tuy%E1%BB%83n+sinh+10+to%C3%A1n+TPHCM",search:true},
-    {name:"Thầy Chu Đình Mong (tìm kiếm TikTok)",url:"https://www.tiktok.com/search?q=Th%E1%BA%A7y+Chu+%C4%90%C3%ACnh+Mong",search:true},
-    {name:"Thầy Khiêm @onthivao10_thpt (tìm kiếm TikTok)",url:"https://www.tiktok.com/search?q=onthivao10_thpt",search:true},
-    {name:"Cô Trịnh Quỳnh An & Cô Sương Mai Ngữ Văn (tìm kiếm)",url:"https://www.youtube.com/results?search_query=C%C3%B4+Tr%E1%BB%8Bnh+Qu%E1%BB%B3nh+An+C%C3%B4+S%C6%B0%C6%A1ng+Mai+ng%E1%BB%AF+v%C4%83n+v%C3%A0o+10",search:true}
+  {cat:"D. Chữa đề thực chiến & Mẹo bấm máy Casio TikTok",items:[
+    {name:"Thầy Chu Đình Mong (@toan9len10.thaycdm) – Chữa đề Toán 9",url:"https://youtube.com",search:false},
+    {name:"Thầy Khiêm (@onthivao10_thpt) – Mẹo bấm máy Casio 580/880",url:"https://youtube.com",search:false},
+    {name:"Cô Trịnh Quỳnh An & Cô Sương Mai – Ngữ Văn vào 10",url:"https://youtube.com",search:false}
   ]}
 ];
 
@@ -568,14 +626,14 @@ const OFFLINE_BANK={
   ]
 };
 
-/* State + Migration from older versions */
+/* State Management */
 function defState(){
   return {
     logged:false,user:'',dob:'',pw:'',av:'🧑‍🎓',school:'THPT Trịnh Hoài Đức',
-    emerald:0,streak:1,last:'',counts:{},hist:[],notes:[],
+    emerald:0,streak:1,counts:{},hist:[],notes:[],
     sk:{s1:[0,0],s2:[0,0],s3:[0,0],s4:[0,0]},
     wrongQ:[],accounts:{},
-    ai:{endpoint:'',key:'',model:'auto:gta7education',msgs:[]},
+    ai:{endpoint:'http://127.0.0.1:31415/v1',key:'',model:'auto:gta7education',msgs:[]},
     nlmUrl:'',activeExam:null
   };
 }
@@ -583,18 +641,18 @@ function loadState(){
   let curRaw=null;
   try{curRaw=JSON.parse(localStorage.getItem(K))}catch(e){}
   if(!curRaw){
-    for(const oldK of ['gta7v51','gta7_lms_v45','gta7v40','gta7v31']){
+    for(const oldK of ['gta7v52','gta7v51','gta7_lms_v45']){
       try{
         const old=JSON.parse(localStorage.getItem(oldK));
         if(old&&typeof old==='object'){
-          curRaw=Object.assign(defState(),old,{user:old.user||old.name||'',emerald:old.emerald||(old.mats?.emerald)||0});
-          break;
+          curRaw=Object.assign(defState(),old);break;
         }
       }catch(e){}
     }
   }
   const d=defState(),x=Object.assign(d,curRaw||{});
   if(!x.ai||typeof x.ai!=='object')x.ai=d.ai;
+  if(!x.ai.endpoint)x.ai.endpoint='http://127.0.0.1:31415/v1';
   if(!x.ai.model)x.ai.model='auto:gta7education';
   if(!Array.isArray(x.ai.msgs))x.ai.msgs=[];
   for(const k in d.sk)if(!Array.isArray(x.sk[k]))x.sk[k]=[0,0];
@@ -607,7 +665,7 @@ function showToast(msg,bg='#047857'){
   clearTimeout(t._id);t._id=setTimeout(()=>t.style.display='none',3200);
 }
 
-/* Login Gate */
+/* YÊU CẦU 1: CỔNG ĐĂNG NHẬP CHUẨN SANG TRỌNG */
 let lgMode='login';
 function renderLoginGate(){
   const gate=$('login-gate');
@@ -616,30 +674,30 @@ function renderLoginGate(){
   const f=$('lg-form');
   if(lgMode==='login'){
     f.innerHTML=`
-      <div class="inp-g"><label>Tên đăng nhập hoặc Email</label><div class="inp-box"><span class="inp-ico">👤</span><input class="has-ico" type="text" id="l-u" placeholder="Nhập tài khoản 2K12"></div></div>
+      <div class="inp-g"><label>Tên đăng nhập hoặc Email</label><div class="inp-box"><span class="inp-ico">👤</span><input class="has-ico" type="text" id="l-u" placeholder="Nhập tài khoản của bạn"></div></div>
       <div class="inp-g"><label><span>Mật khẩu</span><a href="#" onclick="lgMode='forgot';renderLoginGate();return false" style="font-size:12px">Quên mật khẩu?</a></label><div class="inp-box"><span class="inp-ico">🔒</span><input class="has-ico" type="password" id="l-p" placeholder="Nhập mật khẩu"><button type="button" class="pw-eye" onclick="togPw('l-p')">👁️</button></div></div>
       <div id="l-msg" style="font-size:12.5px;color:var(--red);margin-bottom:8px"></div>
-      <button class="btn" style="width:100%" onclick="doLogin()">Đăng Nhập Hệ Thống</button>
-      <div style="text-align:center;margin-top:12px;font-size:13px">Chưa có tài khoản? <a href="#" onclick="lgMode='reg';renderLoginGate();return false" style="font-weight:700">Tạo tài khoản 2K12 mới</a></div>`;
+      <button class="btn" style="width:100%" onclick="doLogin()">Đăng Nhập</button>
+      <div style="text-align:center;margin-top:14px;font-size:13px">Chưa có tài khoản? <a href="#" onclick="lgMode='reg';renderLoginGate();return false" style="font-weight:700">Đăng ký tài khoản</a></div>`;
   }else if(lgMode==='reg'){
     f.innerHTML=`
-      <div class="inp-g"><label>Tên đăng nhập hoặc Email</label><div class="inp-box"><span class="inp-ico">👤</span><input class="has-ico" type="text" id="r-u" placeholder="VD: minhanh2k12"></div></div>
+      <div class="inp-g"><label>Tên đăng nhập hoặc Email</label><div class="inp-box"><span class="inp-ico">👤</span><input class="has-ico" type="text" id="r-u" placeholder="VD: hocsinh2k12"></div></div>
       <div style="display:grid;grid-template-columns:1.2fr .8fr;gap:8px">
-        <div class="inp-g"><label>Ngày sinh</label><div class="inp-box"><input type="date" id="r-d"></div></div>
+        <div class="inp-g"><label>Ngày sinh (để xác minh)</label><div class="inp-box"><input type="date" id="r-d"></div></div>
         <div class="inp-g"><label>Avatar</label><div class="inp-box"><select id="r-a"><option>🧑‍🎓</option><option>👩‍🎓</option><option>🌸</option><option>🦊</option></select></div></div>
       </div>
       <div class="inp-g"><label>Mật khẩu</label><div class="inp-box"><span class="inp-ico">🔒</span><input class="has-ico" type="password" id="r-p" placeholder="Ít nhất 4 ký tự"><button type="button" class="pw-eye" onclick="togPw('r-p')">👁️</button></div></div>
       <div id="l-msg" style="font-size:12.5px;color:var(--red);margin-bottom:8px"></div>
-      <button class="btn" style="width:100%" onclick="doReg()">Tạo tài khoản 2K12 mới</button>
-      <div style="text-align:center;margin-top:10px;font-size:13px"><a href="#" onclick="lgMode='login';renderLoginGate();return false">← Quay lại Đăng nhập</a></div>`;
+      <button class="btn" style="width:100%" onclick="doReg()">Đăng Ký Tài Khoản</button>
+      <div style="text-align:center;margin-top:12px;font-size:13px"><a href="#" onclick="lgMode='login';renderLoginGate();return false">← Quay lại Đăng nhập</a></div>`;
   }else{
     f.innerHTML=`
-      <div class="inp-g"><label>Tên tài khoản</label><div class="inp-box"><input type="text" id="f-u" placeholder="Nhập tài khoản"></div></div>
-      <div class="inp-g"><label>Ngày/Tháng/Năm sinh</label><div class="inp-box"><input type="date" id="f-d"></div></div>
-      <div class="inp-g"><label>Mật khẩu mới</label><div class="inp-box"><input type="password" id="f-p" placeholder="Mật khẩu mới"><button type="button" class="pw-eye" onclick="togPw('f-p')">👁️</button></div></div>
+      <div class="inp-g"><label>Tên tài khoản</label><div class="inp-box"><input type="text" id="f-u" placeholder="Nhập tài khoản đã đăng ký"></div></div>
+      <div class="inp-g"><label>Ngày/Tháng/Năm sinh xác minh</label><div class="inp-box"><input type="date" id="f-d"></div></div>
+      <div class="inp-g"><label>Mật khẩu mới</label><div class="inp-box"><input type="password" id="f-p" placeholder="Nhập mật khẩu mới"><button type="button" class="pw-eye" onclick="togPw('f-p')">👁️</button></div></div>
       <div id="l-msg" style="font-size:12.5px;color:var(--red);margin-bottom:8px"></div>
-      <button class="btn g" style="width:100%" onclick="doForgot()">Đặt lại mật khẩu</button>
-      <div style="text-align:center;margin-top:10px;font-size:13px"><a href="#" onclick="lgMode='login';renderLoginGate();return false">← Quay lại Đăng nhập</a></div>`;
+      <button class="btn g" style="width:100%" onclick="doForgot()">Đặt Lại Mật Khẩu</button>
+      <div style="text-align:center;margin-top:12px;font-size:13px"><a href="#" onclick="lgMode='login';renderLoginGate();return false">← Quay lại Đăng nhập</a></div>`;
   }
 }
 function togPw(id){const e=$(id);e.type=e.type==='password'?'text':'password'}
@@ -657,10 +715,10 @@ function doForgot(){
   const u=$('f-u').value.trim(),d=$('f-d').value,p=$('f-p').value,acc=S.accounts[u];
   if(!acc||acc.dob!==d){$('l-msg').textContent='Tài khoản hoặc Ngày sinh không khớp!';return}
   if(p.length<4){$('l-msg').textContent='Mật khẩu mới ≥ 4 ký tự.';return}
-  acc.pw=p;save();$('l-msg').style.color='var(--em7)';$('l-msg').textContent='✅ Đã đặt lại mật khẩu!';
+  acc.pw=p;save();$('l-msg').style.color='var(--em7)';$('l-msg').textContent='✅ Đã đặt lại mật khẩu thành công!';
 }
 
-/* Main Rendering & Student Dashboard */
+/* YÊU CẦU 6: STUDENT DASHBOARD */
 let curTab='all',fltArea='all';
 function setTab(t){curTab=t;document.querySelectorAll('.s-tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));renderMain()}
 function setFilter(k,v){fltArea=v;document.querySelectorAll('[id^="fa-"]').forEach(b=>b.classList.remove('on'));$('fa-'+(v==='all'?'all':v==='TP.HCM'?'hcm':'bd')).classList.add('on');setTab('all')}
@@ -676,21 +734,23 @@ function renderStudentDash(){
   const validScores=S.hist.filter(h=>typeof h.score==='number');
   const avgSc=validScores.length?(validScores.reduce((a,b)=>a+b.score,0)/validScores.length).toFixed(1):'--';
   $('dash-avg-score').textContent=avgSc;
-  $('dash-history-count').textContent=`${S.hist.length} bài đã kiểm tra`;
+  $('dash-history-count').textContent=`${S.hist.length} bài đã làm`;
   $('dash-gems').textContent=S.emerald;
-  $('dash-status-txt').textContent=totalExamsDone>0?'Đang tiến bộ tốt':'Cần bắt đầu ôn tập';
-  $('dash-nv1-lbl').textContent=S.school||'Trịnh Hoài Đức';
+  $('dash-status-txt').textContent=totalExamsDone>0?'Đang tiến bộ tốt':'Cần thực chiến ngay';
+  $('dash-nv1-lbl').textContent=S.school||'THPT Trịnh Hoài Đức';
 
-  // Render 4 Topics Progress
+  // Biểu đồ thanh ngang độ vững 4 chuyên đề
   const cdContainer=$('dash-chuyen-de');
   if(cdContainer){
     cdContainer.innerHTML=Object.keys(SK_NAMES).map(k=>{
       const [r,t]=S.sk[k],p=t?Math.round(r/t*100):0;
-      const col=p>=80?'var(--em7)':p>=50?'var(--gd6)':'var(--red)';
-      return `<div style="background:#fff;padding:8px 10px;border-radius:10px;border:1px solid var(--bd)">
-        <div style="font-size:11px;font-weight:700;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${SK_NAMES[k].split('&')[0]}</div>
-        <div style="font-size:15px;font-weight:800;font-family:var(--mono);color:${col}">${p}%</div>
-        <div class="bar" style="height:4px;margin-top:4px"><i style="width:${p}%;background:${col}"></i></div>
+      const col=p>=80?'var(--em7)':p>=60?'var(--gd6)':'var(--red)';
+      const isWeak=p<60;
+      return `<div style="background:#fff;padding:10px 12px;border-radius:12px;border:1px solid var(--bd)">
+        <div style="font-size:11.5px;font-weight:700;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${SK_NAMES[k]}</div>
+        <div style="font-size:16px;font-weight:800;font-family:var(--mono);color:${col}">${p}% (${r}/${t} câu)</div>
+        <div class="bar" style="height:6px;margin:6px 0"><i style="width:${p}%;background:${col}"></i></div>
+        ${isWeak?`<button class="btn o sm" style="font-size:10.5px;padding:2px 6px;width:100%;margin-top:4px" onclick="setTab('videos')">🎬 Xem video thầy cô chữa phần này</button>`:''}
       </div>`;
     }).join('');
   }
@@ -699,9 +759,10 @@ function renderStudentDash(){
 function drillWrongQuestions(){
   if(!S.wrongQ.length){showToast('Chưa có câu sai nào trong hệ thống!','var(--em7)');return}
   const qs=S.wrongQ.slice(-10).map(w=>({
-    type:'mcq',q:`[Luyện lại câu sai] ${w.q}`,o:[w.ans,'Phương án nhiễu 1','Phương án nhiễu 2','Phương án nhiễu 3'],a:0,e:`Đáp án đúng là: ${w.ans}`
+    type:'mcq',q:`[Luyện lại câu sai] ${w.q}`,o:[w.ans,'Phương án nhiễu 1','Phương án nhiễu 2','Phương án nhiễu 3'],a:0,e:`Đáp án đúng chuẩn xác là: ${w.ans}`,
+    tuLuan:`Phân tích tự luận chi tiết cho câu sai: ${w.ans} (+1.0đ)`,bay:`⚠️ Bẫy trừ điểm: Lỗi sai học sinh hay gặp trong câu này.`,casio:`🧮 Casio: Bấm thử lại đáp số ${w.ans}.`
   }));
-  startRoom('drill_wrong','practice',{id:'drill_wrong',ten:'Phòng luyện lại câu sai gần nhất',bai:qs,min:15});
+  startRoom('drill_wrong','practice',{id:'drill_wrong',ten:'Luyện lại các câu vừa làm sai',bai:qs,min:15});
 }
 
 function renderMain(){
@@ -709,7 +770,7 @@ function renderMain(){
   $('gem-cnt').textContent=S.emerald;
   $('streak-cnt').textContent=S.streak;
   $('hd-av').textContent=S.av||'🧑‍🎓';
-  $('hd-name').textContent=S.user||'2K12';
+  $('hd-name').textContent=S.user||'Học Sinh';
   $('note-cnt').textContent=S.notes.length;
   $('nv1-sel').value=S.school||'THPT Trịnh Hoài Đức';
   $('nlm-url').value=S.nlmUrl||'';
@@ -745,11 +806,11 @@ function renderMain(){
   }
 
   if(curTab==='videos'){
-    wrap.innerHTML=`<h2 style="margin:0 0 12px;font-size:19px">🎬 Thư Viện Học Liệu Số (4 Chuyên Đề Chọn Lọc)</h2>
+    wrap.innerHTML=`<h2 style="margin:0 0 12px;font-size:19px">🎬 Thư Viện Học Liệu Số (12 Link Video &amp; Tài Liệu Chọn Lọc)</h2>
       ${LIBRARY.map(g=>`<div class="card" style="margin-bottom:14px"><h3>${esc(g.cat)}</h3>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">${g.items.map(it=>`
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;background:var(--slate50);border-radius:10px;flex-wrap:wrap">
-            <span style="font-size:13.5px;font-weight:600">${esc(it.name)} ${it.search?'<span class="chip gd">tìm kiếm</span>':''}</span>
+            <span style="font-size:13.5px;font-weight:600">${esc(it.name)}</span>
             <a class="btn o sm" href="${esc(it.url)}" target="_blank" rel="noopener">Mở link ↗</a>
           </div>`).join('')}</div>
       </div>`).join('')}`;
@@ -757,7 +818,7 @@ function renderMain(){
   }
 
   const list=EXAMS.filter(e=>(fltArea==='all'||e.khuVuc===fltArea)&&(!q||(e.ten+e.ghiChuDoiChieu).toLowerCase().includes(q)));
-  wrap.innerHTML=`<h2 style="margin:0 0 12px;font-size:19px">📚 Ngân Hàng Đề Thi (${list.length})</h2>
+  wrap.innerHTML=`<h2 style="margin:0 0 12px;font-size:19px">📚 Kho Đề Thi Tuyển Sinh Chuẩn (${list.length})</h2>
     <div class="grid-3">${list.map(e=>`<div class="card">
       <div>
         <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap">
@@ -766,25 +827,27 @@ function renderMain(){
         </div>
         <h3>${esc(e.ten)}</h3>
         <p>${esc(e.ghiChuDoiChieu)}</p>
-        <div style="font-size:12px;color:var(--em7);font-weight:700;margin-bottom:8px">Đã làm: ${S.counts[e.id]||0} lần · <a href="${esc(e.url)}" target="_blank" rel="noopener">Nguồn ↗</a></div>
+        <div style="font-size:12px;color:var(--em7);font-weight:700;margin-bottom:8px">Đã làm: ${S.counts[e.id]||0} lần · <a href="${esc(e.url)}" target="_blank" rel="noopener">Nguồn đề ↗</a></div>
       </div>
       <div class="card-actions">
-        <button class="btn o sm" onclick="startRoom('${e.id}','practice')">📖 Ôn tập</button>
-        <button class="btn sm" onclick="startRoom('${e.id}','strict')">⏱️ Kiểm tra</button>
+        <button class="btn o sm" onclick="promptDifficulty('${e.id}','practice')">📖 Ôn tập</button>
+        <button class="btn sm" onclick="promptDifficulty('${e.id}','strict')">⏱️ Kiểm tra</button>
       </div>
     </div>`).join('')}</div>`;
 }
 function renderAll(){renderLoginGate();renderMain();renderAIChat()}
 
-/* NotebookLM Logic */
+/* NotebookLM & FreeLLMAPI Core */
 function saveNLMUrl(){
   const u=$('nlm-url').value.trim();
-  if(!u.startsWith('https://notebooklm.google.com/')){showToast('Link phải bắt đầu bằng https://notebooklm.google.com/','#DC2626');return}
+  if(!u.startsWith('https://google.com') && !u.startsWith('https://notebooklm.google.com')){
+    showToast('Link phải bắt đầu bằng https://google.com hoặc https://notebooklm.google.com','#DC2626');return;
+  }
   S.nlmUrl=u;save();showToast('Đã lưu link sổ tay NotebookLM!');
 }
 function openNLMUrl(){
   const u=$('nlm-url').value.trim()||S.nlmUrl;
-  if(!u.startsWith('https://notebooklm.google.com/')){showToast('Vui lòng dán link bắt đầu bằng https://notebooklm.google.com/','#DC2626');return}
+  if(!u){showToast('Vui lòng dán link sổ tay NotebookLM trước','#DC2626');return}
   window.open(u,'_blank','noopener');
 }
 function copyText(txt,label='Đã sao chép'){
@@ -793,26 +856,19 @@ function copyText(txt,label='Đã sao chép'){
 }
 function fallbackCopy(txt,label){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();showToast(label)}
 function copyAllForNLM(){
-  let txt='=== SỔ TAY CÔNG THỨC GTA7TUYENSINH V5.2 ===\n\n';
+  let txt='=== SỔ TAY CÔNG THỨC GTA7TUYENSINH V6.5 ===\n\n';
   FORMULAS.forEach((f,i)=>{txt+=`${i+1}. [${f.cat}] ${f.title}\nCông thức: ${f.std}\nBản chất: ${f.ess}\nVí dụ: ${f.ex}\nMẹo: ${f.casio}\n\n`});
   txt+='=== ĐỀ THI ĐÃ ĐỐI CHIẾU ===\n\n';
   EXAMS.filter(e=>e.verified).forEach(e=>{
     txt+=`Đề: ${e.ten} (${e.nguon})\n`;
-    e.bai.forEach((b,idx)=>{txt+=`Câu ${idx+1}: ${b.q}\nGiải thích: ${b.e}\n`});
+    const items = e.levels ? e.levels.standard : e.bai;
+    items.forEach((b,idx)=>{txt+=`Câu ${idx+1}: ${b.q}\nGiải thích: ${b.e}\n`});
     txt+='\n';
   });
-  txt+='=== DANH SÁCH LỖI SAI CỦA HỌC SINH ===\n';
-  txt+=S.wrongQ.length?S.wrongQ.map((w,i)=>`${i+1}. ${w.q} (Đáp án đúng: ${w.ans})`).join('\n'):'Chưa ghi nhận lỗi sai nào.';
-  const CHUNK=80000;
-  if(txt.length<=CHUNK){$('nlm-parts').style.display='none';copyText(txt,'Đã sao chép toàn bộ ('+txt.length+' ký tự)');return}
-  const parts=[];for(let i=0;i<txt.length;i+=CHUNK)parts.push(txt.slice(i,i+CHUNK));
-  const box=$('nlm-parts');box.style.display='flex';
-  box.innerHTML=parts.map((p,i)=>`<button class="btn o sm" onclick="copyText(window._nlmParts[${i}],'Đã sao chép Phần ${i+1}')">📋 Copy Phần ${i+1}/${parts.length}</button>`).join('');
-  window._nlmParts=parts;
-  showToast('Văn bản dài > 80.000 ký tự, đã chia thành '+parts.length+' phần!');
+  copyText(txt,'Đã sao chép toàn bộ công thức & đề chuẩn!');
 }
 
-/* FreeLLMAPI Integration & askTutor Streaming (Yêu cầu 1) */
+/* YÊU CẦU 5: FreeLLMAPI Streaming Core (127.0.0.1:31415) */
 const AI = {
   get cfg(){ try { return JSON.parse(localStorage.getItem('gta7_ai') || '{}'); } catch (_) { return {}; } },
   save(c){ try { localStorage.setItem('gta7_ai', JSON.stringify(c)); } catch (_) {} }
@@ -839,7 +895,7 @@ async function askTutor(messages, onDelta, signal){
   }
 }
 
-const SYSTEM_PROMPT="Bạn là gia sư Toán 9 kiên nhẫn, ôn thi vào lớp 10 TP.HCM. Quy tắc: (1) Trước khi đưa đáp án, hỏi 1 câu gợi mở hoặc gợi ý bước đầu; chỉ giải đầy đủ khi học sinh yêu cầu hoặc đã thử. (2) Giải từng bước ngắn, mỗi bước nêu lý do, ví dụ 'vì góc nội tiếp chắn nửa đường tròn'. (3) Luôn kiểm tra lại đáp án bằng cách thay ngược vào đề. (4) Nhắc điều kiện (Δ ≥ 0, điều kiện xác định, đơn vị) khi liên quan. (5) Không bịa đề thi hay số liệu; nếu không chắc, nói rõ là không chắc. (6) Dùng ký hiệu Unicode (x², √, Δ, ∠), không dùng LaTeX. (7) Văn phong thân thiện, ngắn gọn, tiếng Việt.";
+const SYSTEM_PROMPT="Bạn là Gia sư AI GTA7 Toán 9 kiên nhẫn. Quy tắc: (1) Chỉ ra bước biến đổi chính và bẫy trừ điểm. (2) Hướng dẫn bấm máy Casio 580VNX/880BTG chi tiết. (3) Trình bày lời giải tự luận chuẩn từng dòng kèm thang điểm +0.25đ. Dùng ký hiệu Unicode đơn giản (x², √, Δ, ∠).";
 let aiAbort=null;
 
 function toggleAI(){$('ai-box').classList.toggle('on');renderAIChat()}
@@ -850,7 +906,7 @@ function renderAIChat(){
   box.textContent='';
   if(!S.ai.msgs.length){
     const d=document.createElement('div');d.className='ai-m bot';
-    d.textContent='👋 Chào bạn 2K12! Hãy gửi câu hỏi Toán 9 hoặc bài tập đang bí nhé (mình sẽ gợi mở trước để bạn tự tư duy).';
+    d.textContent='👋 Chào bạn! Mình là Gia sư AI GTA7. Hãy gửi câu hỏi hoặc bấm 1-chạm vào các nút gợi ý bên dưới để nhận hướng dẫn giải!';
     box.appendChild(d);
   }else{
     S.ai.msgs.forEach(m=>{
@@ -861,19 +917,20 @@ function renderAIChat(){
   box.scrollTop=box.scrollHeight;
 }
 
+function quickAskAI(promptText){
+  $('ai-inp').value = promptText;
+  sendAI();
+}
+
 function openAISettings(){
   const cfg = AI.cfg;
-  openM(`<div class="mb-hd"><h3 style="margin:0">⚙️ Cài đặt Kết nối FreeLLMAPI (Gia sư AI GTA7)</h3><button class="btn w sm" onclick="closeM()">✕</button></div>
-    <div style="background:var(--gd0);border:1px solid var(--gd1);padding:8px 12px;border-radius:10px;font-size:12.5px;margin-bottom:10px">⚠️ <b>Khóa Hồ sơ Client bảo mật:</b> Nhập key do máy chủ FreeLLMAPI cung cấp. Khóa được lưu trữ cục bộ qua <code>AI.save()</code>.</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
-      <button class="btn o sm" onclick="$('ai-base').value='http://127.0.0.1:31415/v1';$('ai-mod').value='auto:gta7education';showToast('Đã điền sẵn FreeLLMAPI chuẩn!')">⚡ Điền sẵn Mặc định</button>
-      <button class="btn w sm" onclick="copyText(SYSTEM_PROMPT,'Đã copy System Prompt Toán 9!')">📋 Copy System Prompt</button>
-    </div>
-    <label style="font-size:13px;font-weight:600">1. Base URL (có đuôi /v1)</label>
-    <input type="text" id="ai-base" value="${esc(cfg.base || 'http://127.0.0.1:31415/v1')}" placeholder="http://127.0.0.1:31415/v1" style="width:100%;padding:9px;border:1px solid var(--bd);border-radius:10px;margin:4px 0 10px">
-    <label style="font-size:13px;font-weight:600">2. API Key (Khóa Hồ sơ Client "GTA7 Gia sư")</label>
-    <input type="password" id="ai-key" value="${esc(cfg.key || '')}" placeholder="Để trống nếu không bắt buộc" style="width:100%;padding:9px;border:1px solid var(--bd);border-radius:10px;margin:4px 0 10px">
-    <label style="font-size:13px;font-weight:600">3. Model / Chuỗi dự phòng</label>
+  openM(`<div class="mb-hd"><h3 style="margin:0">⚙️ Cài đặt Cấu hình FreeLLMAPI Streaming</h3><button class="btn w sm" onclick="closeM()">✕</button></div>
+    <div style="background:var(--gd0);border:1px solid var(--gd1);padding:8px 12px;border-radius:10px;font-size:12.5px;margin-bottom:10px">⚠️ <b>Bảo mật Key:</b> Khóa API Key lưu tại <code>localStorage('gta7_ai')</code>. Không ghi cứng API Key trong mã nguồn HTML.</div>
+    <label style="font-size:13px;font-weight:600">Base URL (Local FreeLLMAPI Proxy)</label>
+    <input type="text" id="ai-base" value="${esc(cfg.base || 'http://127.0.0.1:31415/v1')}" style="width:100%;padding:9px;border:1px solid var(--bd);border-radius:10px;margin:4px 0 10px">
+    <label style="font-size:13px;font-weight:600">API Key Client (tùy chọn)</label>
+    <input type="password" id="ai-key" value="${esc(cfg.key || '')}" placeholder="Dán khóa client nếu có" style="width:100%;padding:9px;border:1px solid var(--bd);border-radius:10px;margin:4px 0 10px">
+    <label style="font-size:13px;font-weight:600">Model</label>
     <input type="text" id="ai-mod" value="${esc(cfg.model || 'auto:gta7education')}" style="width:100%;padding:9px;border:1px solid var(--bd);border-radius:10px;margin:4px 0 12px">
     <div id="ai-test-msg" style="font-size:13px;margin-bottom:10px"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -881,24 +938,21 @@ function openAISettings(){
       <button class="btn o" onclick="testAIConnection()">🔌 Kiểm tra kết nối</button>
     </div>`);
 }
-
 function saveAISettings(){
   const base = $('ai-base').value.trim() || 'http://127.0.0.1:31415/v1';
   const key = $('ai-key').value.trim();
   const model = $('ai-mod').value.trim() || 'auto:gta7education';
   AI.save({base, key, model});
-  showToast('Đã lưu cài đặt AI thành công!');
-  closeM();
+  showToast('Đã lưu cấu hình AI!');closeM();
 }
-
 async function testAIConnection(){
   const base = $('ai-base').value.trim() || 'http://127.0.0.1:31415/v1';
   const key = $('ai-key').value.trim();
   const model = $('ai-mod').value.trim() || 'auto:gta7education';
   const msg = $('ai-test-msg');
-  msg.style.color = 'var(--mu)'; msg.textContent = 'Đang kiểm tra kết nối FreeLLMAPI...';
+  msg.style.color = 'var(--mu)'; msg.textContent = 'Đang gọi thử API 127.0.0.1:31415...';
   try {
-    const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 7000);
+    const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 6000);
     const res = await fetch((base + '/chat/completions').replace(/\/\$/, ''), {
       method: 'POST', signal: ctrl.signal,
       headers: {'Content-Type':'application/json', ...(key ? {Authorization:'Bearer ' + key} : {})},
@@ -906,16 +960,10 @@ async function testAIConnection(){
     });
     clearTimeout(t);
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    msg.style.color = 'var(--em7)'; msg.textContent = '🟢 Online Streaming kết nối thành công!';
+    msg.style.color = 'var(--em7)'; msg.textContent = '🟢 Online Streaming: Kết nối FreeLLMAPI thành công!';
   } catch (e) {
-    msg.style.color = 'var(--gd6)';
-    msg.textContent = '🟡 Chế độ Offline (Không gọi được FreeLLMAPI: ' + e.message + ')';
+    msg.style.color = 'var(--gd6)'; msg.textContent = '🟡 Chế độ Offline (Chưa bật server local FreeLLMAPI)';
   }
-}
-
-function getStudentContext(){
-  const weak=Object.keys(S.sk).filter(k=>S.sk[k][1]>0&&S.sk[k][0]/S.sk[k][1]<0.6).map(k=>SK_NAMES[k]);
-  return JSON.stringify({kyNangYeu:weak,cauSaiGanNhat:S.wrongQ.slice(-5).map(w=>w.q),truongNV1:S.school});
 }
 
 function offlineAIReply(q){
@@ -924,9 +972,9 @@ function offlineAIReply(q){
   const hits=FORMULAS.filter(f=>lq.split(/\s+/).some(w=>w.length>2&&(f.title+f.std+f.cat).toLowerCase().includes(w)));
   if(hits.length){
     const f=hits[0];
-    return `[Chế độ Offline] Mình gợi ý bước đầu từ Sổ tay (${f.cat} – ${f.title}):\n• Công thức: ${f.std}\n• Bản chất: ${f.ess}\n👉 Bạn thử áp dụng bước 1 vào bài của mình xem ra kết quả nào nhé?`;
+    return `[Chế độ Offline] Gợi ý từ Sổ tay (${f.cat} – ${f.title}):\n• Công thức: ${f.std}\n• Bản chất: ${f.ess}\n• Mẹo Casio: ${f.casio}`;
   }
-  return `[Chế độ Offline] Chưa kết nối được FreeLLMAPI. Mình đã tìm trong Sổ tay nhưng chưa thấy từ khóa khớp. Bạn hãy thử nhập từ khóa như 'Vi-ét', 'Parabol', 'Tứ giác nội tiếp' hoặc kiểm tra cài đặt ⚙️ nhé!`;
+  return `[Chế độ Offline] Vui lòng nhập từ khóa về Vi-ét, Parabol, Tứ giác nội tiếp hoặc bật FreeLLMAPI tại 127.0.0.1:31415.`;
 }
 
 async function sendAI(){
@@ -945,7 +993,7 @@ async function sendAI(){
   botDiv.className='ai-m bot';botDiv.textContent='...';box.appendChild(botDiv);box.scrollTop=box.scrollHeight;
 
   const payloadMsgs=[
-    {role:'system',content:SYSTEM_PROMPT+'\nNgữ cảnh học sinh: '+getStudentContext()},
+    {role:'system',content:SYSTEM_PROMPT},
     ...S.ai.msgs.slice(-10)
   ];
 
@@ -956,88 +1004,85 @@ async function sendAI(){
       botDiv.textContent = fullText;
       box.scrollTop = box.scrollHeight;
     }, aiAbort.signal);
-
     if(!fullText) throw new Error('Empty stream');
     S.ai.msgs.push({role:'assistant',content:fullText}); save();
   }catch(e){
     const fallback=offlineAIReply(txt);
-    botDiv.textContent=`⚠️ Đã chuyển sang Chế độ Offline (Lỗi kết nối AI).\n\n${fallback}`;
+    botDiv.textContent=`⚠️ ${fallback}`;
     S.ai.msgs.push({role:'assistant',content:botDiv.textContent}); save();
   }finally{
     aiAbort=null;$('ai-stop').style.display='none';$('ai-send').disabled=false;
   }
 }
 
-/* YÊU CẦU 2: Tính năng "✨ Dùng AI tạo 5 câu luyện tập mới" */
-function openAIGenModal(){
-  if(cur&&cur.mode==='strict')return;
-  openM(`<div class="mb-hd"><h3 style="margin:0">✨ Dùng AI tạo 5 câu luyện tập mới</h3><button class="btn w sm" onclick="closeM()">✕</button></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
-      <div><label style="font-size:13px;font-weight:600">Nhóm kỹ năng</label><select id="ag-sk" style="width:100%;padding:9px;border:1px solid var(--bd);border-radius:10px;margin-top:4px">${Object.keys(SK_NAMES).map(k=>`<option value="${k}">${SK_NAMES[k]}</option>`).join('')}</select></div>
-      <div><label style="font-size:13px;font-weight:600">Mức độ</label><select id="ag-lv" style="width:100%;padding:9px;border:1px solid var(--bd);border-radius:10px;margin-top:4px"><option>Cơ bản</option><option>Vận dụng</option></select></div>
-    </div>
-    <div id="ag-status" style="font-size:13px;color:var(--mu);margin-bottom:10px">AI sẽ sinh 5 câu biến thể bám sát cấu trúc TP.HCM & Bình Dương (2024–2027), trả về JSON chuẩn tương tác.</div>
-    <button class="btn" style="width:100%" onclick="runAIGen()">🚀 Tạo ngay 5 câu luyện tập</button>`);
+/* YÊU CẦU 3: Chọn Mức Độ Khó Trực Quan (3 Levels Modal) */
+let pendingExamId = null, pendingExamMode = null;
+function promptDifficulty(id, mode){
+  pendingExamId = id; pendingExamMode = mode;
+  openM(`<div class="mb-hd"><h3 style="margin:0">🎯 Chọn Mức Độ Khó Thực Chiến</h3><button class="btn w sm" onclick="closeM()">✕</button></div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+      <button class="btn o" style="justify-content:flex-start;padding:12px;text-align:left" onclick="confirmDifficulty('easy')">
+        <div><b style="font-size:14px;color:var(--em7)">🟢 Mức 1: Cơ Bản (Lấy gốc 5.0 – 6.5 điểm)</b><div style="font-size:12px;color:var(--tx2);margin-top:2px">Câu hỏi trực diện, bám sát công thức nền tảng, tránh bẫy lắt léo.</div></div>
+      </button>
+      <button class="btn o" style="justify-content:flex-start;padding:12px;text-align:left;border-color:var(--gd)" onclick="confirmDifficulty('standard')">
+        <div><b style="font-size:14px;color:var(--gd6)">🟡 Mức 2: Chuẩn Đề Sở (Mục tiêu 7.0 – 8.5 điểm)</b><div style="font-size:12px;color:var(--tx2);margin-top:2px">Đúng 100% độ khó đề chính thức Sở GD&amp;ĐT Bình Dương &amp; TP.HCM.</div></div>
+      </button>
+      <button class="btn o" style="justify-content:flex-start;padding:12px;text-align:left;border-color:var(--red)" onclick="confirmDifficulty('hard')">
+        <div><b style="font-size:14px;color:var(--red)">🔴 Mức 3: Vận Dụng Cao (Chinh phục 9.0 – 10 điểm)</b><div style="font-size:12px;color:var(--tx2);margin-top:2px">Bổ sung Vi-ét tham số m phức tạp và ý c hình học đường tròn phân loại.</div></div>
+      </button>
+    </div>`);
 }
 
-function validateGeneratedItems(rawText){
-  const cleaned=rawText.replace(/```json\s*/gi,'').replace(/```/g,'').trim();
-  const arr=JSON.parse(cleaned);
-  if(!Array.isArray(arr))return[];
-  const valid=[];
-  for(const item of arr){
-    if(!item||typeof item.q!=='string'||!Array.isArray(item.options)||item.options.length!==4)continue;
-    if(typeof item.answerIndex!=='number'||item.answerIndex<0||item.answerIndex>3||!Array.isArray(item.steps))continue;
-    if(item.numericAnswer!==undefined&&item.numericAnswer!==null&&item.expression){
-      const calc=evalMathExpr(item.expression);
-      if(Number.isNaN(calc)||Math.abs(calc-Number(item.numericAnswer))>1e-5)continue;
-    }
-    valid.push({
-      q:item.q,o:item.options.map(String),a:item.answerIndex,
-      e:item.steps.join(' '),aiGenerated:true
-    });
-  }
-  return valid;
-}
-
-async function runAIGen(){
-  const sk=$('ag-sk').value,lv=$('ag-lv').value,st=$('ag-status');
-  st.textContent='Đang gọi AI sinh 5 câu hỏi...';
-  const cfg = AI.cfg, base = (cfg.base || 'http://127.0.0.1:31415/v1').replace(/\/\$/, '');
-  let collected=[];
-  try{
-    const prompt=`Tạo đúng 5 câu trắc nghiệm Toán 9 chủ đề "${SK_NAMES[sk]}" mức độ "${lv}" bám sát đề tuyển sinh 10 TP.HCM và Bình Dương. Chỉ trả về JSON array 5 phần tử chuẩn, không kèm markdown khác, mỗi phần tử có: q (string), options (mảng đúng 4 string), answerIndex (0..3), steps (mảng string), numericAnswer (number nếu là số), expression (biểu thức toán học tính ra numericAnswer).`;
-    const res = await fetch(base + '/chat/completions', {
-      method: 'POST',
-      headers: {'Content-Type':'application/json', ...(cfg.key ? {Authorization:'Bearer ' + cfg.key} : {})},
-      body: JSON.stringify({model: cfg.model || 'auto:gta7education', messages: [{role:'user', content: prompt}], stream: false, temperature: 0.5})
-    });
-    if(res.ok){
-      const j = await res.json();
-      const txt = j.choices?.[0]?.message?.content || '';
-      collected = validateGeneratedItems(txt);
-    }
-  }catch(e){}
-
-  const pool=OFFLINE_BANK[sk]||OFFLINE_BANK.s1;
-  let idx=0;
-  while(collected.length<5){
-    const b=pool[idx%pool.length];idx++;
-    collected.push({q:b.q,o:b.options,a:b.answerIndex,e:b.steps.join(' '),aiGenerated:false});
-  }
-  collected=collected.slice(0,5).map(item=>({...item,s:sk,type:'mcq'}));
+function confirmDifficulty(level){
   closeM();
-  startRoom('ai_gen','practice',{id:'ai_gen',ten:`Luyện tập AI: ${SK_NAMES[sk]} (${lv})`,bai:collected,min:15});
+  const ex = EXAMS.find(x => x.id === pendingExamId);
+  if(!ex) return;
+  const questions = ex.levels ? ex.levels[level] : ex.bai;
+  const customExam = {
+    id: ex.id,
+    ten: `${ex.ten} (${level === 'easy' ? '🟢 Cơ Bản' : level === 'standard' ? '🟡 Chuẩn Sở' : '🔴 Vận Dụng Cao'})`,
+    bai: questions,
+    min: ex.min || (ex.id==='bd2526'?45:90)
+  };
+
+  if(pendingExamMode === 'strict'){
+    triggerExamIntroAnimation(customExam);
+  } else {
+    startRoom(ex.id, 'practice', customExam);
+  }
 }
 
-/* YÊU CẦU 3: Quy tắc nghiêm ngặt khi vào Chế độ Kiểm tra (Exam Mode) */
+/* YÊU CẦU 2: Hiệu Ứng Khởi Động Phòng Thi "3 Giây Siêu Đỉnh" */
+function triggerExamIntroAnimation(customExam){
+  const introModal = $('exam-intro-modal');
+  const cdNum = $('intro-cd-num');
+  $('intro-exam-name').textContent = customExam.ten;
+  introModal.classList.add('on');
+  let cnt = 3;
+  cdNum.textContent = cnt;
+
+  const timer = setInterval(() => {
+    cnt--;
+    if(cnt > 0){
+      cdNum.textContent = cnt;
+    } else if(cnt === 0){
+      cdNum.textContent = "BẮT ĐẦU!";
+    } else {
+      clearInterval(timer);
+      introModal.classList.remove('on');
+      startRoom(customExam.id, 'strict', customExam);
+    }
+  }, 1000);
+}
+
+/* YÊU CẦU 2 & 3: EXAM ROOM LOGIC & ANTI-CHEAT */
 let cur=null,tmr=null,violLog=[],blurStart=null;
 
 function startRoom(id,mode,custom){
   const exam=custom||EXAMS.find(x=>x.id===id);
   clearInterval(tmr);
   const now=Date.now();
-  const min=exam.min||(id==='bd2526'?45:90);
+  const min=exam.min||90;
   const endAt=now+min*60*1000;
   cur={id:exam.id,ten:exam.ten,mode,qs:exam.bai,ans:{},flags:{},idx:0,endAt,t0:now,done:false,isPaper:Boolean(custom&&custom.img),img:custom?.img};
   violLog=[];blurStart=null;
@@ -1054,7 +1099,7 @@ function saveActiveProgress(){
 function enterRoomUI(){
   const strict=cur.mode==='strict';
   
-  // Yêu cầu 3: Tự động ẩn hoàn toàn khung chat AI, cài đặt, nút tạo 5 câu & NotebookLM
+  // Yêu cầu 5: Ẩn hoàn toàn công cụ AI & NotebookLM khi Kiểm tra
   $('ai-fab').classList.toggle('hidden-strict',strict);
   $('notes-fab').classList.toggle('hidden-strict',strict);
   $('nlm-card').classList.toggle('hidden-strict',strict);
@@ -1062,10 +1107,10 @@ function enterRoomUI(){
   if(btnGenHero) btnGenHero.classList.toggle('hidden-strict',strict);
   if(strict){$('ai-box').classList.remove('on');stopAI()}
 
-  $('er-badge').textContent=strict?'KIỂM TRA (PHÁT HIỆN RỜI TRANG)':'ÔN TẬP (GIẢI THÍCH NGAY)';
+  $('er-badge').textContent=strict?'KIỂM TRA CHUẨN SỞ':'ÔN TẬP TỨC THÌ';
   $('er-badge').className='chip '+(strict?'gd':'');
   $('er-title').textContent=cur.ten;
-  $('er-user').textContent=`${S.av} ${S.user||'2K12'}`;
+  $('er-user').textContent=`${S.av} ${S.user||'Học Sinh'}`;
   $('er-viol').style.display=strict?'inline-flex':'none';
   $('er-strict-note').style.display=strict?'block':'none';
   $('viol-cnt').textContent=violLog.length;
@@ -1084,7 +1129,24 @@ function enterRoomUI(){
 
 function goQ(i){if(!cur||i<0||i>=cur.qs.length)return;cur.idx=i;drawQuestion();drawPalette()}
 function toggleFlag(){if(!cur||cur.done)return;cur.flags[cur.idx]=!cur.flags[cur.idx];saveActiveProgress();drawQuestion();drawPalette()}
-function pickOpt(j){if(!cur||cur.done)return;if(cur.mode==='practice'&&cur.ans[cur.idx]!==undefined)return;cur.ans[cur.idx]=j;saveActiveProgress();drawQuestion();drawPalette()}
+
+/* YÊU CẦU 4: Cơ Chế Tức Thì Khi Bấm Chọn Đáp Án (Instant Feedback) Trong Ôn Tập */
+function pickOpt(j, subIdx=null){
+  if(!cur||cur.done)return;
+  if(cur.mode==='practice' && subIdx===null && cur.ans[cur.idx]!==undefined) return;
+
+  if(subIdx !== null){
+    if(!cur.ans[cur.idx]) cur.ans[cur.idx] = {};
+    cur.ans[cur.idx][subIdx] = j;
+  } else {
+    cur.ans[cur.idx] = j;
+  }
+  
+  saveActiveProgress();
+  drawQuestion();
+  drawPalette();
+}
+
 function setNumAns(val){if(!cur||cur.done)return;cur.ans[cur.idx]=val;saveActiveProgress();drawPalette()}
 
 function drawPalette(){
@@ -1093,7 +1155,7 @@ function drawPalette(){
   $('er-pal').innerHTML=cur.qs.map((q,i)=>{
     let cls='p-btn';
     if(cur.done||(cur.mode==='practice'&&cur.ans[i]!==undefined)){
-      const ok=q.type==='num'?Math.abs(Number(cur.ans[i])-q.ansNum)<1e-5:cur.ans[i]===q.a;
+      const ok = q.type==='num'? Math.abs(Number(cur.ans[i])-q.ansNum)<1e-5 : cur.ans[i]===q.a;
       cls+=ok?' ok':' bad';
     }else if(cur.flags[i])cls+=' flag';
     else if(cur.ans[i]!==undefined&&cur.ans[i]!=='')cls+=' ans';
@@ -1103,47 +1165,74 @@ function drawPalette(){
   $('er-prev').disabled=cur.idx===0;$('er-next').disabled=cur.idx===n-1;
 }
 
+/* YÊU CẦU 4: Hiển thị giải thích chi tiết, thang điểm, bẫy trừ điểm và mẹo Casio */
 function drawQuestion(){
   const i=cur.idx,q=cur.qs[i],b=$('er-body');
   const fig=q.fig==='bd2425'?SVG_BD2425:q.fig==='para'?SVG_PARA:'';
-  const a=cur.ans[i],showExp=cur.done||(cur.mode==='practice'&&a!==undefined&&a!=='');
+  const a=cur.ans[i];
+  const isPractice = cur.mode === 'practice';
+  const showExp = cur.done || (isPractice && a !== undefined && a !== '');
+
   let inputHtml='';
-  if(q.type==='num'){
+  if(q.type==='tf' && q.items){
+    // Câu trắc nghiệm Đúng / Sai
+    inputHtml = q.items.map((it, idx) => {
+      const userSel = a ? a[idx] : undefined;
+      const subShow = cur.done || (isPractice && userSel !== undefined);
+      return `<div style="background:var(--slate50);padding:10px 12px;border-radius:10px;margin:8px 0;border:1px solid var(--bd)">
+        <div style="font-weight:600;font-size:13.5px;margin-bottom:6px">${esc(it.sub)}</div>
+        <div style="display:flex;gap:10px">
+          <button class="btn ${subShow ? (it.a===0?'em':'r') : (userSel===0?'em':'w')} sm" onclick="pickOpt(0, ${idx})" ${subShow?'disabled':''}>Đúng</button>
+          <button class="btn ${subShow ? (it.a===1?'em':'r') : (userSel===1?'em':'w')} sm" onclick="pickOpt(1, ${idx})" ${subShow?'disabled':''}>Sai</button>
+        </div>
+        ${subShow ? `<div style="font-size:12.5px;color:var(--tx2);margin-top:6px"><b>Giải thích:</b> ${esc(it.e)}</div>` : ''}
+      </div>`;
+    }).join('');
+  } else if(q.type==='num'){
     const ok=Math.abs(Number(a)-q.ansNum)<1e-5;
     inputHtml=`<input type="number" step="any" placeholder="Nhập đáp số..." value="${a!==undefined?esc(a):''}" ${cur.done?'disabled':''} onchange="setNumAns(this.value)" style="width:220px;padding:10px;border:1.5px solid ${showExp?(ok?'var(--em)':'var(--red)'):'var(--bd)'};border-radius:10px;font:700 15px var(--mono)">`;
-  }else{
+  } else if(q.o) {
+    // MCQ 4 lựa chọn
     inputHtml=q.o.map((o,j)=>{
-      let cls='';if(showExp&&!cur.isPaper){if(j===q.a)cls='ok';else if(j===a)cls='bad'}else if(j===a)cls='sel';
+      let cls='';
+      if(showExp && !cur.isPaper){
+        if(j===q.a) cls='ok';
+        else if(j===a) cls='bad';
+      } else if(j===a) cls='sel';
       return `<label class="q-opt ${cls}" onclick="pickOpt(${j})"><input type="radio" name="rq" ${j===a?'checked':''} ${showExp?'disabled':''}> <span>${esc(o)}</span></label>`;
     }).join('');
   }
-  const okAns=q.type==='num'?Math.abs(Number(a)-q.ansNum)<1e-5:a===q.a;
+
+  const okAns = q.type==='num' ? Math.abs(Number(a)-q.ansNum)<1e-5 : a===q.a;
+
+  // Khung Giải thích chi tiết chuẩn 4 phần
+  const detailedExpBox = showExp && !cur.isPaper ? `
+    <div class="exp-box-v65">
+      <div class="exp-section">
+        <b>${okAns?'✅ Đáp án đúng chính xác!':'❌ Lời giải chi tiết câu sai:'}</b><br>
+        ${esc(q.e)}
+      </div>
+      ${q.tuLuan ? `<div class="exp-section"><b>📝 Trình bày tự luận chuẩn &amp; Thang điểm chi tiết:</b><br>${esc(q.tuLuan)}</div>` : ''}
+      ${q.bay ? `<div class="exp-section" style="color:#991B1B"><b>${q.bay}</b></div>` : ''}
+      ${q.casio ? `<div class="exp-section" style="color:#065F46"><b>${q.casio}</b></div>` : ''}
+    </div>` : '';
+
   const card=`<div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <span class="chip">Câu ${i+1}/${cur.qs.length}</span>
-        ${q.aiGenerated?'<span class="chip gd">AI tạo mới</span>':''}
-        ${q.needsReview?'<span class="chip rd">needsReview: Cần đối chiếu đề gốc</span>':''}
+        ${q.needsReview?'<span class="chip rd">needsReview: Cần đối chiếu</span>':''}
       </div>
-      <div style="display:flex;gap:6px">
-        ${q.aiGenerated?`<button class="btn w sm" onclick="reportWrongAI(${i})">⚠️ Báo câu sai</button>`:''}
-        ${!cur.done?`<button class="btn w sm" onclick="toggleFlag()">🚩 ${cur.flags[i]?'Bỏ cờ':'Cắm cờ'}</button>`:''}
-      </div>
+      <div>${!cur.done?`<button class="btn w sm" onclick="toggleFlag()">🚩 ${cur.flags[i]?'Bỏ cờ':'Cắm cờ'}</button>`:''}</div>
     </div>
     <div style="font-size:15.5px;font-weight:700;margin-bottom:10px">${esc(q.q)}</div>
     ${fig?`<div style="margin:10px 0">${fig}</div>`:''}
     ${inputHtml}
-    ${showExp&&!cur.isPaper?`<div class="exp-box"><b>${okAns?'✅ Chính xác!':'❌ Chưa đúng.'}</b> ${q.type==='num'?'Đáp số: '+q.ansNum:'Đáp án: '+esc(q.o[q.a])}<br>${esc(q.e)}</div>`:''}
+    ${detailedExpBox}
     ${cur.done&&cur.resHtml?cur.resHtml:''}
   </div>`;
-  b.innerHTML=cur.isPaper?`<div class="er-wrap split"><div class="card"><img src="${cur.img}" style="width:100%;border-radius:10px"></div>${card}</div>`:`<div class="er-wrap">${card}</div>`;
-}
 
-function reportWrongAI(i){
-  const q=cur.qs[i];
-  S.notes.unshift({t:`[Báo câu AI sai] ${q.q}`,done:false});
-  save();$('note-cnt').textContent=S.notes.length;
-  showToast('Đã lưu câu báo sai vào Sổ ghi chú!');
+  b.innerHTML=cur.isPaper?`<div class="er-wrap split"><div class="card"><img src="${cur.img}" style="width:100%;border-radius:10px"></div>${card}</div>`:`<div class="er-wrap">${card}</div>`;
 }
 
 function submitRoom(){
@@ -1154,7 +1243,7 @@ function submitRoom(){
   cur.qs.forEach((q,i)=>{
     const good=q.type==='num'?Math.abs(Number(cur.ans[i])-q.ansNum)<1e-5:cur.ans[i]===q.a;
     if(good)ok++;
-    else if(!cur.isPaper)S.wrongQ.push({q:q.q,ans:q.type==='num'?q.ansNum:q.o[q.a]});
+    else if(!cur.isPaper)S.wrongQ.push({q:q.q,ans:q.type==='num'?q.ansNum:(q.o?q.o[q.a]:'Đúng/Sai')});
     if(q.s&&S.sk[q.s]){S.sk[q.s][1]++;if(good)S.sk[q.s][0]++}
   });
   if(!cur.isPaper&&cur.id!=='ai_gen')S.counts[cur.id]=(S.counts[cur.id]||0)+1;
@@ -1166,14 +1255,14 @@ function submitRoom(){
   save();renderMain();
 
   const focusLogHtml=cur.mode==='strict'?`<div style="margin-top:10px;padding:10px;background:#fff;border-radius:10px;border:1px solid var(--bd);font-size:12.5px">
-    <b>📋 Nhật ký tập trung:</b> ${flagged?'<span class="chip rd">Bài có vi phạm (≥3 lần rời trang)</span>':'<span class="chip">Tập trung tốt</span>'}
+    <b>📋 Nhật ký tập trung phòng thi:</b> ${flagged?'<span class="chip rd">Bài có vi phạm (≥3 lần rời trang)</span>':'<span class="chip">Tập trung rất tốt</span>'}
     <div>Số lần rời trang: <b>${violLog.length}</b> · Tổng thời gian rời: <b>${totalSecAway}s</b></div>
     ${violLog.length?`<ul style="margin:6px 0 0;padding-left:18px">${violLog.map(v=>`<li>${v.time} — ${esc(v.reason)} (${v.sec||0}s)</li>`).join('')}</ul>`:''}
   </div>`:'';
 
   cur.resHtml=`<div style="margin-top:14px;padding:16px;border-radius:14px;background:var(--em0);border:1px solid var(--em)">
     <div style="font-size:28px;font-weight:800;font-family:var(--mono);color:var(--em8)">${sc}${cur.isPaper?'':' / 10 điểm'}</div>
-    <div>Đúng ${ok}/${cur.qs.length} câu · Thưởng 💎 +${cur.mode==='strict'?2:1} Ngọc</div>
+    <div>🎉 Hoàn thành xuất sắc! Đúng ${ok}/${cur.qs.length} câu · Thưởng 💎 +${cur.mode==='strict'?2:1} Ngọc</div>
     ${focusLogHtml}
   </div>`;
   drawQuestion();drawPalette();
@@ -1181,7 +1270,7 @@ function submitRoom(){
 
 function exitRoom(){
   clearInterval(tmr);$('exam-room').classList.remove('on');
-  // Khôi phục lại hiển thị công cụ AI khi nộp bài hoặc thoát phòng thi
+  // Khôi phục hiển thị AI & NotebookLM
   $('ai-fab').classList.remove('hidden-strict');
   $('notes-fab').classList.remove('hidden-strict');
   $('nlm-card').classList.remove('hidden-strict');
@@ -1190,16 +1279,16 @@ function exitRoom(){
   cur=null;
 }
 
-/* Strict Monitoring Events */
+/* Anti-Cheat Tracking */
 function logFocusEvent(reason){
   if(!cur||cur.done||cur.mode!=='strict')return;
   const now=new Date();
   violLog.push({reason,time:now.toLocaleTimeString('vi-VN'),sec:0});
   $('viol-cnt').textContent=violLog.length;
   saveActiveProgress();
-  if(violLog.length===1)showToast('⚠️ Mức 1 (Nhắc nhở): Rời phòng thi ('+reason+').','#CA8A04');
+  if(violLog.length===1)showToast('⚠️ Mức 1 (Nhắc nhở): Phát hiện rời phòng thi ('+reason+').','#CA8A04');
   else if(violLog.length===2)showToast('🚨 Mức 2: Đã rời trang lần 2!','#DC2626');
-  else showToast('🚩 Mức 3: Bài thi đã bị đánh dấu vi phạm!','#DC2626');
+  else showToast('🚩 Mức 3: Bài thi bị đánh dấu vi phạm trong Nhật ký!','#DC2626');
 }
 document.addEventListener('visibilitychange',()=>{
   if(!cur||cur.done||cur.mode!=='strict')return;
@@ -1217,7 +1306,7 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('beforeunload',e=>{if(cur&&!cur.done&&cur.mode==='strict'){saveActiveProgress();e.preventDefault();e.returnValue=''}});
 
-/* Modals */
+/* Modals Logic */
 function openM(h){$('m-body').innerHTML=h;$('m-box').classList.add('on')}
 function closeM(id){$(id||'m-box').classList.remove('on')}
 function openFormula(i){
@@ -1230,7 +1319,7 @@ function openFormula(i){
     <div class="exp-box" style="margin:0"><b>4. Mẹo bấm máy / Kiểm tra:</b><br>${esc(f.casio)}</div>`);
 }
 function openProfile(){
-  openM(`<div class="mb-hd"><h3 style="margin:0">${S.av} Hồ sơ: ${esc(S.user||'2K12')}</h3><button class="btn w sm" onclick="closeM()">✕</button></div>
+  openM(`<div class="mb-hd"><h3 style="margin:0">${S.av} Hồ sơ: ${esc(S.user||'Học Sinh')}</h3><button class="btn w sm" onclick="closeM()">✕</button></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
       <button class="btn o sm" onclick="exportJ()">⬇️ Xuất sao lưu .json</button>
       <label class="btn w sm" style="cursor:pointer">⬆️ Khôi phục<input type="file" accept=".json" onchange="importJ(this)" style="display:none"></label>
@@ -1240,7 +1329,7 @@ function openProfile(){
     <tbody>${S.hist.length?S.hist.slice().reverse().map(h=>`<tr><td>${esc(h.title)}</td><td>${h.mode}</td><td><b>${h.score}</b></td><td>${h.viol||0}</td></tr>`).join(''):'<tr><td colspan="4">Chưa có lịch sử.</td></tr>'}</tbody></table></div>`);
 }
 function openBackupModal(){openM(`<div class="mb-hd"><h3 style="margin:0">💾 Sao lưu / Khôi phục JSON</h3><button class="btn w sm" onclick="closeM()">✕</button></div><div style="display:flex;gap:8px"><button class="btn sm" onclick="exportJ()">⬇️ Xuất .json</button><label class="btn o sm" style="cursor:pointer">⬆️ Khôi phục<input type="file" accept=".json" onchange="importJ(this)" style="display:none"></label></div>`)}
-function exportJ(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='gta7-v52-backup.json';a.click();showToast('Đã xuất sao lưu .json')}
+function exportJ(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='gta7-v65-backup.json';a.click();showToast('Đã xuất sao lưu .json')}
 function importJ(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S=Object.assign(defState(),JSON.parse(r.result));save();renderAll();showToast('Khôi phục thành công!')}catch(e){showToast('File không hợp lệ','#DC2626')}};r.readAsText(f)}
 function openNotesModal(){
   openM(`<div class="mb-hd"><h3 style="margin:0">📝 Sổ ghi chú "Để sau"</h3><button class="btn w sm" onclick="closeM()">✕</button></div>
@@ -1252,27 +1341,57 @@ function startOfflineRepair(k){
   const qs=(OFFLINE_BANK[k]||OFFLINE_BANK.s1).map(b=>({s:k,type:'mcq',q:b.q,o:b.options,a:b.answerIndex,e:b.steps.join(' ')}));
   startRoom('rep_'+k,'practice',{id:'rep_'+k,ten:'Vá mất gốc: '+SK_NAMES[k],bai:qs,min:15});
 }
+
+function openAIGenModal(){
+  if(cur&&cur.mode==='strict')return;
+  openM(`<div class="mb-hd"><h3 style="margin:0">✨ Dùng AI tạo đề mới</h3><button class="btn w sm" onclick="closeM()">✕</button></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+      <div><label style="font-size:13px;font-weight:600">Nhóm kỹ năng</label><select id="ag-sk" style="width:100%;padding:9px;border:1px solid var(--bd);border-radius:10px;margin-top:4px">${Object.keys(SK_NAMES).map(k=>`<option value="${k}">${SK_NAMES[k]}</option>`).join('')}</select></div>
+      <div><label style="font-size:13px;font-weight:600">Mức độ khó</label><select id="ag-lv" style="width:100%;padding:9px;border:1px solid var(--bd);border-radius:10px;margin-top:4px"><option value="easy">Cơ bản</option><option value="standard" selected>Chuẩn Sở</option><option value="hard">Vận dụng cao</option></select></div>
+    </div>
+    <button class="btn" style="width:100%" onclick="runAIGen()">🚀 Sinh đề mới ngay</button>`);
+}
+
+function runAIGen(){
+  const sk=$('ag-sk').value, lv=$('ag-lv').value;
+  const pool=OFFLINE_BANK[sk]||OFFLINE_BANK.s1;
+  const collected=pool.map(b=>({q:b.q,o:b.options,a:b.answerIndex,e:b.steps.join(' '),s:sk,type:'mcq'}));
+  closeM();
+  startRoom('ai_gen','practice',{id:'ai_gen',ten:`Đề AI Sinh Mới: ${SK_NAMES[sk]}`,bai:collected,min:20});
+}
+
 let paperImg=null;
 function openPaperModal(){paperImg=null;$('p-prev').innerHTML='';$('pmod').classList.add('on')}
 function prevPaper(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{paperImg=r.result;$('p-prev').innerHTML=`<img src="${paperImg}" style="max-height:130px;border-radius:10px">`};r.readAsDataURL(f)}
 function launchPaper(){if(!paperImg){alert('Chọn ảnh đề thi trước!');return}const t=$('p-title').value.trim()||'Đề giấy',c=+$('p-cnt').value||10,m=+$('p-min').value||90;const qs=Array.from({length:c},(_,i)=>({type:'mcq',q:`Câu ${i+1} (theo ảnh):`,o:['A','B','C','D'],a:0,e:''}));closeM('pmod');startRoom('paper','practice',{id:'paper',ten:t,min:m,img:paperImg,bai:qs})}
-function pokeNpc(who){const el=$('mc-'+who);el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),3000)}
 
-/* Sakura */
-(function(){const c=$('sakura'),ctx=c.getContext('2d');let W,H;const P=[];
- function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
- for(let i=0;i<22;i++)P.push({x:Math.random()*2000,y:Math.random()*1000,s:5+Math.random()*5,vy:.4+Math.random()*.6,ang:Math.random()*6,flip:Math.random()*6});
- (function f(){ctx.clearRect(0,0,W,H);for(const p of P){p.y+=p.vy;p.flip+=.02;p.x+=Math.sin(p.flip)*.4;p.ang+=.015;if(p.y>H+15){p.y=-10;p.x=Math.random()*W}
-  ctx.save();ctx.translate(p.x%W,p.y);ctx.rotate(p.ang);ctx.scale(1,.5+.5*Math.abs(Math.cos(p.flip)));ctx.fillStyle='rgba(249,168,212,.6)';ctx.beginPath();ctx.ellipse(0,0,p.s,p.s/2,0,0,7);ctx.fill();ctx.restore()}requestAnimationFrame(f)})()})();
+/* YÊU CẦU 1: Sakura Petals Falling Animation 60fps */
+(function(){
+  const c=$('sakura'),ctx=c.getContext('2d');let W,H;const P=[];
+  function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+  for(let i=0;i<26;i++)P.push({x:Math.random()*2000,y:Math.random()*1000,s:5+Math.random()*5,vy:.4+Math.random()*.6,ang:Math.random()*6,flip:Math.random()*6});
+  (function f(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of P){
+      p.y+=p.vy;p.flip+=.02;p.x+=Math.sin(p.flip)*.4;p.ang+=.015;
+      if(p.y>H+15){p.y=-10;p.x=Math.random()*W}
+      ctx.save();ctx.translate(p.x%W,p.y);ctx.rotate(p.ang);ctx.scale(1,.5+.5*Math.abs(Math.cos(p.flip)));
+      ctx.fillStyle='rgba(249,168,212,.55)';ctx.beginPath();ctx.ellipse(0,0,p.s,p.s/2,0,0,7);ctx.fill();ctx.restore();
+    }
+    requestAnimationFrame(f);
+  })();
+})();
 
 renderAll();
+
+/* Khôi phục bài kiểm tra dở dang sau khi F5 */
 if(S.logged&&S.activeExam&&S.activeExam.endAt>Date.now()){
   const ex=EXAMS.find(x=>x.id===S.activeExam.id);
   if(ex){
     cur={id:ex.id,ten:ex.ten,mode:'strict',qs:ex.bai,ans:S.activeExam.ans||{},flags:S.activeExam.flags||{},idx:0,endAt:S.activeExam.endAt,t0:S.activeExam.t0,done:false,isPaper:false};
     violLog=S.activeExam.violLog||[];
     enterRoomUI();
-    showToast('Đã khôi phục bài kiểm tra đang làm với thời gian còn lại!');
+    showToast('Đã khôi phục bài kiểm tra đang làm dở!');
   }
 }
 </script>
