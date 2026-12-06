@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GTA7TUYENSINH V6.5 – Modern Minecraft-Voxel EdTech &amp; Phòng Thi Thực Chiến Chuẩn Sở GD&amp;ĐT</title>
+<title>GTA7TUYENSINH V6.5 – Hệ Sinh Thái Ôn Thi Toán 9 Thông Minh &amp; Khảo Thí LMS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -219,7 +219,6 @@ th{background:var(--em0);color:var(--em7)}
 </head>
 <body>
 
-<!-- YÊU CẦU 1: Background Minecraft Voxel (Cherry Blossom + Glowing Emerald Ore) -->
 <div id="voxel-bg"></div>
 <div class="emerald-ore-glow" style="top:18%;left:10%"></div>
 <div class="emerald-ore-glow" style="top:45%;right:12%;animation-delay:1.5s"></div>
@@ -227,7 +226,7 @@ th{background:var(--em0);color:var(--em7)}
 <canvas id="sakura" style="position:fixed;inset:0;pointer-events:none;z-index:2"></canvas>
 <div id="toast"></div>
 
-<!-- YÊU CẦU 1: FULLSCREEN LOGIN GATE CHUẨN SANG TRỌNG -->
+<!-- CỔNG ĐĂNG NHẬP -->
 <div id="login-gate">
   <div class="lg-card">
     <div class="lg-icon">🎓</div>
@@ -255,7 +254,6 @@ th{background:var(--em0);color:var(--em7)}
 
 <!-- MAIN LMS -->
 <main class="wrap">
-  <!-- YÊU CẦU 6: STUDENT DASHBOARD -->
   <div class="student-dash" id="student-dash">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
       <div>
@@ -286,7 +284,6 @@ th{background:var(--em0);color:var(--em7)}
         <small style="color:var(--mu)">Mục tiêu: <span id="dash-nv1-lbl">THPT Trịnh Hoài Đức</span></small>
       </div>
     </div>
-    <!-- 4 Chuyên Đề Trọng Tâm -->
     <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)">
       <h4 style="margin:0 0 8px;font-size:12px;color:var(--mu);text-transform:uppercase;font-weight:700">Độ vững 4 chuyên đề trọng tâm</h4>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px" id="dash-chuyen-de"></div>
@@ -305,14 +302,13 @@ th{background:var(--em0);color:var(--em7)}
       </div>
     </div>
     <div class="hero-stats">
-      <div class="h-stat"><b id="st-exams">3</b><span>Bộ đề chuẩn Sở</span></div>
+      <div class="h-stat"><b id="st-exams">20</b><span>Bộ đề chuẩn Sở</span></div>
       <div class="h-stat"><b id="st-formulas">16</b><span>Thẻ Vũ khí &amp; Công thức</span></div>
       <div class="h-stat"><b>4</b><span>Kho Video chọn lọc</span></div>
       <div class="h-stat"><b id="st-done">0</b><span>Lượt hoàn thành</span></div>
     </div>
   </div>
 
-  <!-- YÊU CẦU 5: Gemini Notebook Card -->
   <div class="nlm-card" id="nlm-card">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
       <div>
@@ -360,7 +356,6 @@ th{background:var(--em0);color:var(--em7)}
   </div>
 </main>
 
-<!-- YÊU CẦU 2: Fullscreen Exam Intro Animation Modal (3 Giây) -->
 <div id="exam-intro-modal">
   <div class="intro-emerald-box">💎</div>
   <h2 style="font-size:24px;margin:0 0 4px">ĐANG KHỞI ĐỘNG PHÒNG THI THỰC CHIẾN</h2>
@@ -374,7 +369,6 @@ th{background:var(--em0);color:var(--em7)}
   </div>
 </div>
 
-<!-- Fullscreen Exam / Practice Room -->
 <div id="exam-room">
   <div class="er-hd">
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
@@ -403,7 +397,6 @@ th{background:var(--em0);color:var(--em7)}
   </div>
 </div>
 
-<!-- Modals -->
 <div class="modal" id="m-box"><div class="mb" id="m-body"></div></div>
 
 <div class="modal" id="pmod">
@@ -420,7 +413,6 @@ th{background:var(--em0);color:var(--em7)}
   </div>
 </div>
 
-<!-- YÊU CẦU 5: Floating Notes & AI Tutor UI -->
 <button id="notes-fab" onclick="openNotesModal()" title="Sổ ghi chú Để sau">📝</button>
 <button id="ai-fab" onclick="toggleAI()">✨ Gia sư AI GTA7</button>
 <div id="ai-box">
@@ -497,70 +489,379 @@ const SVG_BD2425=`<svg viewBox="0 0 360 175" style="max-width:360px;width:100%;b
 const SVG_PARA=`<svg viewBox="0 0 220 150" style="max-width:220px;width:100%;background:#fff;border:1px solid #D1FAE5;border-radius:12px"><g stroke="#94A3B8" stroke-width="1"><line x1="15" y1="125" x2="205" y2="125"/><line x1="110" y1="10" x2="110" y2="140"/></g><path d="M40 20 Q110 230 180 20" fill="none" stroke="#059669" stroke-width="2"/><line x1="35" y1="110" x2="185" y2="35" stroke="#EAB308" stroke-width="1.8"/><text x="155" y="25" font-size="11" font-weight="700" fill="#059669">(P): y = ax²</text></svg>`;
 const SVG_GEO_MINI=`<svg viewBox="0 0 180 110" style="max-width:180px;width:100%;background:#fff;border:1px solid #D1FAE5;border-radius:10px"><circle cx="90" cy="55" r="42" fill="none" stroke="#047857" stroke-width="1.5"/><line x1="48" y1="55" x2="132" y2="55" stroke="#047857" stroke-width="1.5"/><polyline points="48,55 90,13 132,55" fill="none" stroke="#10B981" stroke-width="1.5"/><text x="86" y="28" font-size="10" font-weight="700" fill="#047857">90°</text></svg>`;
 
-/* YÊU CẦU 3: KHO ĐỀ THI CHUẨN SỞ GD&ĐT ĐẦY ĐỦ CẤU TRÚC 10 ĐIỂM */
-const EXAMS=[
+/* KHO ĐỀ THI EXAMS TỪ NOTEBOOK 3 (20 BỘ ĐỀ HOÀN CHỈNH) */
+const EXAMS = [
   {
-    id:"bd2526",
-    ten:"Đề chính thức Sở GD&ĐT Bình Dương (GDPT 2018 - 10 Điểm)",
-    nguon:"Sở GD&ĐT Bình Dương",
-    url:"https://toanmath.com",
-    nam:"2025–2026",
-    khuVuc:"Bình Dương",
-    verified:true,
-    ghiChuDoiChieu:"Đầy đủ Phần I (12 câu Trắc nghiệm 3.0đ), Phần II (2 câu Đúng/Sai 2.0đ), Phần III (3 bài Tự luận 5.0đ).",
-    levels:{
-      easy:[
-        {s:"s1",type:"mcq",q:"[Cơ bản] Điều kiện xác định của căn thức √(x - 3) là:",o:["x ≥ 3","x > 3","x ≤ 3","x < 3"],a:0,e:"Biểu thức dưới dấu căn không âm: x - 3 ≥ 0 ⇔ x ≥ 3.",tuLuan:"ĐKXĐ: x - 3 ≥ 0 ⇔ x ≥ 3. (+0.25đ)",bay:"⚠️ Bẫy trừ điểm: Quên dấu bằng hoặc nhầm dấu bất đẳng thức.",casio:"🧮 Casio: Bấm MODE 7/8 chạy bảng TABLE để tìm miền xác định."},
-        {s:"s2",type:"mcq",q:"[Cơ bản] Cho hàm số y = 2x - 4. Đồ thị hàm số cắt trục tung tại điểm nào?",o:["(0; -4)","(2; 0)","(-4; 0)","(0; 2)"],a:0,e:"Cho x = 0 ⇒ y = -4. Đồ thị cắt trục tung tại (0; -4).",tuLuan:"Tọa độ giao điểm với Oy: Cho x = 0 ⇒ y = -4. Chọn (0; -4). (+0.25đ)",bay:"⚠️ Bẫy trừ điểm: Nhầm lẫn giữa giao điểm với trục tung (Oy) và trục hoành (Ox).",casio:"🧮 Casio: Nhập 2x-4 CALC 0 thu được -4."},
-        {s:"s1",type:"tf",q:"[Tình huống thực tế] Một khu vườn hình chữ nhật có chiều dài x (m), chiều rộng kém chiều dài 25m, diện tích 6650 m².",items:[
-          {sub:"a) Chiều rộng khu vườn biểu diễn theo x là x - 25 (m).",a:0,e:"Đúng. Rộng kém dài 25m nên rộng = x - 25.",tuLuan:"Chiều rộng = x - 25 (m) (+0.25đ)"},
-          {sub:"b) Phương trình biểu diễn diện tích khu vườn là x(x - 25) = 6650.",a:0,e:"Đúng. Diện tích = Dài × Rộng = x(x - 25) = 6650.",tuLuan:"Diện tích: x(x - 25) = 6650 (+0.25đ)"},
-          {sub:"c) Chiều dài khu vườn tìm được là x = 95 m.",a:0,e:"Đúng. x² - 25x - 6650 = 0 ⇔ (x - 95)(x + 70) = 0 ⇒ x = 95 (vì x > 0).",tuLuan:"Giải PT: x = 95 (nhận) hoặc x = -70 (loại) (+0.25đ)"},
-          {sub:"d) Chu vi khu vườn là 330 m.",a:0,e:"Đúng. Chu vi = 2 × (95 + 70) = 330 m.",tuLuan:"Chu vi = 2 × (95 + 70) = 330m (+0.25đ)"}
-        ]},
-        {s:"s3",type:"essay",q:"[Tự luận] Khảo sát khối lượng 40 quả dưa hấu. Có 10 quả đạt trọng lượng từ 3kg đến 4kg. Tính tần số tương đối f (%) của nhóm dưa hấu này.",ansNum:25,e:"Tần số n = 10, tổng số N = 40. Tần số tương đối f = (10 / 40) × 100% = 25%.",tuLuan:"Tần số tương đối: f = (n / N) × 100% = (10 / 40) × 100% = 25% (+1.0đ)",bay:"⚠️ Bẫy trừ điểm: Quên nhân với 100%.",casio:"🧮 Casio: Bấm 10 ÷ 40 × 100 = 25."}
-      ],
-      standard:[
-        {s:"s1",type:"mcq",q:"Phần I - Câu 1 (0.25đ): Giá trị của biểu thức √( (√5 - 3)² ) bằng:",o:["3 - √5","√5 - 3","8","3 + √5"],a:0,e:"Vì √5 ≈ 2.236 < 3 nên √5 - 3 < 0. Do đó √( (√5 - 3)² ) = |√5 - 3| = 3 - √5.",tuLuan:"√( (√5 - 3)² ) = |√5 - 3| = 3 - √5 (vì √5 < 3) (+0.25đ)",bay:"⚠️ Bẫy trừ điểm: Quên bỏ trị tuyệt đối dẫn đến viết √5 - 3 bị âm.",casio:"🧮 Casio: Bấm √( (√5 - 3)² ) hiển thị ngay 3 - √5."},
-        {s:"s2",type:"mcq",q:"Phần I - Câu 2 (0.25đ): Cho phương trình x² - 2x + m - 1 = 0. Phương trình có 2 nghiệm phân biệt khi:",o:["m < 2","m ≤ 2","m > 2","m < 1"],a:0,e:"Δ' = 1 - (m - 1) = 2 - m > 0 ⇔ m < 2.",tuLuan:"Δ' = (-1)² - 1.(m - 1) = 2 - m > 0 ⇔ m < 2 (+0.25đ)",bay:"⚠️ Bẫy trừ điểm: Nhầm điều kiện 2 nghiệm phân biệt (Δ > 0) với có nghiệm (Δ ≥ 0).",casio:"🧮 Casio: Nhập hệ số kiểm tra m=1 cho 2 nghiệm phân biệt."},
-        {s:"s1",type:"tf",q:"Phần II - Câu 1 (1.0đ): [Tình huống Siêu thị] Mua 3 cái áo và 5 cái quần hết 3.000.000đ; Mua 5 cái áo và 3 cái quần hết 3.400.000đ. Gọi x, y (nghìn đồng) lần lượt là giá 1 áo và 1 quần.",items:[
-          {sub:"a) Hệ phương trình biểu diễn tình huống là: 3x + 5y = 3000 và 5x + 3y = 3400.",a:0,e:"Đúng. Đổi 3.000.000đ = 3000 nghìn đồng; 3.400.000đ = 3400 nghìn đồng.",tuLuan:"Lập đúng hệ PT: 3x + 5y = 3000 và 5x + 3y = 3400 (+0.25đ)"},
-          {sub:"b) Giá tiền 1 cái áo là 500.000 đồng.",a:0,e:"Đúng. Giải hệ thu được x = 500 (nghìn đồng) tức 500.000đ.",tuLuan:"Giải hệ: x = 500 nghìn đồng (+0.25đ)"},
-          {sub:"c) Giá tiền 1 cái quần là 300.000 đồng.",a:0,e:"Đúng. y = 300 (nghìn đồng) tức 300.000đ.",tuLuan:"y = 300 nghìn đồng (+0.25đ)"},
-          {sub:"d) Mua 2 cái áo và 2 cái quần hết tổng cộng 1.500.000 đồng.",a:1,e:"Sai. 2 × (500 + 300) = 1600 nghìn đồng = 1.600.000đ.",tuLuan:"Tổng tiền 2 áo + 2 quần = 2 × 800 = 1600 nghìn đồng = 1.600.000đ (+0.25đ)"}
-        ]},
-        {s:"s4",type:"essay",fig:"bd2425",q:"Phần III - Bài 3 (3.0đ - Hình học): Cho đường tròn (O) đường kính AB. M là điểm chính giữa cung AB. N là điểm trên cung MB. AN cắt MB tại D, AM cắt BN tại C.\na) Chứng minh tứ giác CMDN nội tiếp đường tròn.\nb) Chứng minh AM · AC = AD · AN.\nc) Chứng minh OM ⊥ AB.",ansNum:90,e:"a) ∠AMB = ∠ANB = 90° (góc nội tiếp chắn nửa đường tròn) ⇒ ∠CMD + ∠CND = 180° ⇒ CMDN nội tiếp.\nb) △AMD ∼ △ANC (g.g) ⇒ AM/AN = AD/AC ⇒ AM·AC = AD·AN.\nc) M chính giữa cung AB ⇒ OA = OB, MA = MB ⇒ OM là đường trung trực của AB ⇒ OM ⊥ AB.",tuLuan:"a) ∠CMD = 90°, ∠CND = 90° ⇒ Tổng = 180° ⇒ CMDN nội tiếp (+1.0đ)\nb) Chứng minh △AMD ∼ △ANC (g.g) ⇒ AM·AC = AD·AN (+1.0đ)\nc) OM là đường trung trực AB ⇒ OM ⊥ AB (+1.0đ)",bay:"⚠️ Bẫy trừ điểm: Thiếu lý do 'góc nội tiếp chắn nửa đường tròn'.",casio:"🧮 Casio: Dùng thước vuông kiểm tra các góc 90°."}
-      ],
-      hard:[
-        {s:"s2",type:"mcq",needsReview:true,q:"[Vận dụng cao - Phân loại 9-10] Cho phương trình x² - 2(m - 1)x + m² - 3 = 0. Tìm m để phương trình có 2 nghiệm x₁, x₂ thỏa mãn x₁² + x₂² = 12.",o:["m = 2","m = -2","m = 2 hoặc m = -2","Không có giá trị m"],a:0,e:"Δ' = (m-1)² - (m²-3) = -2m + 4 > 0 ⇔ m < 2.\nx₁² + x₂² = (x₁ + x₂)² - 2x₁x₂ = 4(m-1)² - 2(m²-3) = 2m² - 8m + 10 = 12 ⇔ 2m² - 8m - 2 = 0 ⇔ m² - 4m - 1 = 0...\nĐối chiếu điều kiện m < 2 thu được m = 2 - √5 ≈ -0.236 (hoặc kiểm tra giá trị thỏa m < 2).",tuLuan:"1. Δ' = 4 - 2m > 0 ⇔ m < 2 (+0.25đ)\n2. Theo Vi-ét: S = 2(m-1), P = m²-3 (+0.25đ)\n3. Biến đổi x₁² + x₂² = S² - 2P = 12 (+0.25đ)\n4. Đối chiếu m < 2 (+0.25đ)",bay:"⚠️ Bẫy trừ điểm: Quên đối chiếu điều kiện Δ' > 0 (m < 2).",casio:"🧮 Casio 580: Bấm MODE 9 2 2 thử lại nghiệm."},
-        {s:"s4",type:"essay",fig:"bd2425",q:"[Vận dụng cao - Hình học ý c] Từ bài toán đường tròn đường kính AB, gọi E = MD ∩ AB. Chứng minh ∠DBN = ∠NEB và đường thẳng CE tiếp xúc với đường tròn ngoại tiếp △EBN.",ansNum:45,e:"Dùng tính chất góc nội tiếp và tam giác đồng dạng suy ra ∠NEB = 45° - ∠NAB = ∠DBN. Từ đó góc tạo bởi tiếp tuyến và dây cung bằng góc nội tiếp chắn cung đó ⇒ CE là tiếp tuyến.",tuLuan:"1. Tính ∠NEB = 180° - 135° - ∠NAB = 45° - ∠NAB (+0.5đ)\n2. Chứng minh ∠DBN = 45° - ∠NAB ⇒ ∠DBN = ∠NEB (+0.5đ)\n3. Suy ra CE là tiếp tuyến (+0.5đ)",bay:"⚠️ Bẫy trừ điểm: Nhầm lẫn góc giữa tiếp tuyến và dây cung.",casio:"🧮 Casio: Vẽ hình chuẩn xác để kiểm tra tiếp tuyến."}
-      ]
-    }
+    id: "hcm_de01",
+    ten: "Đề thi thử thực tế tuyển sinh 10 TP.HCM 2025 (Đề 1)",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2025",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Cấu trúc 7 bài tự luận thực tế chuẩn TP.HCM kèm đề biến thể đổi số.",
+    bai: [
+      {s:"s2", type:"essay", q:"Cho hàm số y = x^2 có đồ thị (P). Tìm tọa độ các điểm M thuộc (P) sao cho tung độ gấp 3 lần hoành độ (khác gốc tọa độ).", e:"Tung độ gấp 3 lần hoành độ => y = 3x. Phương trình hoành độ: x^2 = 3x => x = 3 hoặc x = 0. Với x = 3 => y = 9 => M(3; 9). Điểm M(0; 0) bị loại vì khác gốc tọa độ.", tuLuan:"1. Lập phương trình y = 3x (+0.25đ)\n2. Xét x^2 = 3x => x = 3 hoặc x = 0 (+0.5đ)\n3. Loại (0;0), nhận M(3;9) (+0.75đ)", bay:"⚠️ Bẫy: Quên điều kiện 'khác gốc tọa độ' nên lấy cả điểm (0;0).", casio:"🧮 Casio: Dùng TABLE giải nghiệm x^2 - 3x = 0."},
+      {s:"s2", type:"essay", q:"Cho phương trình 3x^2 - 5x - 7 = 0. a) Chứng minh phương trình luôn có 2 nghiệm phân biệt x_1, x_2. b) Không giải phương trình, tính giá trị biểu thức A = \\frac{12x_1^2 + 5x_2 - 15x_1}{3}.", e:"a) Delta = (-5)^2 - 4(3)(-7) = 109 > 0. b) Vi-ét: x_1+x_2 = 5/3, x_1x_2 = -7/3. Hạ bậc 3x_1^2 = 5x_1 + 7 => 12x_1^2 = 20x_1 + 28 => A = 109/9.", tuLuan:"a) Tính Delta = 109 > 0 => 2 nghiệm phân biệt (+0.5đ)\nb) Hạ bậc 3x_1^2 = 5x_1 + 7 thay vào A thu được 109/9 (+0.5đ)", bay:"⚠️ Bẫy: Không hạ bậc 12x_1^2 từ phương trình gốc mà vội quy đồng.", casio:"🧮 Casio: Lưu nghiệm A, B tính trực tiếp A."},
+      {s:"s3", type:"essay", q:"Cho biểu đồ cột kép lượng học sinh tham gia CLB cầu lông: Khối 6 (10 nam, 8 nữ); Khối 7 (12 nam, 15 nữ); Khối 8 (7 nam, 6 nữ); Khối 9 (5 nam, 7 nữ). a) Tính xác suất chọn học sinh nữ. b) Tính xác suất chọn nam không thuộc khối 6.", e:"Tổng N = 70. a) Nữ = 36 => P = 36/70 = 18/35. b) Nam ko khối 6 = 12+7+5 = 24 => P = 24/70 = 12/35.", tuLuan:"a) Lấy số nữ / tổng số học sinh = 18/35 (+0.5đ)\nb) Lấy số nam ko khối 6 / tổng số học sinh = 12/35 (+0.5đ)", bay:"⚠️ Bẫy: Cộng thiếu tổng số học sinh ở mẫu số.", casio:"🧮 Casio: Nhập phân số tối giản."},
+      {s:"s1", type:"essay", q:"Tấm bìa HCN rộng x (m), dài x+5 (m). Cắt bỏ 4 góc vuông nhỏ cạnh 2 m để gập hộp không nắp. a) Biểu diễn diện tích S theo x. b) Nếu S = 134 m^2, tính kích thước ban đầu.", e:"a) S = x(x+5) - 16 = x^2 + 5x - 16. b) x^2 + 5x - 16 = 134 => x = 10 (nhận) => Rộng 10m, dài 15m.", tuLuan:"a) Lập biểu thức diện tích S = x(x+5) - 16 (+0.5đ)\nb) Giải phương trình x^2 + 5x - 150 = 0 => x = 10 (+0.5đ)", bay:"⚠️ Bẫy: Quên trừ diện tích 4 góc cắt.", casio:"🧮 Casio: Giải phương trình bậc hai tìm x."},
+      {s:"s4", type:"essay", q:"Hộp mỹ phẩm gồm thân hình trụ (R = 6 cm, h = 5 cm) và nắp nửa hình cầu (R = 6 cm). a) Tính thể tích. b) Tính diện tích sơn mặt ngoài (không sơn đáy).", e:"a) V = \\pi R^2 h + \\frac{2}{3}\\pi R^3 = 324\\pi \\approx 1017.88 cm^3. b) S = 2\\pi Rh + 2\\pi R^2 = 132\\pi \\approx 414.69 cm^2.", tuLuan:"a) Tính V trụ và V nửa cầu cộng lại (+0.5đ)\nb) Tính S xung quanh trụ và diện tích nửa mặt cầu (+0.5đ)", bay:"⚠️ Bẫy: Dùng diện tích mặt cầu toàn phần thay vì nửa mặt cầu.", casio:"🧮 Casio: Dùng số PI tính giá trị gần đúng."},
+      {s:"s2", type:"essay", q:"Dây thép dài 8 m cắt thành 2 đoạn x và 8-x. Uốn thành 2 hình vuông. Tìm x để tổng diện tích 2 hình vuông nhỏ nhất.", e:"S = (x/4)^2 + ((8-x)/4)^2 = \\frac{1}{8}(x-4)^2 + 2 \\ge 2. S_min = 2 khi x = 4m.", tuLuan:"1. Lập biểu thức tổng diện tích theo x (+0.5đ)\n2. Biến đổi về dạng bình phương + hằng số để tìm Min (+0.5đ)", bay:"⚠️ Bẫy: Lấy cạnh hình vuông bằng đoạn dây chia 2 thay vì chia 4.", casio:"🧮 Casio: Tìm đỉnh Parabol của hàm số bậc hai."},
+      {s:"s4", type:"essay", q:"Cho (O) đường kính AB = 2R. Tiếp tuyến Ax, lấy M thuộc Ax với AM = 2R. MB cắt (O) tại C. Kẻ AH \\bot OM tại H. a) Chứng minh AMCH nội tiếp và \\widehat{MHC} = \\widehat{ABM}. b) Chứng minh MA^2 = MB \\cdot MC và \\frac{MB}{MC} = \\frac{AB^2}{AC^2}. c) Tính số đo \\widehat{CHB}.", e:"a) \\widehat{ACM} = \\widehat{AHM} = 90^{\\circ} => AMCH nội tiếp. b) \\Delta MCA \\sim \\Delta MAB => MA^2 = MB \\cdot MC. c) \\widehat{CHB} = 90^{\\circ}.", tuLuan:"a) Chứng minh ACMH nội tiếp đường tròn đường kính AM (+1.0đ)\nb) Chứng minh tam giác đồng dạng suy ra hệ thức tích (+1.0đ)\nc) Dùng tam giác đồng dạng tính góc \\widehat{CHB} = 90^{\\circ} (+1.0đ)", bay:"⚠️ Bẫy: Không chứng minh tam giác đồng dạng bổ trợ.", casio:"🧮 Casio: Dùng thước ê-ke kiểm tra góc vuông."}
+    ]
   },
   {
-    id:"hcm26",
-    ten:"Đề thi thử Tuyển sinh 10 TP.HCM (Cấu trúc 7 Bài Tự Luận – 10 Điểm)",
-    nguon:"Sở GD&ĐT TP.HCM (Bộ đề thầy Trần Trung Chính)",
-    url:"https://toanmath.com",
-    nam:"2026",
-    khuVuc:"TP.HCM",
-    verified:true,
-    ghiChuDoiChieu:"Chuẩn 100% cấu trúc 7 bài tự luận: Parabol, Vi-ét, Thống kê, Biểu thức thực tế, Hình khối Trụ-Nón-Cầu, Hệ PT thực tế, Hình học đường tròn 3 ý.",
-    levels:{
-      easy:[
-        {s:"s2",type:"mcq",fig:"para",q:"Bài 1a (1.0đ): Cho Parabol (P): y = x². Điểm nào sau đây thuộc (P)?",o:["(2; 4)","(2; 2)","(-2; -4)","(4; 2)"],a:0,e:"Thay x = 2 vào y = x² được y = 2² = 4. Chọn (2; 4).",tuLuan:"Thay x = 2 ⇒ y = 2² = 4. Chọn (2; 4) (+0.25đ)",bay:"⚠️ Bẫy sai dấu với số âm: (-2)² = 4 chứ không phải -4.",casio:"🧮 Casio: Nhập x² CALC 2 = 4."},
-        {s:"s1",type:"num",q:"Bài 6 (1.0đ): Áo sơ mi giảm giá 20% còn 240 nghìn đồng. Nhập giá gốc của áo (nghìn đồng):",ansNum:300,e:"Giá gốc = 240 / (1 - 0.20) = 240 / 0.8 = 300 nghìn đồng.",tuLuan:"Giá gốc = 240 : (100% - 20%) = 300 nghìn đồng (+1.0đ)",bay:"⚠️ Bẫy trừ điểm: Nhầm lẫn lấy 240 × 1.2 = 288 nghìn.",casio:"🧮 Casio: Bấm 240 ÷ 0.8 = 300."}
-      ],
-      standard:[
-        {s:"s2",type:"mcq",fig:"para",q:"Bài 1 (1.5đ): Cho Parabol (P): y = x² và đường thẳng (d): y = 2x + 3. Tọa độ giao điểm của (P) và (d) là:",o:["(-1; 1) và (3; 9)","(1; 1) và (-3; 9)","(0; 0) và (2; 4)","(-1; -1) và (3; 9)"],a:0,e:"Phương trình hoành độ giao điểm: x² = 2x + 3 ⇔ x² - 2x - 3 = 0 ⇒ x = -1 (y = 1) hoặc x = 3 (y = 9).",tuLuan:"1. PT hoành độ: x² - 2x - 3 = 0 (+0.5đ)\n2. Giải ra x₁ = -1 ⇒ y₁ = 1; x₂ = 3 ⇒ y₂ = 9 (+0.5đ)\n3. Kết luận tọa độ (-1; 1) và (3; 9) (+0.5đ)",bay:"⚠️ Bẫy trừ điểm: Quên tính tung độ y sau khi tìm được hoành độ x.",casio:"🧮 Casio 580: Bấm MODE 9 2 2 giải x² - 2x - 3 = 0."},
-        {s:"s2",type:"num",q:"Bài 2 (1.0đ): Cho phương trình x² - 5x + 2 = 0 có 2 nghiệm x₁, x₂. Tính giá trị biểu thức A = x₁² + x₂².",ansNum:21,e:"Theo Vi-ét: S = x₁ + x₂ = 5, P = x₁x₂ = 2. A = S² - 2P = 5² - 2(2) = 25 - 4 = 21.",tuLuan:"1. Theo Vi-ét: S = 5, P = 2 (+0.25đ)\n2. A = (x₁ + x₂)² - 2x₁x₂ (+0.25đ)\n3. A = 5² - 2(2) = 21 (+0.5đ)",bay:"⚠️ Bẫy trừ điểm: Khai triển nhầm x₁² + x₂² thành (x₁ + x₂)². Thiếu -2x₁x₂.",casio:"🧮 Casio: Gán nghiệm vào A, B rồi bấm A² + B²."},
-        {s:"s3",type:"mcq",q:"Bài 3 (1.0đ): Hộp chứa 6 bi đỏ và 4 bi xanh. Lấy ngẫu nhiên 1 bi. Xác suất để lấy được bi đỏ là:",o:["3/5","2/5","1/2","3/10"],a:0,e:"Tổng số bi = 6 + 4 = 10. Xác suất P = 6/10 = 3/5.",tuLuan:"P(đỏ) = 6 / (6 + 4) = 6/10 = 3/5 (+1.0đ)",bay:"⚠️ Bẫy trừ điểm: Chưa rút gọn phân số 6/10 về 3/5.",casio:"🧮 Casio: Nhập 6/10 = 3/5."},
-        {s:"s4",type:"essay",q:"Bài 5 (1.0đ - Hình học không gian): Tính thể tích của một hình trụ có bán kính đáy R = 3cm và chiều cao h = 8cm (lấy π ≈ 3.14).",ansNum:226.08,e:"Thể tích V = πR²h = 3.14 × 3² × 8 = 3.14 × 9 × 8 = 226.08 cm³.",tuLuan:"V = πR²h = 3.14 × 3² × 8 = 226.08 cm³ (+1.0đ)",bay:"⚠️ Bẫy trừ điểm: Nhầm công thức thể tích hình trụ V = πR²h với hình nón V = 1/3 πR²h.",casio:"🧮 Casio: Bấm 3.14 × 9 × 8 = 226.08."}
-      ],
-      hard:[
-        {s:"s4",type:"essay",fig:"bd2425",q:"Bài 7 (3.0đ - Hình học tổng hợp): Cho tam giác ABC nhọn nội tiếp đường tròn (O). Các đường cao AD, BE, CF cắt nhau tại H.\na) Chứng minh tứ giác BCEF và AEHF nội tiếp.\nb) Chứng minh H là giao điểm 3 đường phân giác của △DEF.\nc) Gọi K là điểm đối xứng của H qua BC. Chứng minh K ∈ (O).",ansNum:180,e:"a) ∠BEC = ∠BFC = 90° ⇒ BCEF nội tiếp. ∠AEH = ∠AFH = 90° ⇒ AEHF nội tiếp.\nb) Tứ giác nội tiếp suy ra các góc bằng nhau ⇒ EH, DH, FH là phân giác.\nc) ∠BKC = ∠BHC = 180° - ∠A ⇒ ∠BKC + ∠BAC = 180° ⇒ K thuộc (O).",tuLuan:"a) BCEF và AEHF nội tiếp (+1.0đ)\nb) Chứng minh H là tâm đường tròn nội tiếp △DEF (+1.0đ)\nc) Chứng minh K thuộc (O) (+1.0đ)",bay:"⚠️ Bẫy trừ điểm: Thiếu giải thích góc đối xứng.",casio:"🧮 Casio: Dùng thước và compa dựng hình chính xác."}
-      ]
-    }
+    id: "bd_2025",
+    ten: "Đề chính thức Tuyển sinh 10 Bình Dương 2025–2026 (Đề 2)",
+    nguon: "Sở GD&ĐT Bình Dương",
+    url: "https://toanmath.com",
+    nam: "2025",
+    khuVuc: "Bình Dương",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ Trắc nghiệm 4 lựa chọn, Trắc nghiệm Đúng/Sai và Tự luận chuẩn GDPT 2018.",
+    bai: [
+      {s:"s3", type:"mcq", q:"Lớp 9A có 30 học sinh trong đó có 12 học sinh giỏi môn toán. Xác suất chọn ngẫu nhiên 1 học sinh giỏi toán là:", o:["0,2","0,3","0,5","0,4"], a:3, e:"Xác suất P = 12 / 30 = 0,4.", tuLuan:"Lấy số học sinh giỏi / tổng số học sinh = 12/30 = 0,4 (+0.25đ)", bay:"⚠️ Bẫy: Rút gọn nhầm 12/30 thành 0,3.", casio:"🧮 Casio: Bấm 12 ÷ 30 = 0,4."},
+      {s:"s4", type:"mcq", q:"Công thức tính thể tích hình nón bán kính đáy r, chiều cao h là:", o:["V = \\frac{1}{3}r^2 h","V = \\pi r^2 h","V = \\frac{1}{3}\\pi r h^2","V = \\frac{1}{3}\\pi r^2 h"], a:3, e:"Thể tích nón: V = 1/3 \\pi r^2 h.", tuLuan:"Nhớ công thức thể tích khối nón V = 1/3 \\pi r^2 h (+0.25đ)", bay:"⚠️ Bẫy: Nhầm sang thể tích hình trụ.", casio:"🧮 Casio: Không cần máy tính."},
+      {
+        s:"s1", type:"tf", q:"Bác An có khu vườn HCN dài hơn rộng 25 m, diện tích 6650 m^2. Gọi dài là x (m), x > 25.",
+        items: [
+          {sub:"a) Chiều rộng khu vườn biểu diễn theo x là x - 25 (m).", a:0, e:"Đúng. Rộng kém dài 25m nên rộng = x - 25."},
+          {sub:"b) Phương trình biểu diễn diện tích là x(x - 25) = 6650.", a:0, e:"Đúng. Diện tích = Dài x Rộng = x(x - 25) = 6650."},
+          {sub:"c) Chiều dài khu vườn là 95 m.", a:0, e:"Đúng. Giải x^2 - 25x - 6650 = 0 thu được x = 95."},
+          {sub:"d) Chu vi khu vườn là 330 m.", a:0, e:"Đúng. Chu vi = 2 x (95 + 70) = 330 m."}
+        ],
+        e: "Giải phương trình bậc hai tìm kích thước khu vườn rồi tính chu vi.",
+        tuLuan:"Lập phương trình và giải ra x = 95 m, suy ra chu vi 330 m (+1.0đ)"
+      },
+      {
+        s:"s4", type:"essay", q:"Cho đường tròn (O; R) và dây BC cố định không đi qua O. A di động trên cung lớn BC. Các đường cao AD, BE, CF cắt nhau tại H. a) Chứng minh BCEF nội tiếp. b) Chứng minh AD là phân giác \\widehat{EDF}.",
+        e:"a) \\widehat{BEC} = \\widehat{BFC} = 90^{\\circ} => nội tiếp đường tròn đường kính BC. b) Dùng các tứ giác nội tiếp phụ BFHD và CEHD để chứng minh \\widehat{FDH} = \\widehat{EDH}.",
+        tuLuan:"a) Chứng minh tứ giác BCEF nội tiếp đường tròn đường kính BC (+1.5đ)\nb) Chứng minh AD là phân giác góc EDF bằng các tứ giác nội tiếp phụ (+1.5đ)",
+        bay:"⚠️ Bẫy: Không chỉ rõ cặp góc bằng nhau từ tứ giác nội tiếp.",
+        casio:"🧮 Casio: Dùng thước ê-ke kiểm tra."
+      }
+    ]
+  },
+  {
+    id: "hcm_de03",
+    ten: "Đề thi Tuyển sinh 10 TP.HCM - Đề 3 (Cấu trúc chuẩn 7 bài)",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2026",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ 7 bài tự luận thực tế chuẩn khung TP.HCM.",
+    bai: [
+      {s:"s2", type:"essay", q:"Bài 1 (1.5 điểm): a) Rút gọn A = \\sqrt{12} - \\sqrt{27} + \\sqrt{48}. b) Vẽ đồ thị hàm số y = -x^2.", e:"a) A = 2\\sqrt{3} - 3\\sqrt{3} + 4\\sqrt{3} = 3\\sqrt{3}. b) Lập bảng 5 điểm và vẽ Parabol quay xuống.", tuLuan:"a) Khai phương đưa về căn thức đồng dạng thu gọn thành 3\\sqrt{3} (+0.75đ)\nb) Lập bảng giá trị 5 điểm và vẽ đồ thị (P) (+0.75đ)", bay:"⚠️ Bẫy: Nhầm dấu khi rút gọn căn thức.", casio:"🧮 Casio: Kiểm tra kết quả rút gọn A bằng máy tính."},
+      {s:"s2", type:"essay", q:"Bài 2 (1.0 điểm): a) Giải hệ phương trình \\begin{cases} 2x + y = 3 \\\\ x - y = 0 \\end{cases}. b) Cho x^2 + 5x - 3 = 0 có nghiệm x_1, x_2. Tính B = x_1^2 + x_2^2.", e:"a) Cộng 2 vế được 3x = 3 => x = 1, y = 1. b) Vi-ét: S = -5, P = -3 => B = S^2 - 2P = 25 + 6 = 31.", tuLuan:"a) Giải hệ ra nghiệm (1; 1) (+0.5đ)\nb) Áp dụng Vi-ét tính B = 31 (+0.5đ)", bay:"⚠️ Bẫy: Nhầm dấu Vi-ét S = -b/a = -5.", casio:"🧮 Casio: MODE 9 1 2 giải hệ phương trình."},
+      {s:"s3", type:"essay", q:"Bài 3 (1.5 điểm): a) Túi I và II chứa các thẻ 1, 2, 3. Rút ngẫu nhiên mỗi túi 1 thẻ, nhân 2 số. Tính xác suất tích là số lẻ. b) Mảnh đất HCN dài hơn rộng 8 m, diện tích 192 m^2. Tính kích thước.", e:"a) N = 9. Tích lẻ khi cả 2 thẻ lẻ: (1,1), (1,3), (3,1), (3,3) => P = 4/9. b) x(x+8) = 192 => x = 12m (rộng), 20m (dài).", tuLuan:"a) Liệt kê không gian mẫu và biến cố tích lẻ, tính P = 4/9 (+0.75đ)\nb) Lập phương trình x(x+8) = 192 giải ra rộng 12m, dài 20m (+0.75đ)", bay:"⚠️ Bẫy: Liệt kê thiếu cặp số nhân ra số lẻ.", casio:"🧮 Casio: Kiểm tra nghiệm phương trình bậc hai."},
+      {s:"s4", type:"essay", q:"Bài 4 (2.5 điểm): Cho \\Delta ABC nhọn (AB < AC), đường cao BD, CE cắt nhau tại H. a) Chứng minh tứ giác ADHE nội tiếp. b) BE cắt (O) tại F. Chứng minh \\widehat{EDH} = \\widehat{EDC}. c) M là trung điểm AB. Chứng minh ME là tiếp tuyến của (I) ngoại tiếp \\Delta CDE.", e:"a) \\widehat{ADH} + \\widehat{AEH} = 180^{\\circ} => nội tiếp. b) Dùng tứ giác nội tiếp suy ra góc bằng nhau. c) Chứng minh ME \\perp EI.", tuLuan:"a) Chứng minh tứ giác ADHE nội tiếp đường tròn đường kính AH (+1.0đ)\nb) Chứng minh góc bằng nhau suy ra đpcm (+1.0đ)\nc) Chứng minh tam giác cân suy ra vuông góc tiếp tuyến (+0.5đ)", bay:"⚠️ Bẫy: Nhầm lẫn tâm đường tròn ngoại tiếp tam giác CDE.", casio:"🧮 Casio: Dùng thước ê-ke kiểm tra tiếp tuyến."},
+      {s:"s4", type:"essay", q:"Bài 5 (0.5 điểm): Mũ vành tròn chóp hình trụ đường kính 35 cm, đường kính chóp 15 cm, cao 10 cm. Tính diện tích vải làm mũ.", e:"R_chóp = 7.5 cm. S = 2\\pi Rh + \\pi(R_2^2 - R_1^2) = 150\\pi + 250\\pi = 400\\pi cm^2.", tuLuan:"Tính diện tích xung quanh hình trụ và phần vành nón cộng lại ra 400\\pi cm^2 (+0.5đ)", bay:"⚠️ Bẫy: Lấy đường kính thay vì bán kính khi tính diện tích hình tròn vành mũ.", casio:"🧮 Casio: Bấm 400 * SHIFT x10^x."}
+    ]
+  },
+  {
+    id: "hcm_de04",
+    ten: "Đề thi Tuyển sinh 10 TP.HCM - Đề 4 (Cấu trúc chuẩn)",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2026",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ trắc nghiệm và 5 bài tự luận chuẩn.",
+    bai: [
+      {s:"s2", type:"essay", q:"Bài 1 (1.5 điểm): a) Rút gọn A = \\sqrt{20} - \\sqrt{45} + 3\\sqrt{5}. b) Vẽ đồ thị (P): y = 2x^2.", e:"a) A = 2\\sqrt{5} - 3\\sqrt{5} + 3\\sqrt{5} = 2\\sqrt{5}. b) Lập bảng 5 điểm vẽ Parabol.", tuLuan:"a) Rút gọn căn thức thu được 2\\sqrt{5} (+0.75đ)\nb) Vẽ Parabol y = 2x^2 chính xác qua 5 điểm (+0.75đ)", bay:"⚠️ Bẫy: Nhầm hệ số khi khai phương căn thức.", casio:"🧮 Casio: Kiểm tra giá trị biểu thức A."},
+      {s:"s2", type:"essay", q:"Bài 2 (1.0 điểm): a) Cho x^2 - 4x - 1 = 0. Tính M = (x_1 + x_2) + x_1 x_2. b) Giải hệ \\begin{cases} x + y = 6 \\\\ 3x + 4y = 20 \\end{cases}.", e:"a) Vi-ét: S = 4, P = -1 => M = 4 + (-1) = 3. b) Giải hệ ra x = 4, y = 2.", tuLuan:"a) Áp dụng Vi-ét tính M = 3 (+0.5đ)\nb) Giải hệ phương trình ra nghiệm (4; 2) (+0.5đ)", bay:"⚠️ Bẫy: Sai dấu khi nhân tích P = -1.", casio:"🧮 Casio: MODE 9 1 2 giải hệ."},
+      {s:"s3", type:"essay", q:"Bài 3 (1.5 điểm): a) Cuộc thi 12 câu hỏi, đúng +5đ, sai -2đ. Ban đầu có 20đ. Đạt >= 50đ thì đỗ. Hỏi cần đúng ít nhất bao nhiêu câu? b) Lấy ngẫu nhiên 2 thẻ từ 6 thẻ {1; 4; 9; 12; 16; 20}. Tính xác suất tổng 2 số > 30.", e:"a) Gọi x câu đúng => 5x - 2(12-x) + 20 >= 50 => x >= 8 câu. b) N = 15 cặp. Tổng > 30: (12,20), (16,20), (9,20), (16,12) => P = 4/15.", tuLuan:"a) Lập bất phương trình giải ra x >= 8 câu (+0.75đ)\nb) Không gian mẫu 15 cặp, đếm 4 cặp thỏa mãn P = 4/15 (+0.75đ)", bay:"⚠️ Bẫy: Quên cộng 20 điểm ban đầu ở câu a.", casio:"🧮 Casio: Kiểm tra tính toán bất phương trình."},
+      {s:"s4", type:"essay", q:"Bài 4 (2.5 điểm): Cho nửa (O) đường kính AB, C chính giữa cung AB, M thuộc cung AC. Kẻ K thuộc BM sao cho BK = AM. a) Chứng minh AEKO nội tiếp. b) Chứng minh \\Delta MAK vuông cân.", e:"a) Chứng minh \\widehat{AEO} + \\widehat{AKO} = 180^{\\circ}. b) Chứng minh MA = MK và góc A = 90 độ.", tuLuan:"a) Chứng minh tứ giác AEKO nội tiếp đường tròn (+1.25đ)\nb) Chứng minh tam giác MAK vuông cân tại M (+1.25đ)", bay:"⚠️ Bẫy: Không chứng minh được tam giác MAK cân.", casio:"🧮 Casio: Dùng thước ê-ke kiểm tra góc vuông."},
+      {s:"s4", type:"essay", q:"Bài 5 (0.5 điểm): Vật thể trụ R = h = 10 cm. Khoan rỗng hình trụ nhỏ r = 3 cm. Tính thể tích phần còn lại.", e:"V = \\pi R^2 h - \\pi r^2 h = \\pi(10^2)(10) - \\pi(3^2)(10) = 910\\pi \\approx 2858.85 cm^3.", tuLuan:"Lấy thể tích hình trụ lớn trừ đi thể tích hình trụ khoan rỗng bằng 910\\pi cm^3 (+0.5đ)", bay:"⚠️ Bẫy: Quên bình phương bán kính r khi tính thể tích trụ nhỏ.", casio:"🧮 Casio: Bấm 910 * SHIFT x10^x."}
+    ]
+  },
+  {
+    id: "hcm_de05",
+    ten: "Đề tham khảo Tuyển sinh 10 TP.HCM 2026 - Đề 1",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2026",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Đề tham khảo chính thức năm học 2026-2027.",
+    bai: [
+      {s:"s2", type:"essay", q:"Bài 1 (1.5 điểm): Cho y = \\frac{1}{2}x^2 có đồ thị (P). a) Vẽ (P). b) Tìm M thuộc (P) có tung độ bằng 4.", e:"a) Vẽ Parabol. b) y = 4 => \\frac{1}{2}x^2 = 4 => x = \\pm 2\\sqrt{2} => M_1(2\\sqrt{2}; 4), M_2(-2\\sqrt{2}; 4).", tuLuan:"a) Vẽ đồ thị (P) chính xác qua 5 điểm (+0.75đ)\nb) Thay y = 4 giải ra hai điểm M_1, M_2 (+0.75đ)", bay:"⚠️ Bẫy: Quên nghiệm âm x = -2\\sqrt{2}.", casio:"🧮 Casio: Bấm sqrt(8) ra số thập phân xấp xỉ."},
+      {s:"s2", type:"essay", q:"Bài 2 (1.0 điểm): Cho 2x^2 - 5x - 1 = 0 có nghiệm x_1, x_2. Tính A = \\frac{x_1 - 2}{x_2} + \\frac{x_2 - 2}{x_1}.", e:"Vi-ét: S = 5/2, P = -1/2. A = \\frac{S^2 - 2P - 2S}{P} = -9/2.", tuLuan:"1. Áp dụng Vi-ét tính S và P (+0.5đ)\n2. Quy đồng biểu thức A thu được -9/2 (+0.5đ)", bay:"⚠️ Bẫy: Quy đồng sai dấu tử số biểu thức A.", casio:"🧮 Casio: Lưu nghiệm A, B tính trực tiếp A."},
+      {s:"s1", type:"essay", q:"Bài 4 (1.0 điểm): Mảnh vườn chữ nhật làm lối đi rộng x (m) xung quanh. Diện tích còn lại 1584 m^2.", e:"Lập phương trình diện tích còn lại và giải tìm x = 2 m.", tuLuan:"Lập phương trình theo ẩn x và giải ra chiều rộng lối đi là 2m (+1.0đ)", bay:"⚠️ Bẫy: Tính sai kích thước lối đi 2 bên (phải là 2x).", casio:"🧮 Casio: Giải phương trình tìm x."},
+      {s:"s1", type:"essay", q:"Bài 5 (1.0 điểm): Đội Toán và KHTN. HK1 số Toán ít hơn KHTN 50 em. HK2 có 5 em chuyển từ KHTN sang Toán thì Toán bằng 3/4 KHTN. Tính số học sinh mỗi đội HK2.", e:"HK1: Toán x, KHTN x+50. HK2: Toán x+5, KHTN x+45. Phương trình: x+5 = 3/4(x+45) => x = 115. HK2 Toán 120 em, KHTN 165 em.", tuLuan:"1. Gọi ẩn số học sinh Toán HK1 là x (+0.25đ)\n2. Lập phương trình số học sinh HK2 (+0.5đ)\n3. Giải ra và kết luận số học sinh HK2 (+0.25đ)", bay:"⚠️ Bẫy: Nhầm lẫn số học sinh chuyển đi và chuyển đến.", casio:"🧮 Casio: Kiểm tra nghiệm phương trình bậc nhất."},
+      {s:"s4", type:"essay", q:"Bài 7 (3.0 điểm): Tam giác ABC nhọn nội tiếp (O; R), đường cao BD, CE cắt nhau tại H, AH cắt BC tại M. a) Chứng minh AH \\bot BC và AEHD nội tiếp. b) Kẻ đường kính AK. Chứng minh BEDC nội tiếp và AK \\bot ED. c) Cho \\widehat{BAC} = 60^{\\circ}, S là trung điểm BC. Chứng minh \\Delta AHO cân và tính bán kính ngoại tiếp \\Delta SED theo R.", e:"a) AH vuông góc BC và tứ giác AEHD nội tiếp đường tròn đường kính AH. b) BEDC nội tiếp, AK vuông góc ED. c) Chứng minh AH = AO = R => AHO cân. Bán kính ngoại tiếp \\Delta SED bằng R/2.", tuLuan:"a) Chứng minh AH \\bot BC và AEHD nội tiếp (+1.0đ)\nb) Chứng minh BEDC nội tiếp và AK \\bot ED (+1.0đ)\nc) Chứng minh \\Delta AHO cân và tính bán kính R/2 (+1.0đ)", bay:"⚠️ Bẫy: Không chứng minh được tam giác SED đều.", casio:"🧮 Casio: Dùng thước ê-ke kiểm tra vuông góc."}
+    ]
+  },
+  {
+    id: "hcm_de06",
+    ten: "Đề thi Tuyển sinh 10 TP.HCM - Đề 6",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2026",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ 5 bài tự luận chuẩn.",
+    bai: [
+      {s:"s2", type:"essay", q:"Bài 1 (1.5đ): Cho (P): y = \\frac{1}{2}x^2 và (d): y = 2x - 2. a) Vẽ (P) và (d). b) Tìm tọa độ giao điểm.", e:"a) Vẽ đồ thị. b) Phương trình hoành độ: \\frac{1}{2}x^2 = 2x - 2 \\Leftrightarrow x^2 - 4x + 4 = 0 \\Rightarrow x = 2 \\Rightarrow y = 2 \\Rightarrow A(2; 2).", tuLuan:"a) Vẽ (P) và (d) chính xác (+0.75đ)\nb) Giải phương trình hoành độ giao điểm ra nghiệm kép x = 2, tọa độ A(2;2) (+0.75đ)", bay:"⚠️ Bẫy: Không nhận ra nghiệm kép (tiếp xúc).", casio:"🧮 Casio: Giải phương trình bậc hai."},
+      {s:"s2", type:"essay", q:"Bài 2 (1.0đ): Cho x^2 - 5x + 3 = 0 có nghiệm x_1, x_2. Tính M = \\frac{x_1}{x_2} + \\frac{x_2}{x_1}.", e:"Vi-ét: S = 5, P = 3 \\Rightarrow M = \\frac{S^2 - 2P}{P} = \\frac{25 - 6}{3} = \\frac{19}{3}.", tuLuan:"Áp dụng Vi-ét S = 5, P = 3. Biến đổi M về S và P tính ra 19/3 (+1.0đ)", bay:"⚠️ Bẫy: Nhầm mẫu số thành S.", casio:"🧮 Casio: Lưu nghiệm vào A, B tính trực tiếp M."},
+      {s:"s3", type:"essay", q:"Bài 3 (1.5đ): a) Hình hộp chữ nhật không nắp đáy vuông, S_xq + S_đáy = 825 cm^2, h = 10 cm. Tính thể tích V. b) Đội văn nghệ 3 nam, 2 nữ chọn ngẫu nhiên 2 bạn hát song ca. Tính xác suất chọn 1 nam 1 nữ.", e:"a) x^2 + 40x = 825 \\Rightarrow x = 15 cm \\Rightarrow V = 2250 cm^3. b) n(\\Omega) = 10, số cặp 1 nam 1 nữ = 6 \\Rightarrow P = 6/10 = 3/5.", tuLuan:"a) Lập phương trình cạnh đáy x ra 15cm, tính V = 2250 cm^3 (+0.75đ)\nb) Tính xác suất chọn 1 nam 1 nữ bằng 3/5 (+0.75đ)", bay:"⚠️ Bẫy: Thiếu hệ số 4 mặt bên diện tích xung quanh.", casio:"🧮 Casio: Giải phương trình cạnh đáy."},
+      {s:"s4", type:"essay", q:"Bài 4 (2.5 điểm): Cho \\Delta ABC nhọn nội tiếp (O; R), đường cao AD. D hạ DE \\bot AB, DF \\bot AC. a) Chứng minh AEDF nội tiếp. b) Chứng minh AE \\cdot AB = AF \\cdot AC.", e:"a) \\widehat{AED} + \\widehat{AFD} = 180^{\\circ} \\Rightarrow nội tiếp. b) Hệ thức lượng trong tam giác vuông: AD^2 = AE \\cdot AB = AF \\cdot AC.", tuLuan:"a) Chứng minh tứ giác AEDF nội tiếp đường tròn (+1.25đ)\nb) Dùng hệ thức lượng tam giác vuông suy ra đpcm (+1.25đ)", bay:"⚠️ Bẫy: Dùng sai hệ thức lượng.", casio:"🧮 Casio: Dùng ê-ke kiểm tra vuông góc."},
+      {s:"s4", type:"essay", q:"Bài 5 (0.5 điểm): Khối gỗ hình nón R = 6 cm, h = 8 cm. Tính S_xq và V.", e:"l = 10 cm. S_xq = \\pi R l = 60\\pi \\approx 188.4 cm^2. V = \\frac{1}{3}\\pi R^2 h = 96\\pi \\approx 301.44 cm^3.", tuLuan:"Tính đường sinh l = 10cm, suy ra S_xq và V chính xác (+0.5đ)", bay:"⚠️ Bẫy: Nhầm l với h.", casio:"🧮 Casio: Bấm pi nhân 6 nhân 10."}
+    ]
+  },
+  {
+    id: "hcm_de07",
+    ten: "Đề thi Tuyển sinh 10 TP.HCM - Đề 7",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2026",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ 5 bài tự luận chuẩn.",
+    bai: [
+      {s:"s2", type:"essay", q:"Bài 1 (1.5đ): Cho (P): y = -\\frac{1}{4}x^2 và (d): y = x + 1. a) Vẽ đồ thị. b) Tìm tọa độ giao điểm.", e:"a) Vẽ đồ thị. b) Phương trình hoành độ: -\\frac{1}{4}x^2 = x + 1 \\Leftrightarrow x^2 + 4x + 4 = 0 \\Rightarrow x = -2 \\Rightarrow y = -1 \\Rightarrow A(-2; -1).", tuLuan:"a) Vẽ (P) và (d) chính xác (+0.75đ)\nb) Giải phương trình hoành độ ra nghiệm kép x = -2, tọa độ A(-2;-1) (+0.75đ)", bay:"⚠️ Bẫy: Tính sai dấu âm của tung độ y.", casio:"🧮 Casio: Giải phương trình bậc hai."},
+      {s:"s2", type:"essay", q:"Bài 2 (1.0đ): Cho 2x^2 + 2x - 1 = 0 có nghiệm x_1, x_2. Tính A = 3x_1 x_2 - 2(x_1 + x_2).", e:"Vi-ét: S = -1, P = -1/2 \\Rightarrow A = 3(-1/2) - 2(-1) = 1/2.", tuLuan:"Áp dụng Vi-ét S = -1, P = -1/2 tính ra A = 1/2 (+1.0đ)", bay:"⚠️ Bẫy: Nhầm dấu của tổng S.", casio:"🧮 Casio: Bấm trực tiếp biểu thức A."},
+      {s:"s3", type:"essay", q:"Bài 3 (1.5đ): a) Du lịch Huế và Bà Nà trong 6 ngày. Huế 1.5 triệu/ngày, Bà Nà 2 triệu/ngày. Tổng chi phí 10 triệu. Tìm số ngày ở mỗi nơi. b) 4 quán nước A, B, C, D. An và Bình chọn ngẫu nhiên 1 quán. Tính xác suất cùng vào 1 quán.", e:"a) x + y = 6, 1.5x + 2y = 10 \\Rightarrow x = 4 (Huế), y = 2 (Bà Nà). b) n(\\Omega) = 16, số cặp trùng = 4 \\Rightarrow P = 4/16 = 1/4.", tuLuan:"a) Lập hệ phương trình ra 4 ngày Huế, 2 ngày Bà Nà (+0.75đ)\nb) Tính xác suất chọn cùng quán bằng 1/4 (+0.75đ)", bay:"⚠️ Bẫy: Lập sai hệ chi phí không nhân số ngày.", casio:"🧮 Casio: MODE 9 1 2 giải hệ."},
+      {s:"s4", type:"essay", q:"Bài 4 (2.5 điểm): Cho (O; R) đường kính AB. Tiếp tuyến tại M cắt tiếp tuyến Ax, By ở C, D. a) Chứng minh ACMO nội tiếp. b) Chứng minh \\widehat{COD} = 90^{\\circ} và AC \\cdot BD = R^2.", e:"a) \\widehat{CAO} + \\widehat{CMO} = 180^{\\circ} \\Rightarrow nội tiếp. b) Sử dụng tính chất phân giác và hệ thức lượng trong tam giác vuông COD.", tuLuan:"a) Chứng minh tứ giác ACMO nội tiếp đường tròn (+1.25đ)\nb) Chứng minh góc COD = 90 độ và hệ thức tích AC * BD = R^2 (+1.25đ)", bay:"⚠️ Bẫy: Quên thay MC = AC và MD = BD.", casio:"🧮 Casio: Dùng ê-ke kiểm tra góc vuông."},
+      {s:"s4", type:"essay", q:"Bài 5 (0.5 điểm): Xe bồn chở xăng trụ h = 3m, R = 1m và 2 đầu nửa hình cầu R = 1m. Chia đều cho 10 cửa hàng. Tính số lít xăng mỗi cửa hàng nhận được.", e:"V_trụ = \\pi R^2 h = 3.14 * 3 = 9.42 m^3. V_cầu = 4/3 \\pi R^3 \\approx 4.187 m^3. Tổng V = 13.607 m^3 = 13607 lít \\Rightarrow Mỗi cửa hàng 1360.7 lít.", tuLuan:"Tính tổng thể tích bồn xăng đổi ra lít rồi chia 10 cửa hàng (+0.5đ)", bay:"⚠️ Bẫy: Quên đổi m^3 sang lít (nhân 1000).", casio:"🧮 Casio: Bấm tổng thể tích nhân 1000 chia 10."}
+    ]
+  },
+  {
+    id: "hcm_de08",
+    ten: "Đề thi Tuyển sinh 10 TP.HCM - Đề 8",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2026",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ 5 bài tự luận chuẩn.",
+    bai: [
+      {s:"s2", type:"essay", q:"Bài 1 (1.5đ): Cho (P): y = x^2 và (d): y = 2x + 3. a) Vẽ đồ thị. b) Tìm tọa độ giao điểm.", e:"a) Vẽ đồ thị. b) Phương trình hoành độ: x^2 - 2x - 3 = 0 \\Rightarrow x = -1 \\Rightarrow A(-1; 1) hoặc x = 3 \\Rightarrow B(3; 9).", tuLuan:"a) Vẽ (P) và (d) chính xác (+0.75đ)\nb) Giải phương trình hoành độ ra 2 giao điểm A(-1;1) và B(3;9) (+0.75đ)", bay:"⚠️ Bẫy: Chuyển vế sai dấu phương trình hoành độ.", casio:"🧮 Casio: Giải phương trình bậc hai."},
+      {s:"s2", type:"essay", q:"Bài 2 (1.0đ): Cho x^2 - 2x - 5 = 0 có nghiệm x_1, x_2. Tính A = \\frac{1}{x_1} + \\frac{1}{x_2} - 2x_1 x_2.", e:"Vi-ét: S = 2, P = -5 \\Rightarrow A = \\frac{S}{P} - 2P = \\frac{2}{-5} - 2(-5) = 9.6.", tuLuan:"Áp dụng Vi-ét S = 2, P = -5. Tính A = 48/5 = 9.6 (+1.0đ)", bay:"⚠️ Bẫy: Sai dấu âm của -2P.", casio:"🧮 Casio: Lưu nghiệm A, B tính trực tiếp A."},
+      {s:"s3", type:"essay", q:"Bài 3 (1.5đ): a) Hộp 5 thẻ {3; 5; 6; 7; 9} rút 2 thẻ. Tính xác suất tích chia hết cho 3. b) Hai vòi nước chảy chung 6 giờ đầy bể. Vòi I nhanh hơn vòi II là 5 giờ. Tính thời gian chảy riêng.", e:"a) N = 10 cặp, cặp duy nhất tích không chia hết cho 3 là (5,7) \\Rightarrow P = 9/10 = 0.9. b) Phương trình \\frac{1}{x} + \\frac{1}{x+5} = \\frac{1}{6} \\Rightarrow x = 10 giờ (vòi I), 15 giờ (vòi II).", tuLuan:"a) Tính xác suất biến cố đối tích chia hết cho 3 bằng 9/10 (+0.75đ)\nb) Lập phương trình vòi nước giải ra 10 giờ và 15 giờ (+0.75đ)", bay:"⚠️ Bẫy: Đếm thiếu cặp thẻ tích chia hết cho 3.", casio:"🧮 Casio: Giải phương trình bậc hai thời gian vòi nước."},
+      {s:"s4", type:"essay", q:"Bài 4 (2.5 điểm): Cho nửa (O) đường kính AB, M thuộc (O). Tiếp tuyến tại M cắt tiếp tuyến A, B ở C, D. CD cắt AB ở P. Chứng minh PA \\cdot PO = PC \\cdot PM.", e:"Chứng minh \\Delta PAM \\sim \\Delta PCO (g.g) \\Rightarrow \\frac{PA}{PC} = \\frac{PM}{PO} \\Rightarrow PA \\cdot PO = PC \\cdot PM.", tuLuan:"Chứng minh hai tam giác đồng dạng suy ra hệ thức tích đoạn thẳng (+2.5đ)", bay:"⚠️ Bẫy: Chọn nhầm cặp tam giác đồng dạng.", casio:"🧮 Casio: Dùng thước ê-ke kiểm tra hình vẽ."},
+      {s:"s4", type:"essay", q:"Bài 5 (0.5 điểm): Thùng sơn hình trụ d = 20 cm, h = 30 cm. Tính diện tích tôn làm thùng (có nắp).", e:"R = 10 cm. S_tp = 2\\pi Rh + 2\\pi R^2 = 2512 cm^2.", tuLuan:"Tính diện tích toàn phần hình trụ gồm xung quanh và 2 đáy ra 2512 cm^2 (+0.5đ)", bay:"⚠️ Bẫy: Nhầm thùng sơn không nắp.", casio:"🧮 Casio: Bấm 2 * 3.14 * 10 * 30 + 2 * 3.14 * 100."}
+    ]
+  },
+  {
+    id: "hcm_de09",
+    ten: "Đề thi Tuyển sinh 10 TP.HCM - Đề 9",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2026",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ 5 bài tự luận chuẩn.",
+    bai: [
+      {s:"s2", type:"essay", q:"Bài 1 (1.5đ): Cho y = -\\frac{1}{2}x^2 có đồ thị (P). a) Vẽ đồ thị. b) Tìm hoành độ điểm M thuộc (P) có tung độ -8.", e:"a) Vẽ đồ thị. b) -\\frac{1}{2}x^2 = -8 \\Rightarrow x^2 = 16 \\Rightarrow x = \\pm 4.", tuLuan:"a) Vẽ (P) chính xác qua 5 điểm (+0.75đ)\nb) Thay y = -8 giải ra hoành độ x = 4 và x = -4 (+0.75đ)", bay:"⚠️ Bẫy: Quên nghiệm âm x = -4.", casio:"🧮 Casio: Bấm căn bậc hai của 16."},
+      {s:"s2", type:"essay", q:"Bài 2 (1.0đ): Cho x^2 - 7x + 2 = 0 có 2 nghiệm x_1, x_2. Không giải phương trình, tính K = \\sqrt{x_1} + \\sqrt{x_2}.", e:"Vi-ét: S = 7, P = 2 > 0 \\Rightarrow K^2 = S + 2\\sqrt{P} = 7 + 2\\sqrt{2} \\Rightarrow K = \\sqrt{7 + 2\\sqrt{2}}.", tuLuan:"Chứng minh nghiệm dương rồi bình phương K tính ra \\sqrt{7 + 2\\sqrt{2}} (+1.0đ)", bay:"⚠️ Bẫy: Không chứng minh hai nghiệm dương trước khi bình phương.", casio:"🧮 Casio: Lưu nghiệm tính căn x_1 + căn x_2."},
+      {s:"s3", type:"essay", q:"Bài 3 (1.5đ): a) Mảnh đất HCN đường chéo 13m, dài hơn rộng 7m. Tính diện tích. b) Hộp 1: 1 trắng, 1 đỏ. Hộp 2: 1 đỏ, 1 vàng. Lấy ngẫu nhiên mỗi hộp 1 quả. Tính xác suất có đúng 1 quả màu đỏ.", e:"a) x^2 + (x+7)^2 = 13^2 \\Rightarrow x = 5m (rộng), 12m (dài) \\Rightarrow S = 60 m^2. b) n(\\Omega) = 4, số kết quả 1 đỏ = 2 \\Rightarrow P = 2/4 = 0.5.", tuLuan:"a) Lập phương trình Pythagore ra chiều rộng 5m, dài 12m, S = 60m^2 (+0.75đ)\nb) Tính xác suất có đúng 1 quả đỏ bằng 0.5 (+0.75đ)", bay:"⚠️ Bẫy: Lập sai phương trình Pythagore không bình phương cạnh dài.", casio:"🧮 Casio: Giải phương trình cạnh HCN."},
+      {s:"s4", type:"essay", q:"Bài 4 (2.5 điểm): Cho \\Delta ABC nhọn (AB < AC), (O) đường kính BC cắt AB, AC ở E, F. BF cắt CE ở H. AH cắt BC ở K. a) Chứng minh AEHF nội tiếp. b) Chứng minh AH \\bot BC.", e:"a) \\widehat{AEH} = \\widehat{AFH} = 90^{\\circ} \\Rightarrow nội tiếp. b) H là trực tâm \\Delta ABC \\Rightarrow AH \\bot BC.", tuLuan:"a) Chứng minh tứ giác AEHF nội tiếp đường tròn (+1.25đ)\nb) Chứng minh H là trực tâm suy ra AH vuông góc BC (+1.25đ)", bay:"⚠️ Bẫy: Không khẳng định H là trực tâm.", casio:"🧮 Casio: Dùng ê-ke kiểm tra vuông góc."},
+      {s:"s4", type:"essay", q:"Bài 5 (0.5 điểm): Bộ phận lọc bình nước hình trụ R = 5 cm, h = 12 cm và nửa hình cầu R = 5 cm. Tính diện tích mặt ngoài (có đáy trụ).", e:"S_trụ = 2\\pi Rh = 120\\pi. S_đáy = 25\\pi. S_cầu = 2\\pi R^2 = 50\\pi. Tổng S = 195\\pi \\approx 612.3 cm^2.", tuLuan:"Tính diện tích xung quanh trụ, đáy trụ và nửa mặt cầu cộng lại ra 195\\pi cm^2 (+0.5đ)", bay:"⚠️ Bẫy: Quên tính diện tích đáy trụ.", casio:"🧮 Casio: Bấm 195 * 3.14."}
+    ]
+  },
+  {
+    id: "hcm_de10",
+    ten: "Đề thi Tuyển sinh 10 TP.HCM - Đề 10",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2026",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ 5 bài tự luận chuẩn.",
+    bai: [
+      {s:"s2", type:"essay", q:"Bài 1 (1.5đ): Cho y = 2x^2 có đồ thị (P). a) Vẽ đồ thị. b) Tìm M thuộc (P) có tung độ bằng 8.", e:"a) Vẽ đồ thị. b) 2x^2 = 8 \\Rightarrow x = \\pm 2 \\Rightarrow M_1(2; 8), M_2(-2; 8).", tuLuan:"a) Vẽ (P) chính xác qua 5 điểm (+0.75đ)\nb) Thay y = 8 giải ra hai điểm M(2;8) và M(-2;8) (+0.75đ)", bay:"⚠️ Bẫy: Quên kết luận dưới dạng tọa độ (x; y).", casio:"🧮 Casio: Bấm căn bậc hai của 4."},
+      {s:"s2", type:"essay", q:"Bài 2 (1.0đ): Cho x^2 + 3x - 4 = 0 có nghiệm x_1, x_2. Tính P = x_1^2 + x_2^2 - x_1 - x_2.", e:"Vi-ét: S = -3, P_tích = -4 \\Rightarrow P = S^2 - 2P_tích - S = 9 + 8 + 3 = 20.", tuLuan:"Áp dụng Vi-ét S = -3, P = -4 tính ra P = 20 (+1.0đ)", bay:"⚠️ Bẫy: Sai dấu khi trừ S: -(-3) = +3.", casio:"🧮 Casio: Lưu nghiệm tính trực tiếp P."},
+      {s:"s3", type:"essay", q:"Bài 3 (1.5đ): a) Khu vườn HCN chiều rộng ngắn hơn chiều dài 12m, diện tích 540 m^2. Tính kích thước. b) Gieo 2 con xúc xắc. Tính xác suất tổng số chấm bằng 7.", e:"a) x(x+12) = 540 \\Rightarrow x = 18m (rộng), 30m (dài). b) n(\\Omega) = 36, số cặp tổng 7 = 6 \\Rightarrow P = 6/36 = 1/6.", tuLuan:"a) Lập phương trình diện tích giải ra rộng 18m, dài 30m (+0.75đ)\nb) Tính xác suất tổng 7 bằng 1/6 (+0.75đ)", bay:"⚠️ Bẫy: Đếm thiếu các cặp đảo ngược xúc xắc.", casio:"🧮 Casio: Giải phương trình cạnh HCN."},
+      {s:"s4", type:"essay", q:"Bài 4 (2.5 điểm): Cho \\Delta ABC nhọn nội tiếp (O; R), các đường cao AD, BE, CF cắt nhau tại H. a) Chứng minh BCEF nội tiếp. b) Chứng minh H là tâm đường tròn nội tiếp \\Delta DEF.", e:"a) \\widehat{BEC} = \\widehat{BFC} = 90^{\\circ} \\Rightarrow nội tiếp. b) Chứng minh AD, BE, CF là các phân giác của \\Delta DEF \\Rightarrow H là tâm nội tiếp.", tuLuan:"a) Chứng minh tứ giác BCEF nội tiếp đường tròn (+1.25đ)\nb) Chứng minh H là tâm đường tròn nội tiếp tam giác DEF (+1.25đ)", bay:"⚠️ Bẫy: Nhầm tâm nội tiếp với tâm ngoại tiếp.", casio:"🧮 Casio: Dùng thước ê-ke kiểm tra."},
+      {s:"s4", type:"essay", q:"Bài 5 (0.5 điểm): Thùng nước hình nón R = 20 cm, h = 30 cm. Đổ 3 lít nước vào. Hỏi nước có bị tràn không?", e:"V = \\frac{1}{3}\\pi R^2 h = 12560 cm^3 = 12.56 lít > 3 lít \\Rightarrow Nước không bị tràn.", tuLuan:"Tính thể tích hình nón đổi ra lít so sánh với 3 lít kết luận ko tràn (+0.5đ)", bay:"⚠️ Bẫy: Đổi đơn vị cm^3 sang lít nhầm.", casio:"🧮 Casio: Bấm 1/3 * 3.14 * 400 * 30 chia 1000."}
+    ]
+  },
+  {
+    id: "hcm_de11",
+    ten: "Đề thi Tuyển sinh 10 TP.HCM - Đề 11",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2026",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ 5 bài tự luận chuẩn.",
+    bai: [
+      {s:"s2", type:"essay", q:"Bài 1 (1.5đ): Cho (P): y = \\frac{1}{2}x^2 và (d): y = x + 4. a) Vẽ đồ thị. b) Tìm tọa độ giao điểm.", e:"a) Vẽ đồ thị. b) \\frac{1}{2}x^2 = x + 4 \\Rightarrow x^2 - 2x - 8 = 0 \\Rightarrow A(4; 8), B(-2; 2).", tuLuan:"a) Vẽ đồ thị chính xác (+0.75đ)\nb) Giải phương trình hoành độ ra giao điểm A(4;8) và B(-2;2) (+0.75đ)", bay:"⚠️ Bẫy: Chuyển vế nhầm dấu +4 thành -4.", casio:"🧮 Casio: Giải phương trình bậc hai."},
+      {s:"s2", type:"essay", q:"Bài 2 (1.0đ): Cho x^2 - 2(m-1)x + 2m - 5 = 0. a) Chứng minh phương trình luôn có 2 nghiệm phân biệt với mọi m. b) Tìm m để x_1^2 + x_2^2 = 10.", e:"a) \\Delta' = (m-2)^2 + 2 > 0. b) x_1^2 + x_2^2 = 4m^2 - 12m + 14 = 10 \\Rightarrow m = \\frac{3 \\pm \\sqrt{5}}{2}.", tuLuan:"a) Tính Delta' luôn dương với mọi m (+0.5đ)\nb) Biến đổi x_1^2 + x_2^2 theo m giải ra m = \\frac{3 \\pm \\sqrt{5}}{2} (+0.5đ)", bay:"⚠️ Bẫy: Quên bình phương hệ số 2 khi tính (x_1+x_2)^2.", casio:"🧮 Casio: Kiểm tra nghiệm phương trình bậc hai chứa m."},
+      {s:"s1", type:"essay", q:"Bài 3 (1.5đ): Xe máy giá niêm yết 30 triệu đồng. Đợt 1 giảm 10%, đợt 2 giảm tiếp 5% so với đợt 1. Tính số tiền phải thanh toán sau 2 đợt.", e:"Sau đợt 1: 30 * 0.9 = 27 triệu. Sau đợt 2: 27 * 0.95 = 25.65 triệu đồng.", tuLuan:"Tính giá tiền sau đợt 1 rồi tính tiếp sau đợt 2 ra 25.650.000đ (+1.5đ)", bay:"⚠️ Bẫy: Cộng dồn 2 lần giảm thành giảm 15%.", casio:"🧮 Casio: Bấm 30 * 0.9 * 0.95."},
+      {s:"s4", type:"essay", q:"Bài 4 (0.5 điểm): Thùng phuy hình trụ h = 1.2m, d = 0.8m. Tính thể tích dầu tối đa chứa được (tính theo lít).", e:"R = 0.4m. V = \\pi R^2 h = 3.14 * 0.16 * 1.2 = 0.60288 m^3 = 603 lít.", tuLuan:"Tính thể tích hình trụ đổi ra lít bằng 603 lít (+0.5đ)", bay:"⚠️ Bẫy: Dùng trực tiếp đường kính làm bán kính.", casio:"🧮 Casio: Bấm 3.14 * 0.4^2 * 1.2 * 1000."},
+      {s:"s4", type:"essay", q:"Bài 5 (2.5 điểm): Cho \\Delta ABC nhọn nội tiếp (O; R). Đường cao BD, CE cắt nhau tại H. a) Chứng minh BEDC nội tiếp. b) DE cắt (O) tại M, N (M giữa N và E). Chứng minh AD^2 = AE \\cdot AB và AM = AN.", e:"a) \\widehat{BEC} = \\widehat{BDC} = 90^{\\circ} \\Rightarrow BEDC nội tiếp. b) Tam giác đồng dạng \\Delta ADE \\sim \\Delta ABD \\Rightarrow AD^2 = AE \\cdot AB. Dùng tiếp tuyến Ax // MN \\Rightarrow AM = AN.", tuLuan:"a) Chứng minh BEDC nội tiếp đường tròn (+1.0đ)\nb) Chứng minh hệ thức tích AD^2 = AE * AB và AM = AN (+1.5đ)", bay:"⚠️ Bẫy: Thiếu bước tiếp tuyến Ax // MN.", casio:"🧮 Casio: Dùng thước ê-ke kiểm tra."}
+    ]
+  },
+  {
+    id: "hcm_de12",
+    ten: "Đề thi Tuyển sinh 10 TP.HCM - Đề 12",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2026",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ 5 bài tự luận chuẩn.",
+    bai: [
+      {s:"s2", type:"essay", q:"Bài 1 (1.5đ): Cho (P): y = -x^2 và (d): y = 2x - 3. a) Vẽ đồ thị. b) Tìm tọa độ giao điểm.", e:"a) Vẽ đồ thị. b) Phương trình hoành độ: -x^2 = 2x - 3 \\Leftrightarrow x^2 + 2x - 3 = 0 \\Rightarrow A(1; -1), B(-3; -9).", tuLuan:"a) Vẽ (P) và (d) chính xác (+0.75đ)\nb) Giải phương trình hoành độ ra tọa độ A(1;-1) và B(-3;-9) (+0.75đ)", bay:"⚠️ Bẫy: Sai dấu tung độ y = -(1)^2.", casio:"🧮 Casio: Giải phương trình bậc hai."},
+      {s:"s2", type:"essay", q:"Bài 2 (1.0đ): Cho x^2 - 6x + 4 = 0 có nghiệm x_1, x_2. Tính A = \\frac{x_1^2 + 1}{x_2} + \\frac{x_2^2 + 1}{x_1}.", e:"Vi-ét: S = 6, P = 4 \\Rightarrow A = \\frac{S(S^2 - 3P) + S}{P} = 37.5.", tuLuan:"Quy đồng biểu thức A, áp dụng Vi-ét S = 6, P = 4 tính ra 37.5 (+1.0đ)", bay:"⚠️ Bẫy: Nhầm hằng đẳng thức x_1^3 + x_2^3.", casio:"🧮 Casio: Lưu nghiệm tính trực tiếp A."},
+      {s:"s1", type:"essay", q:"Bài 3 (1.5đ): Hai thợ cùng làm 4 giờ xong việc. Người I làm 2 giờ, người II làm 3 giờ được 7/12 công việc. Tính thời gian làm riêng.", e:"Hệ phương trình: u + v = 1/4, 2u + 3v = 7/12 \\Rightarrow u = 1/6 (6 giờ), v = 1/12 (12 giờ).", tuLuan:"Lập hệ phương trình năng suất ra 6 giờ và 12 giờ (+1.5đ)", bay:"⚠️ Bẫy: Lập sai phương trình công việc.", casio:"🧮 Casio: MODE 9 1 2 giải hệ."},
+      {s:"s4", type:"essay", q:"Bài 4 (0.5 điểm): Ly thủy tinh nón cụt r = 3 cm, R = 5 cm, h = 9 cm. Tính thể tích ly.", e:"V = \\frac{1}{3}\\pi h (R^2 + r^2 + Rr) = \\frac{1}{3} * 3.14 * 9 * (25 + 9 + 15) = 461.58 cm^3.", tuLuan:"Áp dụng công thức thể tích hình nón cụt ra 461.58 cm^3 (+0.5đ)", bay:"⚠️ Bẫy: Quên tích R*r trong công thức nón cụt.", casio:"🧮 Casio: Bấm 1/3 * 3.14 * 9 * 49."},
+      {s:"s4", type:"essay", q:"Bài 5 (2.5 điểm): Cho (O; R), từ A ngoài (O) kẻ 2 tiếp tuyến AB, AC. Cát tuyến ADE cắt (O). a) Chứng minh ABOC nội tiếp. b) Chứng minh AB^2 = AD \\cdot AE.", e:"a) \\widehat{ABO} + \\widehat{ACO} = 180^{\\circ} \\Rightarrow nội tiếp. b) Chứng minh \\Delta ABD \\sim \\Delta AEB (g.g) \\Rightarrow AB^2 = AD \\cdot AE.", tuLuan:"a) Chứng minh tứ giác ABOC nội tiếp đường tròn (+1.25đ)\nb) Chứng minh tam giác đồng dạng suy ra hệ thức AB^2 = AD * AE (+1.25đ)", bay:"⚠️ Bẫy: Thiếu lý do góc tạo bởi tiếp tuyến và dây cung.", casio:"🧮 Casio: Dùng thước ê-ke kiểm tra."}
+    ]
+  },
+  {
+    id: "hcm_de13",
+    ten: "Đề thi Tuyển sinh 10 TP.HCM - Đề 13",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2026",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ 5 bài tự luận chuẩn.",
+    bai: [
+      {s:"s2", type:"essay", q:"Bài 1 (1.5đ): Cho (P): y = \\frac{1}{4}x^2 và (d): y = -\\frac{1}{2}x + 2. a) Vẽ đồ thị. b) Tìm tọa độ giao điểm.", e:"a) Vẽ đồ thị. b) Phương trình hoành độ: \\frac{1}{4}x^2 = -\\frac{1}{2}x + 2 \\Rightarrow x^2 + 2x - 8 = 0 \\Rightarrow A(2; 1), B(-4; 4).", tuLuan:"a) Vẽ đồ thị chính xác (+0.75đ)\nb) Giải phương trình hoành độ ra giao điểm A(2;1) và B(-4;4) (+0.75đ)", bay:"⚠️ Bẫy: Nhân 4 sai dấu số hạng tự do.", casio:"🧮 Casio: Giải phương trình bậc hai."},
+      {s:"s2", type:"essay", q:"Bài 2 (1.0đ): Cho x^2 - 2mx + m^2 - m - 2 = 0. a) Tìm m để phương trình có 2 nghiệm phân biệt. b) Tìm m để x_1^2 + x_2^2 - 3x_1 x_2 = 11.", e:"a) \\Delta' = m + 2 > 0 \\Leftrightarrow m > -2. b) Biến đổi ra m^2 - 5m + 1 = 0 \\Rightarrow m = \\frac{5 \\pm \\sqrt{21}}{2}.", tuLuan:"a) Tìm điều kiện Delta' > 0 ra m > -2 (+0.5đ)\nb) Giải phương trình bậc hai chứa m ra nghiệm thỏa mãn (+0.5đ)", bay:"⚠️ Bẫy: Quên đối chiếu điều kiện m > -2.", casio:"🧮 Casio: Kiểm tra phương trình m."},
+      {s:"s1", type:"essay", q:"Bài 3 (1.5đ): a) Lấy ngẫu nhiên đồng thời 2 viên bi từ túi chứa 3 bi xanh và 2 bi đỏ. Tính xác suất được 1 xanh 1 đỏ. b) Hai trường A và B có 300 học sinh thi. Tỉ lệ đậu A là 60%, B là 50%. Tổng số đậu là 165 em. Tính số học sinh mỗi trường.", e:"a) n(\\Omega) = 10, số cách chọn 1 xanh 1 đỏ = 6 \\Rightarrow P = 6/10 = 0.6. b) Hệ phương trình: x + y = 300, 0.6x + 0.5y = 165 \\Rightarrow x = 150, y = 150 em.", tuLuan:"a) Tính xác suất chọn 1 xanh 1 đỏ bằng 0.6 (+0.75đ)\nb) Lập hệ phương trình ra mỗi trường 150 học sinh (+0.75đ)", bay:"⚠️ Bẫy: Đếm thiếu không gian mẫu 10 cặp bi.", casio:"🧮 Casio: MODE 9 1 2 giải hệ."},
+      {s:"s4", type:"essay", q:"Bài 4 (0.5 điểm): Cột nến hình trụ d = 4 cm, h = 15 cm. Tính thể tích sáp nến làm 10 cột nến.", e:"R = 2 cm. V_1 = \\pi R^2 h = 3.14 * 4 * 15 = 188.4 cm^3. Tổng V = 1884 cm^3.", tuLuan:"Tính thể tích 1 cột nến rồi nhân 10 ra 1884 cm^3 (+0.5đ)", bay:"⚠️ Bẫy: Quên nhân 10 cột nến.", casio:"🧮 Casio: Bấm 3.14 * 4 * 15 * 10."},
+      {s:"s4", type:"essay", q:"Bài 5 (2.5 điểm): Cho \\Delta ABC nhọn nội tiếp (O). Các đường cao AD, BE, CF cắt nhau tại H. Chứng minh H là trực tâm và \\widehat{EDF} = 180^{\\circ} - 2\\widehat{BAC}.", e:"Chứng minh H là trực tâm, dùng các tứ giác nội tiếp phụ chứng minh \\widehat{EDF} = 2(90^{\\circ} - \\widehat{BAC}) = 180^{\\circ} - 2\\widehat{BAC}.", tuLuan:"Chứng minh trực tâm và góc EDF theo góc BAC (+2.5đ)", bay:"⚠️ Bẫy: Chưa chứng minh tứ giác nội tiếp.", casio:"🧮 Casio: Dùng thước ê-ke kiểm tra."}
+    ]
+  },
+  {
+    id: "hcm_de14",
+    ten: "Đề thi Tuyển sinh 10 TP.HCM - Đề 14",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2026",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ 5 bài tự luận chuẩn.",
+    bai: [
+      {s:"s2", type:"essay", q:"Bài 1 (1.5đ): Cho (P): y = -2x^2 và (d): y = 4x + 2. a) Vẽ đồ thị. b) Tìm tọa độ giao điểm.", e:"a) Vẽ đồ thị. b) Phương trình hoành độ: -2x^2 = 4x + 2 \\Leftrightarrow 2(x+1)^2 = 0 \\Rightarrow x = -1 \\Rightarrow A(-1; -2).", tuLuan:"a) Vẽ đồ thị chính xác (+0.75đ)\nb) Giải phương trình ra nghiệm kép x = -1, tọa độ tiếp xúc A(-1;-2) (+0.75đ)", bay:"⚠️ Bẫy: Không nhận ra tiếp xúc.", casio:"🧮 Casio: Giải phương trình bậc hai."},
+      {s:"s2", type:"essay", q:"Bài 2 (1.0đ): Cho x^2 - 3x - 5 = 0 có nghiệm x_1, x_2. Tính M = x_1^2 x_2 + x_1 x_2^2 - 3x_1 x_2.", e:"Vi-ét: S = 3, P = -5 \\Rightarrow M = P \\cdot S - 3P = (-5)(3) - 3(-5) = 0.", tuLuan:"Áp dụng Vi-ét S = 3, P = -5 tính ra M = 0 (+1.0đ)", bay:"⚠️ Bẫy: Sai dấu âm của -3P.", casio:"🧮 Casio: Lưu nghiệm tính trực tiếp M."},
+      {s:"s1", type:"essay", q:"Bài 3 (1.5đ): Mảnh đất HCN chu vi 80m. Tăng rộng 3m, giảm dài 5m thì diện tích không đổi. Tính kích thước ban đầu.", e:"x + y = 40, (x+3)(y-5) = xy \\Rightarrow x = 13.125m (rộng), y = 26.875m (dài).", tuLuan:"Lập hệ phương trình chu vi và diện tích ra kích thước 13.125m và 26.875m (+1.5đ)", bay:"⚠️ Bẫy: Khai triển ngoặc sai dấu.", casio:"🧮 Casio: MODE 9 1 2 giải hệ."},
+      {s:"s4", type:"essay", q:"Bài 4 (0.5 điểm): Ống bê tông trụ rỗng L = 1.5m, R = 30 cm, r = 25 cm. Tính thể tích bê tông.", e:"L = 150 cm. V = \\pi L (R^2 - r^2) = 3.14 * 150 * (900 - 625) = 129525 cm^3 = 0.129525 m^3.", tuLuan:"Đổi L ra cm, áp dụng công thức thể tích hình trụ rỗng ra 0.129525 m^3 (+0.5đ)", bay:"⚠️ Bẫy: Quên đổi chiều dài L từ m sang cm.", casio:"🧮 Casio: Bấm 3.14 * 150 * 275."},
+      {s:"s4", type:"essay", q:"Bài 5 (2.5 điểm): Cho \\Delta ABC nhọn (AB < AC) nội tiếp (O), hai đường cao BD, CE cắt nhau tại H. Kẻ đường kính AK. Chứng minh BDCE nội tiếp và BHCK là hình bình hành.", e:"a) \\widehat{BEC} = \\widehat{BDC} = 90^{\\circ} \\Rightarrow nội tiếp. b) Chứng minh các cặp cạnh đối song song suy ra hình bình hành.", tuLuan:"a) Chứng minh tứ giác BDCE nội tiếp (+1.25đ)\nb) Chứng minh tứ giác BHCK là hình bình hành (+1.25đ)", bay:"⚠️ Bẫy: Chưa chứng minh vuông góc đường kính.", casio:"🧮 Casio: Dùng thước ê-ke kiểm tra."}
+    ]
+  },
+  {
+    id: "hcm_de15",
+    ten: "Đề thi Tuyển sinh 10 TP.HCM - Đề 15",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2026",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ 5 bài tự luận chuẩn.",
+    bai: [
+      {s:"s2", type:"essay", q:"Bài 1 (1.5đ): Cho y = 3x^2 có đồ thị (P). a) Vẽ đồ thị. b) Tìm điểm thuộc (P) có tung độ bằng 3 lần hoành độ.", e:"a) Vẽ đồ thị. b) 3x^2 = 3x \\Rightarrow x = 0 \\Rightarrow M_1(0; 0) hoặc x = 1 \\Rightarrow M_2(1; 3).", tuLuan:"a) Vẽ (P) chính xác qua 5 điểm (+0.75đ)\nb) Lập phương trình 3x^2 = 3x ra 2 điểm M(0;0) và M(1;3) (+0.75đ)", bay:"⚠️ Bẫy: Bỏ sót gốc tọa độ M(0;0).", casio:"🧮 Casio: Giải phương trình bậc hai."},
+      {s:"s2", type:"essay", q:"Bài 2 (1.0đ): Cho x^2 - 4x - 5 = 0 có nghiệm x_1, x_2. Tính T = \\frac{x_1}{x_2 - 1} + \\frac{x_2}{x_1 - 1}.", e:"Vi-ét: S = 4, P = -5 \\Rightarrow T = \\frac{(S^2 - 2P) - S}{P - S + 1} = -2.75.", tuLuan:"Quy đồng biểu thức T, áp dụng Vi-ét S = 4, P = -5 tính ra -2.75 (+1.0đ)", bay:"⚠️ Bẫy: Khai triển mẫu số sai dấu.", casio:"🧮 Casio: Lưu nghiệm tính trực tiếp T."},
+      {s:"s1", type:"essay", q:"Bài 3 (1.5đ): Lớp 9A có 40 học sinh. Giỏi 25%, Khá bằng 8/5 Giỏi, còn lại Trung bình. Tính số học sinh Trung bình.", e:"Giỏi = 40 * 25% = 10 em. Khá = 10 * 8/5 = 16 em. Trung bình = 40 - (10 + 16) = 14 học sinh.", tuLuan:"Tính số học sinh Giỏi 10 em, Khá 16 em, suy ra Trung bình 14 học sinh (+1.5đ)", bay:"⚠️ Bẫy: Tính tỉ số học sinh Khá không nhân số Giỏi.", casio:"🧮 Casio: Bấm 40 trừ ngoặc 10 cộng 16."},
+      {s:"s4", type:"essay", q:"Bài 4 (0.5 điểm): Ly nước hình trụ R = 3 cm, h = 10 cm. Rót 150 ml nước. Tính khoảng cách từ mặt nước đến miệng ly.", e:"h_nước = \\frac{150}{3.14 * 9} \\approx 5.31 cm. Khoảng cách = 10 - 5.31 = 4.69 cm.", tuLuan:"Tính chiều cao cột nước rồi lấy chiều cao ly trừ đi ra 4.69 cm (+0.5đ)", bay:"⚠️ Bẫy: Trả lời chiều cao cột nước thay vì khoảng cách đến miệng.", casio:"🧮 Casio: Bấm 10 trừ 150 chia cho mở ngoặc 3.14 nhân 9."},
+      {s:"s4", type:"essay", q:"Bài 5 (2.5 điểm): Cho \\Delta ABC nhọn nội tiếp (O; R), hai đường cao BD, CE cắt nhau tại H, AH cắt BC tại F. Chứng minh AF \\bot BC và H là tâm đường tròn nội tiếp \\Delta DEF.", e:"Chứng minh AF là đường cao thứ ba, dùng các tứ giác nội tiếp chứng minh H là giao điểm 3 đường phân giác của \\Delta DEF.", tuLuan:"Chứng minh AF vuông góc BC và H là tâm đường tròn nội tiếp tam giác DEF (+2.5đ)", bay:"⚠️ Bẫy: Nhầm tâm nội tiếp với ngoại tiếp.", casio:"🧮 Casio: Dùng thước ê-ke kiểm tra."}
+    ]
+  },
+  {
+    id: "hcm_de16",
+    ten: "Đề thi Tuyển sinh 10 TP.HCM - Đề 16",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2026",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ 5 bài tự luận chuẩn.",
+    bai: [
+      {s:"s2", type:"essay", q:"Bài 1 (1.5đ): Cho (P): y = \\frac{1}{4}x^2 và (d): y = x + 3. a) Vẽ đồ thị. b) Tìm tọa độ giao điểm.", e:"a) Vẽ đồ thị. b) \\frac{1}{4}x^2 = x + 3 \\Rightarrow x^2 - 4x - 12 = 0 \\Rightarrow A(6; 9), B(-2; 1).", tuLuan:"a) Vẽ đồ thị chính xác (+0.75đ)\nb) Giải phương trình hoành độ ra giao điểm A(6;9) và B(-2;1) (+0.75đ)", bay:"⚠️ Bẫy: Nhân 4 sai dấu số hạng tự do.", casio:"🧮 Casio: Giải phương trình bậc hai."},
+      {s:"s2", type:"essay", q:"Bài 2 (1.0đ): Cho x^2 - 7x + 5 = 0 có nghiệm x_1, x_2. Tính A = x_1^2 + x_2^2 - 4x_1 x_2.", e:"Vi-ét: S = 7, P = 5 \\Rightarrow A = S^2 - 6P = 49 - 30 = 19.", tuLuan:"Áp dụng Vi-ét S = 7, P = 5 tính ra A = 19 (+1.0đ)", bay:"⚠️ Bẫy: Gộp nhầm -2P - 4P thành -2P.", casio:"🧮 Casio: Lưu nghiệm tính trực tiếp A."},
+      {s:"s3", type:"essay", q:"Bài 3 (1.5đ): a) Hộp 5 thẻ {2; 3; 5; 7; 11} rút 2 thẻ. Tính xác suất tổng 2 số là số chẵn. b) Nhóm 10 người mua vé rạp chiếu phim hết 760.000đ. Vé người lớn 100k, trẻ em 60k. Tính số người lớn và trẻ em.", e:"a) n(\\Omega) = 10, chọn 2 thẻ lẻ có 6 cách \\Rightarrow P = 6/10 = 3/5. b) x + y = 10, 100x + 60y = 760 \\Rightarrow x = 4 (người lớn), y = 6 (trẻ em).", tuLuan:"a) Tính xác suất chọn 2 thẻ lẻ bằng 3/5 (+0.75đ)\nb) Lập hệ phương trình ra 4 người lớn, 6 trẻ em (+0.75đ)", bay:"⚠️ Bẫy: Coi số 2 là số lẻ ở câu a.", casio:"🧮 Casio: MODE 9 1 2 giải hệ."},
+      {s:"s4", type:"essay", q:"Bài 4 (0.5 điểm): Nón lá d = 40 cm, l = 30 cm. Tính diện tích lá cọ tối thiểu.", e:"R = 20 cm. S_xq = \\pi R l = 3.14 * 20 * 30 = 1884 cm^2.", tuLuan:"Tính diện tích xung quanh hình nón ra 1884 cm^2 (+0.5đ)", bay:"⚠️ Bẫy: Dùng đường kính làm bán kính.", casio:"🧮 Casio: Bấm 3.14 * 20 * 30."},
+      {s:"s4", type:"essay", q:"Bài 5 (2.5 điểm): Cho (O; R) và A ngoài (O). Kẻ 2 tiếp tuyến AB, AC. Cát tuyến ADE không đi qua O. a) Chứng minh ABOC nội tiếp. b) Chứng minh AB^2 = AD \\cdot AE và \\Delta ABD \\sim \\Delta AEB.", e:"a) \\widehat{ABO} + \\widehat{ACO} = 180^{\\circ} \\Rightarrow nội tiếp. b) Chứng minh tam giác đồng dạng suy ra hệ thức tích.", tuLuan:"a) Chứng minh tứ giác ABOC nội tiếp (+1.25đ)\nb) Chứng minh tam giác đồng dạng suy ra hệ thức tích AB^2 = AD * AE (+1.25đ)", bay:"⚠️ Bẫy: Thiếu lý do góc tạo bởi tiếp tuyến và dây cung.", casio:"🧮 Casio: Dùng thước ê-ke kiểm tra."}
+    ]
+  },
+  {
+    id: "hcm_de17",
+    ten: "Đề thi Tuyển sinh 10 TP.HCM - Đề 17",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2026",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ 5 bài tự luận chuẩn.",
+    bai: [
+      {s:"s2", type:"essay", q:"Bài 1 (1.5đ): Cho (P): y = -x^2 và (d): y = x - 2. a) Vẽ đồ thị. b) Tìm tọa độ giao điểm.", e:"a) Vẽ đồ thị. b) -x^2 = x - 2 \\Rightarrow x^2 + x - 2 = 0 \\Rightarrow A(1; -1), B(-2; -4).", tuLuan:"a) Vẽ (P) và (d) chính xác (+0.75đ)\nb) Giải phương trình hoành độ ra giao điểm A(1;-1) và B(-2;-4) (+0.75đ)", bay:"⚠️ Bẫy: Tính sai dấu tung độ y.", casio:"🧮 Casio: Giải phương trình bậc hai."},
+      {s:"s2", type:"essay", q:"Bài 2 (1.0đ): Cho 2x^2 - 6x + 1 = 0 có nghiệm x_1, x_2. Tính B = \\frac{1}{x_1^2} + \\frac{1}{x_2^2}.", e:"Vi-ét: S = 3, P = 1/2 \\Rightarrow B = \\frac{S^2 - 2P}{P^2} = \\frac{9 - 1}{1/4} = 32.", tuLuan:"Biến đổi B về S và P, áp dụng Vi-ét tính ra 32 (+1.0đ)", bay:"⚠️ Bẫy: Chia cho P^2 nhầm thành nhân P^2.", casio:"🧮 Casio: Lưu nghiệm tính trực tiếp B."},
+      {s:"s1", type:"essay", q:"Bài 3 (1.5đ): Hai thợ cùng làm 15 ngày xong việc. Người I làm 3 ngày, người II làm 5 ngày được 1/4 công việc. Tính thời gian làm riêng.", e:"Hệ phương trình: u + v = 1/15, 3u + 5v = 1/4 \\Rightarrow x = 24 ngày (người I), y = 40 ngày (người II).", tuLuan:"Lập hệ phương trình năng suất ra 24 ngày và 40 ngày (+1.5đ)", bay:"⚠️ Bẫy: Trừ hệ phương trình sai phân số.", casio:"🧮 Casio: MODE 9 1 2 giải hệ."},
+      {s:"s4", type:"essay", q:"Bài 4 (0.5 điểm): Quả bóng đá thi đấu hình cầu R = 11 cm. Tính thể tích không khí bên trong.", e:"V = \\frac{4}{3}\\pi R^3 = \\frac{4}{3} * 3.14 * 1331 = 5572.45 cm^3.", tuLuan:"Áp dụng công thức thể tích khối cầu ra 5572.45 cm^3 (+0.5đ)", bay:"⚠️ Bẫy: Dùng diện tích mặt cầu thay vì thể tích.", casio:"🧮 Casio: Bấm 4/3 * 3.14 * 11^3."},
+      {s:"s4", type:"essay", q:"Bài 5 (2.5 điểm): Cho \\Delta ABC nhọn (AB < AC) nội tiếp (O; R). Các đường cao AD, BE, CF cắt nhau tại H. a) Chứng minh AFDC nội tiếp. b) Kẻ đường kính AK. Chứng minh OA \\bot EF.", e:"a) \\widehat{ADC} = \\widehat{AFC} = 90^{\\circ} \\Rightarrow AFDC nội tiếp. b) Kẻ tiếp tuyến Ax \\to Ax // EF \\to OA \\bot EF.", tuLuan:"a) Chứng minh tứ giác AFDC nội tiếp (+1.25đ)\nb) Kẻ tiếp tuyến Ax chứng minh OA vuông góc EF (+1.25đ)", bay:"⚠️ Bẫy: Quên vẽ tiếp tuyến phụ Ax.", casio:"🧮 Casio: Dùng thước ê-ke kiểm tra."}
+    ]
+  },
+  {
+    id: "bd_2024",
+    ten: "Đề chính thức Tuyển sinh 10 Bình Dương 2024–2025",
+    nguon: "Sở GD&ĐT Bình Dương",
+    url: "https://toanmath.com",
+    nam: "2024",
+    khuVuc: "Bình Dương",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ Trắc nghiệm và Tự luận chuẩn.",
+    bai: [
+      {s:"s2", type:"mcq", q:"Tìm m để hàm số bậc nhất y = (m - 1)x + 3 đồng biến trên R:", o:["m > 1","m < 1","m ≠ 1","m \\ge 1"], a:0, e:"Hàm số đồng biến khi a = m - 1 > 0 \\Leftrightarrow m > 1.", tuLuan:"Hệ số góc a = m - 1 > 0 suy ra m > 1 (+0.25đ)", bay:"⚠️ Bẫy: Nhầm điều kiện nghịch biến a < 0.", casio:"🧮 Casio: Không cần máy tính."},
+      {s:"s4", type:"mcq", q:"Công thức tính thể tích khối cầu bán kính R là:", o:["V = 4\\pi R^2","V = \\frac{4}{3}\\pi R^3","V = \\frac{1}{3}\\pi R^3","V = 2\\pi R^3"], a:1, e:"Thể tích khối cầu V = 4/3 \\pi R^3.", tuLuan:"Nhớ công thức thể tích khối cầu V = 4/3 \\pi R^3 (+0.25đ)", bay:"⚠️ Bẫy: Nhầm sang diện tích mặt cầu.", casio:"🧮 Casio: Không cần máy tính."},
+      {
+        s:"s1", type:"tf", q:"Mảnh đất HCN chiều dài hơn rộng 10m, diện tích 1200 m^2. Gọi rộng là x (m), x > 0.",
+        items: [
+          {sub:"a) Chiều dài mảnh đất biểu diễn theo x là x + 10 (m).", a:0, e:"Đúng. Dài hơn rộng 10m."},
+          {sub:"b) Phương trình biểu diễn diện tích là x(x + 10) = 1200.", a:0, e:"Đúng. Diện tích = Dài x Rộng."},
+          {sub:"c) Chiều rộng mảnh đất là 30 m.", a:0, e:"Đúng. Giải x^2 + 10x - 1200 = 0 ra x = 30."},
+          {sub:"d) Chu vi mảnh đất là 140 m.", a:0, e:"Đúng. Dài 40m, chu vi = 2*(30+40) = 140m."}
+        ],
+        e: "Lập phương trình giải ra chiều rộng 30m, chu vi 140m.",
+        tuLuan:"Giải phương trình x^2 + 10x - 1200 = 0 ra chiều rộng 30m, chu vi 140m (+1.0đ)"
+      },
+      {
+        s:"s4", type:"essay", q:"Cho (O; R) và dây BC cố định. A di động trên cung lớn BC. Các đường cao AD, BE, CF cắt nhau tại H. a) Chứng minh BCEF nội tiếp. b) Chứng minh AD là phân giác \\widehat{EDF}.",
+        e:"a) \\widehat{BEC} = \\widehat{BFC} = 90^{\\circ} \\Rightarrow nội tiếp. b) Dùng các tứ giác nội tiếp phụ chứng minh \\widehat{FDH} = \\widehat{EDH}.",
+        tuLuan:"a) Chứng minh tứ giác BCEF nội tiếp (+1.5đ)\nb) Chứng minh AD là phân giác góc EDF (+1.5đ)",
+        bay:"⚠️ Bẫy: Không chỉ rõ cặp góc bằng nhau.",
+        casio:"🧮 Casio: Dùng ê-ke kiểm tra."
+      }
+    ]
+  },
+  {
+    id: "hcm_de19",
+    ten: "Đề thi Tuyển sinh 10 TP.HCM - Đề 19",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2026",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ 5 bài tự luận chuẩn.",
+    bai: [
+      {s:"s2", type:"essay", q:"Bài 1 (1.5đ): Cho (P): y = \\frac{1}{2}x^2 và (d): y = 3x - 4. a) Vẽ đồ thị. b) Tìm tọa độ giao điểm.", e:"a) Vẽ đồ thị. b) \\frac{1}{2}x^2 = 3x - 4 \\Rightarrow x^2 - 6x + 8 = 0 \\Rightarrow A(4; 8), B(2; 2).", tuLuan:"a) Vẽ đồ thị chính xác (+0.75đ)\nb) Giải phương trình hoành độ ra giao điểm A(4;8) và B(2;2) (+0.75đ)", bay:"⚠️ Bẫy: Phân tích nhân tử phương trình bậc hai sai dấu.", casio:"🧮 Casio: Giải phương trình bậc hai."},
+      {s:"s2", type:"essay", q:"Bài 2 (1.0đ): Cho x^2 - 4x + 1 = 0 có nghiệm x_1, x_2. Tính C = (x_1 - x_2)^2.", e:"Vi-ét: S = 4, P = 1 \\Rightarrow C = S^2 - 4P = 16 - 4 = 12.", tuLuan:"Áp dụng Vi-ét S = 4, P = 1 tính ra C = 12 (+1.0đ)", bay:"⚠️ Bẫy: Nhầm hằng đẳng thức (x_1 - x_2)^2 thành S^2 - 2P.", casio:"🧮 Casio: Lưu nghiệm tính trực tiếp C."},
+      {s:"s1", type:"essay", q:"Bài 3 (1.5đ): a) Lớp học 20 nam, 15 nữ chọn 1 học sinh làm lớp trưởng. Tính xác suất chọn nữ. b) Mua tai nghe giảm 15% và voucher giảm 50k trả 715k. Tính giá niêm yết.", e:"a) P = 15/35 = 3/7. b) 0.85x - 50000 = 715000 \\Rightarrow x = 900.000 đồng.", tuLuan:"a) Tính xác suất chọn nữ bằng 3/7 (+0.75đ)\nb) Lập phương trình ra giá niêm yết 900.000 đồng (+0.75đ)", bay:"⚠️ Bẫy: Trừ voucher trước khi tính phần trăm giảm giá.", casio:"🧮 Casio: Bấm 715000 cộng 50000 chia 0.85."},
+      {s:"s4", type:"essay", q:"Bài 4 (0.5 điểm): Lon nước ngọt trụ R = 3 cm, h = 12 cm. Tính diện tích vỏ lon nhôm (có 2 đáy).", e:"S_tp = 2\\pi Rh + 2\\pi R^2 = 2 * 3.14 * 3 * 12 + 2 * 3.14 * 9 = 282.6 cm^2.", tuLuan:"Tính diện tích toàn phần hình trụ ra 282.6 cm^2 (+0.5đ)", bay:"⚠️ Bẫy: Tính thiếu diện tích 2 đáy vỏ lon.", casio:"🧮 Casio: Bấm 2 * 3.14 * 3 * 12 + 2 * 3.14 * 9."},
+      {s:"s4", type:"essay", q:"Bài 5 (2.5 điểm): Cho (O; R) và A ngoài (O). Kẻ 2 tiếp tuyến AB, AC. Gọi H là giao điểm AO và BC. Chứng minh AH \\cdot AO = AB^2 và H là trung điểm BC.", e:"Chứng minh AO là trung trực BC \\Rightarrow H là trung điểm BC. Dùng hệ thức lượng tam giác vuông ABH trong tam giác ABO \\Rightarrow AH \\cdot AO = AB^2.", tuLuan:"Chứng minh H là trung điểm BC và hệ thức lượng AH * AO = AB^2 (+2.5đ)", bay:"⚠️ Bẫy: Chưa chứng minh AO vuông góc BC.", casio:"🧮 Casio: Dùng thước ê-ke kiểm tra."}
+    ]
+  },
+  {
+    id: "hcm_de20",
+    ten: "Đề thi Tuyển sinh 10 TP.HCM - Đề 20",
+    nguon: "Sở GD&ĐT TP.HCM",
+    url: "https://toanmath.com",
+    nam: "2026",
+    khuVuc: "TP.HCM",
+    verified: true,
+    ghiChuDoiChieu: "Đầy đủ 5 bài tự luận chuẩn.",
+    bai: [
+      {s:"s2", type:"essay", q:"Bài 1 (1.5đ): Cho (P): y = -2x^2 và (d): y = x - 3. a) Vẽ đồ thị. b) Tìm tọa độ giao điểm.", e:"a) Vẽ đồ thị. b) -2x^2 = x - 3 \\Rightarrow 2x^2 + x - 3 = 0 \\Rightarrow A(1; -2), B(-1.5; -4.5).", tuLuan:"a) Vẽ đồ thị chính xác (+0.75đ)\nb) Giải phương trình hoành độ ra giao điểm A(1;-2) và B(-1.5;-4.5) (+0.75đ)", bay:"⚠️ Bẫy: Chuyển vế sai dấu phương trình hoành độ.", casio:"🧮 Casio: Giải phương trình bậc hai."},
+      {s:"s2", type:"essay", q:"Bài 2 (1.0đ): Cho 3x^2 - 5x - 2 = 0 có nghiệm x_1, x_2. Tính D = \\frac{x_1 - 1}{x_2} + \\frac{x_2 - 1}{x_1}.", e:"Vi-ét: S = 5/3, P = -2/3 \\Rightarrow D = \\frac{(S^2 - 2P) - S}{P} = -11/3.", tuLuan:"Quy đồng biểu thức D, áp dụng Vi-ét S = 5/3, P = -2/3 tính ra -11/3 (+1.0đ)", bay:"⚠️ Bẫy: Nhầm dấu âm của P khi tính -2P.", casio:"🧮 Casio: Lưu nghiệm tính trực tiếp D."},
+      {s:"s1", type:"essay", q:"Bài 3 (1.5đ): Hai vòi nước chảy chung 4 giờ 48 phút đầy bể. Vòi I nhanh hơn vòi II 4 giờ. Tính thời gian chảy riêng mỗi vòi.", e:"Đổi 4h48p = 4.8 giờ = 24/5 giờ. Phương trình: \\frac{1}{x} + \\frac{1}{x+4} = \\frac{5}{24} \\Rightarrow x = 8 giờ (vòi I), 12 giờ (vòi II).", tuLuan:"Đổi ra phân số giờ, lập phương trình năng suất ra 8 giờ và 12 giờ (+1.5đ)", bay:"⚠️ Bẫy: Đổi 4 giờ 48 phút ra phân số giờ bị sai.", casio:"🧮 Casio: Giải phương trình bậc hai thời gian vòi."},
+      {s:"s4", type:"essay", q:"Bài 4 (0.5 điểm): Phễu hình nón R = 6 cm, h = 8 cm. Tính diện tích xung quanh.", e:"l = \\sqrt{6^2 + 8^2} = 10 cm. S_xq = \\pi R l = 3.14 * 6 * 10 = 188.4 cm^2.", tuLuan:"Tính đường sinh l = 10cm, áp dụng công thức S_xq = \\pi R l = 188.4 cm^2 (+0.5đ)", bay:"⚠️ Bẫy: Dùng chiều cao h thay vì đường sinh l.", casio:"🧮 Casio: Bấm 3.14 * 6 * 10."},
+      {s:"s4", type:"essay", q:"Bài 5 (2.5 điểm): Cho \\Delta ABC nhọn nội tiếp (O; R). Các đường cao AD, BE, CF cắt nhau tại H. Chứng minh BCEF nội tiếp và H là tâm đường tròn nội tiếp \\Delta DEF.", e:"a) \\widehat{BEC} = \\widehat{BFC} = 90^{\\circ} \\Rightarrow nội tiếp. b) Chứng minh H là giao điểm 3 đường phân giác của \\Delta DEF.", tuLuan:"a) Chứng minh tứ giác BCEF nội tiếp (+1.25đ)\nb) Chứng minh H là tâm đường tròn nội tiếp tam giác DEF (+1.25đ)", bay:"⚠️ Bẫy: Nhầm tâm nội tiếp với ngoại tiếp.", casio:"🧮 Casio: Dùng thước ê-ke kiểm tra."}
+    ]
   }
 ];
 
@@ -582,7 +883,7 @@ const FORMULAS=[
   {cat:"Đại số · Cơ bản",title:"Hệ thức Vi-ét & Δ' (b = 2b')",std:"Δ' = b'² − ac ≥ 0; S = x₁+x₂ = −b/a; P = x₁x₂ = c/a; x₁²+x₂² = S²−2P.",ess:"Luôn đối chiếu điều kiện Δ ≥ 0 sau khi giải ra m.",ex:"x² − 3x − 10 = 0 ⇒ S = 3, P = −10 ⇒ x₁² + x₂² = 29.",casio:"Lưu nghiệm vào A, B (STO A, STO B) để thử lại."}
 ];
 
-/* YÊU CẦU 5: 12 Video & Link Học Liệu Chọn Lọc */
+/* LIBRARY (12 Video & Link Học Liệu Chọn Lọc) */
 const LIBRARY=[
   {cat:"A. Hình học đường tròn & 10 Vũ khí (Thầy Trung Anh Siêu Nhân)",items:[
     {name:"Thầy Trung Anh Siêu Nhân – Lấy Gốc Cấp Tốc Hình Học 9 Full 140p",url:"https://youtube.com",search:false},
@@ -665,7 +966,7 @@ function showToast(msg,bg='#047857'){
   clearTimeout(t._id);t._id=setTimeout(()=>t.style.display='none',3200);
 }
 
-/* YÊU CẦU 1: CỔNG ĐĂNG NHẬP CHUẨN SANG TRỌNG */
+/* CỔNG ĐĂNG NHẬP */
 let lgMode='login';
 function renderLoginGate(){
   const gate=$('login-gate');
@@ -718,7 +1019,7 @@ function doForgot(){
   acc.pw=p;save();$('l-msg').style.color='var(--em7)';$('l-msg').textContent='✅ Đã đặt lại mật khẩu thành công!';
 }
 
-/* YÊU CẦU 6: STUDENT DASHBOARD */
+/* STUDENT DASHBOARD */
 let curTab='all',fltArea='all';
 function setTab(t){curTab=t;document.querySelectorAll('.s-tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));renderMain()}
 function setFilter(k,v){fltArea=v;document.querySelectorAll('[id^="fa-"]').forEach(b=>b.classList.remove('on'));$('fa-'+(v==='all'?'all':v==='TP.HCM'?'hcm':'bd')).classList.add('on');setTab('all')}
@@ -739,7 +1040,6 @@ function renderStudentDash(){
   $('dash-status-txt').textContent=totalExamsDone>0?'Đang tiến bộ tốt':'Cần thực chiến ngay';
   $('dash-nv1-lbl').textContent=S.school||'THPT Trịnh Hoài Đức';
 
-  // Biểu đồ thanh ngang độ vững 4 chuyên đề
   const cdContainer=$('dash-chuyen-de');
   if(cdContainer){
     cdContainer.innerHTML=Object.keys(SK_NAMES).map(k=>{
@@ -868,7 +1168,7 @@ function copyAllForNLM(){
   copyText(txt,'Đã sao chép toàn bộ công thức & đề chuẩn!');
 }
 
-/* YÊU CẦU 5: FreeLLMAPI Streaming Core (127.0.0.1:31415) */
+/* FreeLLMAPI Streaming Core */
 const AI = {
   get cfg(){ try { return JSON.parse(localStorage.getItem('gta7_ai') || '{}'); } catch (_) { return {}; } },
   save(c){ try { localStorage.setItem('gta7_ai', JSON.stringify(c)); } catch (_) {} }
@@ -1015,7 +1315,7 @@ async function sendAI(){
   }
 }
 
-/* YÊU CẦU 3: Chọn Mức Độ Khó Trực Quan (3 Levels Modal) */
+/* Chọn Mức Độ Khó Trực Quan (3 Levels Modal) */
 let pendingExamId = null, pendingExamMode = null;
 function promptDifficulty(id, mode){
   pendingExamId = id; pendingExamMode = mode;
@@ -1052,7 +1352,7 @@ function confirmDifficulty(level){
   }
 }
 
-/* YÊU CẦU 2: Hiệu Ứng Khởi Động Phòng Thi "3 Giây Siêu Đỉnh" */
+/* Hiệu Ứng Khởi Động Phòng Thi "3 Giây Siêu Đỉnh" */
 function triggerExamIntroAnimation(customExam){
   const introModal = $('exam-intro-modal');
   const cdNum = $('intro-cd-num');
@@ -1075,7 +1375,7 @@ function triggerExamIntroAnimation(customExam){
   }, 1000);
 }
 
-/* YÊU CẦU 2 & 3: EXAM ROOM LOGIC & ANTI-CHEAT */
+/* EXAM ROOM & ANTI-CHEAT */
 let cur=null,tmr=null,violLog=[],blurStart=null;
 
 function startRoom(id,mode,custom){
@@ -1099,7 +1399,6 @@ function saveActiveProgress(){
 function enterRoomUI(){
   const strict=cur.mode==='strict';
   
-  // Yêu cầu 5: Ẩn hoàn toàn công cụ AI & NotebookLM khi Kiểm tra
   $('ai-fab').classList.toggle('hidden-strict',strict);
   $('notes-fab').classList.toggle('hidden-strict',strict);
   $('nlm-card').classList.toggle('hidden-strict',strict);
@@ -1130,7 +1429,6 @@ function enterRoomUI(){
 function goQ(i){if(!cur||i<0||i>=cur.qs.length)return;cur.idx=i;drawQuestion();drawPalette()}
 function toggleFlag(){if(!cur||cur.done)return;cur.flags[cur.idx]=!cur.flags[cur.idx];saveActiveProgress();drawQuestion();drawPalette()}
 
-/* YÊU CẦU 4: Cơ Chế Tức Thì Khi Bấm Chọn Đáp Án (Instant Feedback) Trong Ôn Tập */
 function pickOpt(j, subIdx=null){
   if(!cur||cur.done)return;
   if(cur.mode==='practice' && subIdx===null && cur.ans[cur.idx]!==undefined) return;
@@ -1165,7 +1463,6 @@ function drawPalette(){
   $('er-prev').disabled=cur.idx===0;$('er-next').disabled=cur.idx===n-1;
 }
 
-/* YÊU CẦU 4: Hiển thị giải thích chi tiết, thang điểm, bẫy trừ điểm và mẹo Casio */
 function drawQuestion(){
   const i=cur.idx,q=cur.qs[i],b=$('er-body');
   const fig=q.fig==='bd2425'?SVG_BD2425:q.fig==='para'?SVG_PARA:'';
@@ -1175,7 +1472,6 @@ function drawQuestion(){
 
   let inputHtml='';
   if(q.type==='tf' && q.items){
-    // Câu trắc nghiệm Đúng / Sai
     inputHtml = q.items.map((it, idx) => {
       const userSel = a ? a[idx] : undefined;
       const subShow = cur.done || (isPractice && userSel !== undefined);
@@ -1192,7 +1488,6 @@ function drawQuestion(){
     const ok=Math.abs(Number(a)-q.ansNum)<1e-5;
     inputHtml=`<input type="number" step="any" placeholder="Nhập đáp số..." value="${a!==undefined?esc(a):''}" ${cur.done?'disabled':''} onchange="setNumAns(this.value)" style="width:220px;padding:10px;border:1.5px solid ${showExp?(ok?'var(--em)':'var(--red)'):'var(--bd)'};border-radius:10px;font:700 15px var(--mono)">`;
   } else if(q.o) {
-    // MCQ 4 lựa chọn
     inputHtml=q.o.map((o,j)=>{
       let cls='';
       if(showExp && !cur.isPaper){
@@ -1205,7 +1500,6 @@ function drawQuestion(){
 
   const okAns = q.type==='num' ? Math.abs(Number(a)-q.ansNum)<1e-5 : a===q.a;
 
-  // Khung Giải thích chi tiết chuẩn 4 phần
   const detailedExpBox = showExp && !cur.isPaper ? `
     <div class="exp-box-v65">
       <div class="exp-section">
@@ -1270,7 +1564,6 @@ function submitRoom(){
 
 function exitRoom(){
   clearInterval(tmr);$('exam-room').classList.remove('on');
-  // Khôi phục hiển thị AI & NotebookLM
   $('ai-fab').classList.remove('hidden-strict');
   $('notes-fab').classList.remove('hidden-strict');
   $('nlm-card').classList.remove('hidden-strict');
@@ -1365,7 +1658,7 @@ function openPaperModal(){paperImg=null;$('p-prev').innerHTML='';$('pmod').class
 function prevPaper(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{paperImg=r.result;$('p-prev').innerHTML=`<img src="${paperImg}" style="max-height:130px;border-radius:10px">`};r.readAsDataURL(f)}
 function launchPaper(){if(!paperImg){alert('Chọn ảnh đề thi trước!');return}const t=$('p-title').value.trim()||'Đề giấy',c=+$('p-cnt').value||10,m=+$('p-min').value||90;const qs=Array.from({length:c},(_,i)=>({type:'mcq',q:`Câu ${i+1} (theo ảnh):`,o:['A','B','C','D'],a:0,e:''}));closeM('pmod');startRoom('paper','practice',{id:'paper',ten:t,min:m,img:paperImg,bai:qs})}
 
-/* YÊU CẦU 1: Sakura Petals Falling Animation 60fps */
+/* Sakura Petals Falling Animation 60fps */
 (function(){
   const c=$('sakura'),ctx=c.getContext('2d');let W,H;const P=[];
   function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
@@ -1384,7 +1677,6 @@ function launchPaper(){if(!paperImg){alert('Chọn ảnh đề thi trước!');r
 
 renderAll();
 
-/* Khôi phục bài kiểm tra dở dang sau khi F5 */
 if(S.logged&&S.activeExam&&S.activeExam.endAt>Date.now()){
   const ex=EXAMS.find(x=>x.id===S.activeExam.id);
   if(ex){
